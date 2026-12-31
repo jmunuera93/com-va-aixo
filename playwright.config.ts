@@ -4,7 +4,7 @@ const { defaultBrowserType: _, ...iphone } = devices['iPhone 15'];
 export default defineConfig({
   testDir: 'proves/navegador',
   timeout: 60_000,
-  workers: 2,
+  workers: 1, // cada grup de proves compila l'app, i Vite no deixa fer-ho a dos alhora
   use: { ...iphone, locale: 'ca-ES', timezoneId: 'Europe/Madrid' },
   projects: [
     { name: 'chromium', use: { browserName: 'chromium', launchOptions: { executablePath: process.env.CHROMIUM } } },
