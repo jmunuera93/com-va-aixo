@@ -1,0 +1,5663 @@
+{
+ "dies": [
+  {
+   "dia": 1,
+   "paraula": {
+    "text": "Komorebi",
+    "llengua": "japonés",
+    "significat": "La llum del sol que es cola entre les fulles dels arbres"
+   },
+   "curiositat": {
+    "titol": "Els polps tenen tres cors.",
+    "text": "I la sang, blava."
+   },
+   "pregunta": "Si hui fora un plat, quin seria?"
+  },
+  {
+   "dia": 2,
+   "paraula": {
+    "text": "Abbiocco",
+    "llengua": "italià",
+    "significat": "La son que t’entra després d’un bon dinar"
+   },
+   "curiositat": {
+    "titol": "A Venus, un dia dura més que un any.",
+    "text": "Tarda més a girar sobre si mateix que a fer la volta al Sol."
+   },
+   "pregunta": "Quin objecte de ta casa et coneix millor?"
+  },
+  {
+   "dia": 3,
+   "paraula": {
+    "text": "Tsundoku",
+    "llengua": "japonés",
+    "significat": "Comprar llibres i deixar-los apilats sense llegir"
+   },
+   "curiositat": {
+    "titol": "El plàtan és una baia. La maduixa, no.",
+    "text": "Almenys, segons la botànica."
+   },
+   "pregunta": "Quin superpoder inútil t’hauria vingut bé hui?"
+  },
+  {
+   "dia": 4,
+   "paraula": {
+    "text": "Fernweh",
+    "llengua": "alemany",
+    "significat": "L’enyorança de llocs llunyans, encara que no hi hages estat mai"
+   },
+   "curiositat": {
+    "titol": "Els uombats fan la caca en forma de cub.",
+    "text": "Són els únics animals coneguts que ho fan."
+   },
+   "pregunta": "Si el teu ànim fora l’oratge, què faria hui?"
+  },
+  {
+   "dia": 5,
+   "paraula": {
+    "text": "Gigil",
+    "llengua": "tagal",
+    "significat": "Les ganes d’estrényer una cosa de tan bonica que és"
+   },
+   "curiositat": {
+    "titol": "L’animal nacional d’Escòcia és l’unicorn.",
+    "text": "Ja eixia en el seu escut fa segles."
+   },
+   "pregunta": "Quina cançó sonaria si entrares per la porta?"
+  },
+  {
+   "dia": 6,
+   "paraula": {
+    "text": "Meraki",
+    "llengua": "grec",
+    "significat": "Posar un tros de tu en allò que fas"
+   },
+   "curiositat": {
+    "titol": "La torre Eiffel creix a l’estiu.",
+    "text": "El ferro es dilata amb la calor: uns quants centímetres."
+   },
+   "pregunta": "Què diria de hui el teu jo de deu anys?"
+  },
+  {
+   "dia": 7,
+   "paraula": {
+    "text": "Kalsarikännit",
+    "llengua": "finés",
+    "significat": "Beure a casa en roba interior i sense intenció d’eixir"
+   },
+   "curiositat": {
+    "titol": "La mel quasi mai no es fa malbé.",
+    "text": "Té molt poca aigua i és àcida."
+   },
+   "pregunta": "Quina norma absurda del món esborraries?"
+  },
+  {
+   "dia": 8,
+   "paraula": {
+    "text": "Döstädning",
+    "llengua": "suec",
+    "significat": "Ordenar i buidar la casa perquè no ho hagen de fer els altres quan faltes"
+   },
+   "curiositat": {
+    "titol": "Xàtiva va ser de les primeres d’Europa a fer paper.",
+    "text": "Ja n’hi havia fama en el segle XII."
+   },
+   "pregunta": "Amb qui compartiries un ascensor parat?"
+  },
+  {
+   "dia": 9,
+   "paraula": {
+    "text": "Genatsvale",
+    "llengua": "georgià",
+    "significat": "Estimat, algú per qui et canviaries"
+   },
+   "curiositat": {
+    "titol": "Els cavalls dormen drets.",
+    "text": "Però per a somiar de veritat s’han de gitar."
+   },
+   "pregunta": "Qui mereix hui un aplaudiment?"
+  },
+  {
+   "dia": 10,
+   "paraula": {
+    "text": "Gloaming",
+    "llengua": "anglés",
+    "significat": "La llum que queda quan el sol ja s’ha post"
+   },
+   "curiositat": {
+    "titol": "Hi ha un pi de més de 4.800 anys.",
+    "text": "És a Califòrnia, i no diuen exactament on."
+   },
+   "pregunta": "Llegir la ment o poder apagar la teua?"
+  },
+  {
+   "dia": 11,
+   "paraula": {
+    "text": "Tingi",
+    "llengua": "tagal",
+    "significat": "Comprar les coses soltes i en quantitats menudes"
+   },
+   "curiositat": {
+    "titol": "Les estàtues gregues estaven pintades.",
+    "text": "I de colors ben cridaners."
+   },
+   "pregunta": "Quin sabor tindria un gelat fet de hui?"
+  },
+  {
+   "dia": 12,
+   "paraula": {
+    "text": "Jayus",
+    "llengua": "indonesi",
+    "significat": "Un acudit tan roín que fa riure"
+   },
+   "curiositat": {
+    "titol": "A l’estació espacial ix el sol 16 vegades al dia.",
+    "text": "Fa una volta a la Terra cada hora i mitja."
+   },
+   "pregunta": "Quina roba et posaries si ningú jutjara?"
+  },
+  {
+   "dia": 13,
+   "paraula": {
+    "text": "Kombinować",
+    "llengua": "polonés",
+    "significat": "Buscar solucions enginyoses, no sempre molt legals"
+   },
+   "curiositat": {
+    "titol": "Els romans rentaven la roba amb orina.",
+    "text": "L’amoníac lleva les taques."
+   },
+   "pregunta": "Un ànec gegant o cent cavalls diminuts?"
+  },
+  {
+   "dia": 14,
+   "paraula": {
+    "text": "Tachiyomi",
+    "llengua": "japonés",
+    "significat": "Llegir dret a la llibreria sense intenció de comprar"
+   },
+   "curiositat": {
+    "titol": "Quan vas nàixer tenies més ossos que ara.",
+    "text": "Uns 300; després se n’unixen molts i en queden 206."
+   },
+   "pregunta": "Quin número et cau bé?"
+  },
+  {
+   "dia": 15,
+   "paraula": {
+    "text": "Clype",
+    "llengua": "escocés",
+    "significat": "El xivato que ho conta tot"
+   },
+   "curiositat": {
+    "titol": "Potser hi ha més estreles que grans d’arena a les platges.",
+    "text": "És un càlcul aproximat, però impressiona."
+   },
+   "pregunta": "Quin mes de l’any series?"
+  },
+  {
+   "dia": 16,
+   "paraula": {
+    "text": "Tarab",
+    "llengua": "àrab",
+    "significat": "L’èxtasi que provoca la música"
+   },
+   "curiositat": {
+    "titol": "Una panerola pot viure dies sense cap.",
+    "text": "No el necessita per a respirar."
+   },
+   "pregunta": "Què has vist hui que ningú més ha vist?"
+  },
+  {
+   "dia": 17,
+   "paraula": {
+    "text": "Ho’oponopono",
+    "llengua": "hawaià",
+    "significat": "Posar les coses al seu lloc demanant perdó"
+   },
+   "curiositat": {
+    "titol": "L’os més menut del cos està a l’orella.",
+    "text": "És l’estrep, i fa uns tres mil·límetres."
+   },
+   "pregunta": "On t’amagaries si tot el món et buscara?"
+  },
+  {
+   "dia": 18,
+   "paraula": {
+    "text": "İmece",
+    "llengua": "turc",
+    "significat": "Fer entre tots la faena d’un"
+   },
+   "curiositat": {
+    "titol": "Un dels primers bugs va ser una arna de veritat.",
+    "text": "La van trobar dins d’un ordinador el 1947."
+   },
+   "pregunta": "Viure sense música o sense pel·lícules?"
+  },
+  {
+   "dia": 19,
+   "paraula": {
+    "text": "Balagan",
+    "llengua": "hebreu",
+    "significat": "Un caos ben gros"
+   },
+   "curiositat": {
+    "titol": "El Sol és blanc.",
+    "text": "El veiem groc per l’atmosfera."
+   },
+   "pregunta": "Quina cosa portes sempre damunt sense necessitat?"
+  },
+  {
+   "dia": 20,
+   "paraula": {
+    "text": "Mālama",
+    "llengua": "hawaià",
+    "significat": "Cuidar la terra i la gent perquè et cuiden a tu"
+   },
+   "curiositat": {
+    "titol": "La mitat de l’oxigen es fa a la mar.",
+    "text": "Gràcies al plàncton, que quasi no es veu."
+   },
+   "pregunta": "Quina maledicció lleu li posaries a qui aparca mal?"
+  },
+  {
+   "dia": 21,
+   "paraula": {
+    "text": "Mamothreptos",
+    "llengua": "grec antic",
+    "significat": "Criat per la iaia: consentit"
+   },
+   "curiositat": {
+    "titol": "El mapa dels sabors de la llengua és mentida.",
+    "text": "Tots es noten per tota la llengua."
+   },
+   "pregunta": "Quin record t’emportaries en una botella?"
+  },
+  {
+   "dia": 22,
+   "paraula": {
+    "text": "Arigata-meiwaku",
+    "llengua": "japonés",
+    "significat": "Un favor que no volies, et molesta i damunt has d’agrair"
+   },
+   "curiositat": {
+    "titol": "Salari ve de sal.",
+    "text": "I en llatí salarium era la paga."
+   },
+   "pregunta": "Com seria una guerra entre culleres i forquetes?"
+  },
+  {
+   "dia": 23,
+   "paraula": {
+    "text": "Leiliviskaja",
+    "llengua": "estonià",
+    "significat": "Qui s’encarrega de tirar l’aigua a les pedres de la sauna"
+   },
+   "curiositat": {
+    "titol": "El 1518, centenars de persones no podien parar de ballar.",
+    "text": "A Estrasburg, i encara no se sap ben bé per què."
+   },
+   "pregunta": "Quina cosa et fa sentir ric sense diners?"
+  },
+  {
+   "dia": 24,
+   "paraula": {
+    "text": "Fargin",
+    "llengua": "jiddisch",
+    "significat": "No tindre enveja i alegrar-se pels altres"
+   },
+   "curiositat": {
+    "titol": "Les abelles ballen per a donar indicacions.",
+    "text": "Amb el ball diuen on hi ha flors i a quina distància."
+   },
+   "pregunta": "Quina cosa trencada t’estimes igualment?"
+  },
+  {
+   "dia": 25,
+   "paraula": {
+    "text": "Aegyo",
+    "llengua": "coreà",
+    "significat": "Fer-se l’encantador amb veu i gestos infantils"
+   },
+   "curiositat": {
+    "titol": "El Tribunal de les Aigües de València no escriu els juís.",
+    "text": "Tot es fa de paraula, cada dijous, des de fa segles."
+   },
+   "pregunta": "Qui et coneix pel soroll que fas en entrar?"
+  },
+  {
+   "dia": 26,
+   "paraula": {
+    "text": "Kachou fuugetsu",
+    "llengua": "japonés",
+    "significat": "Descobrir-te a tu mateix contemplant la natura"
+   },
+   "curiositat": {
+    "titol": "El Japó té més de 14.000 illes.",
+    "text": "Les van tornar a comptar el 2023 i n’eixiren el doble."
+   },
+   "pregunta": "Què ha passat hui que no eixirà en cap diari?"
+  },
+  {
+   "dia": 27,
+   "paraula": {
+    "text": "Hakuna matata",
+    "llengua": "suahili",
+    "significat": "No hi ha cap problema"
+   },
+   "curiositat": {
+    "titol": "Un grup de corbs es diu, en anglés, un assassinat.",
+    "text": "A murder of crows."
+   },
+   "pregunta": "Quin mot posaries a la teua colla?"
+  },
+  {
+   "dia": 28,
+   "paraula": {
+    "text": "Cynefin",
+    "llengua": "gal·lés",
+    "significat": "El lloc on sents que pertanys"
+   },
+   "curiositat": {
+    "titol": "El Sol té el 99,8% de la massa del sistema solar.",
+    "text": "Tota la resta som les molles."
+   },
+   "pregunta": "A quina època aniries només a passar la vesprada?"
+  },
+  {
+   "dia": 29,
+   "paraula": {
+    "text": "Maitrī",
+    "llengua": "sànscrit",
+    "significat": "Desitjar el bé a tothom"
+   },
+   "curiositat": {
+    "titol": "Els llamps sí que cauen dos vegades al mateix lloc.",
+    "text": "A l’Empire State, unes vint a l’any."
+   },
+   "pregunta": "Quina ciutat t’ha caigut mal sense motiu?"
+  },
+  {
+   "dia": 30,
+   "paraula": {
+    "text": "Drookit",
+    "llengua": "escocés",
+    "significat": "Banyat fins als ossos"
+   },
+   "curiositat": {
+    "titol": "A Noruega hi ha un poble que es diu Å.",
+    "text": "Una lletra i prou."
+   },
+   "pregunta": "De quin color és el dimecres?"
+  },
+  {
+   "dia": 31,
+   "paraula": {
+    "text": "Kopfkino",
+    "llengua": "alemany",
+    "significat": "La pel·lícula que et muntes al cap"
+   },
+   "curiositat": {
+    "titol": "A igual pes, la seda d’aranya és més forta que l’acer.",
+    "text": "I damunt s’estira."
+   },
+   "pregunta": "Què diria el sofà de la teua setmana?"
+  },
+  {
+   "dia": 32,
+   "paraula": {
+    "text": "Jootha",
+    "llengua": "hindi",
+    "significat": "El menjar que un altre ja ha tastat"
+   },
+   "curiositat": {
+    "titol": "La temperatura més alta oficial és de 56,7 graus.",
+    "text": "A la vall de la Mort, el 1913."
+   },
+   "pregunta": "Si fores un núvol, quina forma faries?"
+  },
+  {
+   "dia": 33,
+   "paraula": {
+    "text": "Kreng jai",
+    "llengua": "tailandés",
+    "significat": "No voler molestar els altres amb les teues coses"
+   },
+   "curiositat": {
+    "titol": "La paella s’anomena així per la ferramenta.",
+    "text": "Paella és el nom del recipient on es fa."
+   },
+   "pregunta": "Quin objecte salvaries només per la història que té?"
+  },
+  {
+   "dia": 34,
+   "paraula": {
+    "text": "Kawaakari",
+    "llengua": "japonés",
+    "significat": "El resplendor d’un riu quan ja és de nit"
+   },
+   "curiositat": {
+    "titol": "Els gira-sols joves seguixen el sol.",
+    "text": "Quan maduren, es queden mirant a l’est."
+   },
+   "pregunta": "Parlar en vers o cantar-ho tot?"
+  },
+  {
+   "dia": 35,
+   "paraula": {
+    "text": "Dugri",
+    "llengua": "hebreu",
+    "significat": "Parlar clar i directe, sense embuts"
+   },
+   "curiositat": {
+    "titol": "Els bolets estan més prop de tu que d’una lletuga.",
+    "text": "Són parents més pròxims dels animals."
+   },
+   "pregunta": "Si tingueres una hora de més cada dia, per a què?"
+  },
+  {
+   "dia": 36,
+   "paraula": {
+    "text": "Tamada",
+    "llengua": "georgià",
+    "significat": "Qui dirigix els brindis en un banquet"
+   },
+   "curiositat": {
+    "titol": "A les Trobes del 1474 es competia fent versos.",
+    "text": "És un dels primers llibres impresos ací, i quasi tot en valencià."
+   },
+   "pregunta": "Un sofà a la muntanya o un arbre al menjador?"
+  },
+  {
+   "dia": 37,
+   "paraula": {
+    "text": "Ijirashii",
+    "llengua": "japonés",
+    "significat": "L’emoció de vore algú menut o fràgil esforçant-se molt"
+   },
+   "curiositat": {
+    "titol": "Mercuri té gel.",
+    "text": "Està dins de cràters on no toca mai el sol."
+   },
+   "pregunta": "Què guardes per si de cas i no usaràs mai?"
+  },
+  {
+   "dia": 38,
+   "paraula": {
+    "text": "Pustekuchen",
+    "llengua": "alemany",
+    "significat": "Exclamació per a dir que d’això, res de res"
+   },
+   "curiositat": {
+    "titol": "Les papallones monarca viatgen milers de quilòmetres.",
+    "text": "Van del Canadà a Mèxic per a passar l’hivern."
+   },
+   "pregunta": "De què estaries orgullós si tingueres huit anys?"
+  },
+  {
+   "dia": 39,
+   "paraula": {
+    "text": "Diskarte",
+    "llengua": "tagal",
+    "significat": "Tindre traça per a eixir-te’n en qualsevol situació"
+   },
+   "curiositat": {
+    "titol": "San Marino presumix de ser la república més antiga.",
+    "text": "Diuen que des de l’any 301."
+   },
+   "pregunta": "Quin diumenge recordes millor?"
+  },
+  {
+   "dia": 40,
+   "paraula": {
+    "text": "Pyt",
+    "llengua": "danés",
+    "significat": "Una paraula per a soltar allò que no té importància"
+   },
+   "curiositat": {
+    "titol": "Hi ha infinits més grans que altres.",
+    "text": "Ho va demostrar Cantor."
+   },
+   "pregunta": "Quin desconegut t’ha caigut bé últimament?"
+  },
+  {
+   "dia": 41,
+   "paraula": {
+    "text": "Fika",
+    "llengua": "suec",
+    "significat": "Parar per a prendre café i alguna cosa dolça amb algú"
+   },
+   "curiositat": {
+    "titol": "La penicil·lina es va descobrir per un descuit.",
+    "text": "Fleming va deixar unes plaques sense guardar."
+   },
+   "pregunta": "Quina platja seria perfecta sense arena?"
+  },
+  {
+   "dia": 42,
+   "paraula": {
+    "text": "Pilkunviilaaja",
+    "llengua": "finés",
+    "significat": "Qui llima les comes: un perfeccionista pesat"
+   },
+   "curiositat": {
+    "titol": "El xatrac àrtic viu dos estius a l’any.",
+    "text": "Vola del pol nord al pol sud i torna."
+   },
+   "pregunta": "Si fores mag, quin seria el teu truc?"
+  },
+  {
+   "dia": 43,
+   "paraula": {
+    "text": "Kefi",
+    "llengua": "grec",
+    "significat": "L’alegria que t’ompli i et fa ballar"
+   },
+   "curiositat": {
+    "titol": "Gimnàs ve de nu.",
+    "text": "Els grecs s’hi entrenaven sense roba."
+   },
+   "pregunta": "Quin seria el teu crit de guerra?"
+  },
+  {
+   "dia": 44,
+   "paraula": {
+    "text": "Pasalubong",
+    "llengua": "tagal",
+    "significat": "Els regalets que portes a la família quan tornes de viatge"
+   },
+   "curiositat": {
+    "titol": "Beethoven va estrenar la Novena quasi del tot sord.",
+    "text": "El van haver de girar perquè vera els aplaudiments."
+   },
+   "pregunta": "A qui portaries a resoldre un misteri?"
+  },
+  {
+   "dia": 45,
+   "paraula": {
+    "text": "Firgun",
+    "llengua": "hebreu",
+    "significat": "Alegrar-te sincerament de l’èxit d’un altre"
+   },
+   "curiositat": {
+    "titol": "Big Ben no és la torre ni el rellotge.",
+    "text": "És la campana."
+   },
+   "pregunta": "Quin menjar és millor l’endemà?"
+  },
+  {
+   "dia": 46,
+   "paraula": {
+    "text": "Lagniappe",
+    "llengua": "francés",
+    "significat": "El regalet que el botiguer afig a la compra, a Louisiana"
+   },
+   "curiositat": {
+    "titol": "Hi ha més partides d’escacs que àtoms a l’univers.",
+    "text": "En l’univers observable, segons un càlcul famós."
+   },
+   "pregunta": "Quina cosa hauria de ser més lenta?"
+  },
+  {
+   "dia": 47,
+   "paraula": {
+    "text": "Pucundria",
+    "llengua": "napolità",
+    "significat": "Una melancolia mandrosa, amb un punt d’avorriment"
+   },
+   "curiositat": {
+    "titol": "Tots els planetes cabrien entre la Terra i la Lluna.",
+    "text": "Amb la Lluna a la distància mitjana, i ben justets."
+   },
+   "pregunta": "Quin plat no t’ix mai com al de ta casa?"
+  },
+  {
+   "dia": 48,
+   "paraula": {
+    "text": "Bàofùxìng áoyè",
+    "llengua": "xinés",
+    "significat": "Allargar la nit per a recuperar el temps que no has tingut de dia"
+   },
+   "curiositat": {
+    "titol": "El panda roig es deia panda abans que l’altre.",
+    "text": "El blanc i negre va agafar el nom després."
+   },
+   "pregunta": "Quin personatge secundari ha destacat hui?"
+  },
+  {
+   "dia": 49,
+   "paraula": {
+    "text": "Sólarfrí",
+    "llengua": "islandés",
+    "significat": "Festa inesperada perquè fa bon dia"
+   },
+   "curiositat": {
+    "titol": "L’Everest encara creix.",
+    "text": "Uns mil·límetres a l’any."
+   },
+   "pregunta": "Quina paraula t’agrada només pel so?"
+  },
+  {
+   "dia": 50,
+   "paraula": {
+    "text": "Startijenn",
+    "llengua": "bretó",
+    "significat": "L’energia i les ganes que et posen en marxa"
+   },
+   "curiositat": {
+    "titol": "L’alfabet hawaià té només 13 lletres.",
+    "text": "Cinc vocals i huit consonants."
+   },
+   "pregunta": "Què deuen dir de nosaltres els coloms?"
+  },
+  {
+   "dia": 51,
+   "paraula": {
+    "text": "Madárlátta",
+    "llengua": "hongarés",
+    "significat": "El menjar que portes d’excursió i torna a casa sense menjar"
+   },
+   "curiositat": {
+    "titol": "Els camells no guarden aigua al gep.",
+    "text": "Hi guarden greix."
+   },
+   "pregunta": "Què t’escriuria hui el teu jo de l’any que ve?"
+  },
+  {
+   "dia": 52,
+   "paraula": {
+    "text": "Broodje aap",
+    "llengua": "neerlandés",
+    "significat": "Una història falsa que tothom conta com si fora certa"
+   },
+   "curiositat": {
+    "titol": "L’anacard creix penjant fora de la fruita.",
+    "text": "I la closca porta un oli que crema la pell."
+   },
+   "pregunta": "Qui et fa riure sense intentar-ho?"
+  },
+  {
+   "dia": 53,
+   "paraula": {
+    "text": "Załatwić",
+    "llengua": "polonés",
+    "significat": "Aconseguir una cosa movent contactes i buscant la manera"
+   },
+   "curiositat": {
+    "titol": "A Austràlia hi ha un llac rosa.",
+    "text": "Per unes algues i bacteris amb pigment."
+   },
+   "pregunta": "Quina olor recordaràs de hui?"
+  },
+  {
+   "dia": 54,
+   "paraula": {
+    "text": "Ciğerpare",
+    "llengua": "turc",
+    "significat": "Un tros del meu fetge: algú molt estimat"
+   },
+   "curiositat": {
+    "titol": "Oxford és més antiga que els asteques.",
+    "text": "Ja s’hi feia classe abans de fundar Tenochtitlan."
+   },
+   "pregunta": "Quin sentit t’agradaria tindre de més?"
+  },
+  {
+   "dia": 55,
+   "paraula": {
+    "text": "Ginga",
+    "llengua": "portugués",
+    "significat": "El moviment de la capoeira, i la gràcia de qui es mou així"
+   },
+   "curiositat": {
+    "titol": "El bikini es diu així per unes proves nuclears.",
+    "text": "L’atol de Bikini estava en les notícies el 1946."
+   },
+   "pregunta": "Quin animal seria el pitjor cap del món?"
+  },
+  {
+   "dia": 56,
+   "paraula": {
+    "text": "Culaccino",
+    "llengua": "italià",
+    "significat": "La marca redona que deixa un got fred damunt la taula"
+   },
+   "curiositat": {
+    "titol": "El cor d’un colibrí pot fer més de 1.000 batecs per minut.",
+    "text": "El teu, en repòs, en fa uns 70."
+   },
+   "pregunta": "Quina cosa vas aprendre massa tard?"
+  },
+  {
+   "dia": 57,
+   "paraula": {
+    "text": "Guānxi",
+    "llengua": "xinés",
+    "significat": "La xarxa de contactes i favors que mou les coses"
+   },
+   "curiositat": {
+    "titol": "Una xiqueta d’onze anys va posar nom a Plutó.",
+    "text": "Es deia Venetia Burney, i va ser el 1930."
+   },
+   "pregunta": "Saber cantar bé o ballar bé?"
+  },
+  {
+   "dia": 58,
+   "paraula": {
+    "text": "Poronkusema",
+    "llengua": "finés",
+    "significat": "La distància que fa un ren sense parar a pixar"
+   },
+   "curiositat": {
+    "titol": "La torre de Pisa ja estava torta abans d’acabar-la.",
+    "text": "Van tardar quasi 200 anys i no la van redreçar."
+   },
+   "pregunta": "Si hui fora un animal, quin seria?"
+  },
+  {
+   "dia": 59,
+   "paraula": {
+    "text": "Furusato",
+    "llengua": "japonés",
+    "significat": "El poble que portes dins, encara que ja no hi visques"
+   },
+   "curiositat": {
+    "titol": "Una pinya tarda més d’un any a créixer.",
+    "text": "I cada planta en fa una a la vegada."
+   },
+   "pregunta": "En quin lloc et saps perdre bé?"
+  },
+  {
+   "dia": 60,
+   "paraula": {
+    "text": "Odnoliub",
+    "llengua": "rus",
+    "significat": "Qui només estima una persona en tota la vida"
+   },
+   "curiositat": {
+    "titol": "Amb 23 persones, dos solen complir anys alhora.",
+    "text": "La probabilitat passa del 50%."
+   },
+   "pregunta": "Tindre dits d’espaguetis o cabells de fideus?"
+  },
+  {
+   "dia": 61,
+   "paraula": {
+    "text": "Plobaireacht",
+    "llengua": "irlandés",
+    "significat": "Parlar plorant, sense que se t’entenga res"
+   },
+   "curiositat": {
+    "titol": "Venècia s’aguanta damunt de milions de pals de fusta.",
+    "text": "Clavats al fang, sense aire, quasi no es podrixen."
+   },
+   "pregunta": "Si el teu cotxe parlara, què contaria?"
+  },
+  {
+   "dia": 62,
+   "paraula": {
+    "text": "Fensterln",
+    "llengua": "alemany",
+    "significat": "Pujar de nit a la finestra de l’estimada"
+   },
+   "curiositat": {
+    "titol": "Rival és qui compartix el mateix riu.",
+    "text": "I ja sabem què passa amb l’aigua."
+   },
+   "pregunta": "Quin camí has fet més vegades en la vida?"
+  },
+  {
+   "dia": 63,
+   "paraula": {
+    "text": "Samar",
+    "llengua": "àrab",
+    "significat": "Quedar-se xarrant fins tard després de la posta de sol"
+   },
+   "curiositat": {
+    "titol": "Les olors desperten molts records.",
+    "text": "Van quasi directes a la zona de les emocions."
+   },
+   "pregunta": "Quina cosa et relaxa i als altres els posa nerviosos?"
+  },
+  {
+   "dia": 64,
+   "paraula": {
+    "text": "Petrichor",
+    "llengua": "anglés",
+    "significat": "L’olor de la terra seca quan comença a ploure"
+   },
+   "curiositat": {
+    "titol": "Del primer vol amb motor a la Lluna van passar 66 anys.",
+    "text": "Del 1903 al 1969."
+   },
+   "pregunta": "Quin conte acabaries d’una altra manera?"
+  },
+  {
+   "dia": 65,
+   "paraula": {
+    "text": "Struggimento",
+    "llengua": "italià",
+    "significat": "Un anhel que et consumix a poc a poc"
+   },
+   "curiositat": {
+    "titol": "L’arc de Sant Martí és un cercle.",
+    "text": "Des de terra només en veus un tros."
+   },
+   "pregunta": "Volar a dos quilòmetres per hora o invisible sense roba?"
+  },
+  {
+   "dia": 66,
+   "paraula": {
+    "text": "Annacarsi",
+    "llengua": "sicilià",
+    "significat": "Moure’s molt per a avançar el mínim"
+   },
+   "curiositat": {
+    "titol": "A Svalbard es guarden les llavors del món.",
+    "text": "En un magatzem dins del gel, per si de cas."
+   },
+   "pregunta": "A quin lloc tornaries només per l’olor?"
+  },
+  {
+   "dia": 67,
+   "paraula": {
+    "text": "Mamihlapinatapai",
+    "llengua": "yagan",
+    "significat": "La mirada entre dos que volen el mateix i cap s’atrevix a començar"
+   },
+   "curiositat": {
+    "titol": "En el cos tens ferro per a fer un clau.",
+    "text": "Uns quatre grams."
+   },
+   "pregunta": "Si la nevera et poguera donar un consell, quin seria?"
+  },
+  {
+   "dia": 68,
+   "paraula": {
+    "text": "Fjellvant",
+    "llengua": "noruec",
+    "significat": "Acostumat a caminar per la muntanya"
+   },
+   "curiositat": {
+    "titol": "En la marató del 1904, el primer va anar en cotxe.",
+    "text": "Un bon tros. El van desqualificar, és clar."
+   },
+   "pregunta": "Si pogueres clonar-te, qui faria la compra?"
+  },
+  {
+   "dia": 69,
+   "paraula": {
+    "text": "Gezellig",
+    "llengua": "neerlandés",
+    "significat": "L’ambient càlid d’un lloc quan estàs amb bona gent"
+   },
+   "curiositat": {
+    "titol": "Des que el vam descobrir, Plutó no ha fet ni una volta.",
+    "text": "La completarà el 2178."
+   },
+   "pregunta": "Amb quin personatge de ficció soparies?"
+  },
+  {
+   "dia": 70,
+   "paraula": {
+    "text": "Délibáb",
+    "llengua": "hongarés",
+    "significat": "El miratge que es veu a la gran plana"
+   },
+   "curiositat": {
+    "titol": "Als ocells no els pica el pebre coent.",
+    "text": "Per això n’escampen les llavors."
+   },
+   "pregunta": "Si pogueres parlar amb un animal, què li preguntaries?"
+  },
+  {
+   "dia": 71,
+   "paraula": {
+    "text": "Boh",
+    "llengua": "italià",
+    "significat": "No ho sé, ni idea, qui sap: tot en tres lletres"
+   },
+   "curiositat": {
+    "titol": "Cleòpatra va viure més prop de nosaltres que de les piràmides.",
+    "text": "Quan va nàixer, la gran piràmide ja tenia 2.500 anys."
+   },
+   "pregunta": "Quina paraula has dit massa hui?"
+  },
+  {
+   "dia": 72,
+   "paraula": {
+    "text": "Tingo",
+    "llengua": "rapanui",
+    "significat": "Quedar-te les coses d’un amic a base de demanar-li-les"
+   },
+   "curiositat": {
+    "titol": "Hi ha un cotxe fent voltes al Sol.",
+    "text": "El van enviar el 2018 amb un maniquí al volant."
+   },
+   "pregunta": "Si les parets parlaren, quina callaria?"
+  },
+  {
+   "dia": 73,
+   "paraula": {
+    "text": "Meitheal",
+    "llengua": "irlandés",
+    "significat": "La colla de veïns que s’ajuda en la collita"
+   },
+   "curiositat": {
+    "titol": "Hi ha una baia que fa dolç el que és àgre.",
+    "text": "Et menges un limó com si fora un caramel."
+   },
+   "pregunta": "Quin menjar hauria de ser gratis per a tots?"
+  },
+  {
+   "dia": 74,
+   "paraula": {
+    "text": "Chuva molha-tolos",
+    "llengua": "portugués",
+    "significat": "La pluja tan fina que penses que no banya, i banya"
+   },
+   "curiositat": {
+    "titol": "L’ornitorinc no té estómac.",
+    "text": "El menjar passa directament a l’intestí."
+   },
+   "pregunta": "Quin animal seria millor conductor?"
+  },
+  {
+   "dia": 75,
+   "paraula": {
+    "text": "Vedriti",
+    "llengua": "eslové",
+    "significat": "Resguardar-se i esperar que passe la pluja"
+   },
+   "curiositat": {
+    "titol": "Una culleradeta d’estrela de neutrons pesa com una muntanya.",
+    "text": "Milers de milions de tones."
+   },
+   "pregunta": "Quin ingredient seria mal company de pis?"
+  },
+  {
+   "dia": 76,
+   "paraula": {
+    "text": "Ichigo ichie",
+    "llengua": "japonés",
+    "significat": "Cada trobada és única i no es repetirà mai"
+   },
+   "curiositat": {
+    "titol": "Els cocodrils no poden traure la llengua.",
+    "text": "La tenen pegada al fons de la boca."
+   },
+   "pregunta": "Quin rècord Guinness podries batre?"
+  },
+  {
+   "dia": 77,
+   "paraula": {
+    "text": "Gurbet",
+    "llengua": "turc",
+    "significat": "Viure lluny de casa, amb tot el que això pesa"
+   },
+   "curiositat": {
+    "titol": "La plastilina Play-Doh servia per a netejar parets.",
+    "text": "Després van vore que als xiquets els encantava."
+   },
+   "pregunta": "Què diuen de tu quan arribes tard?"
+  },
+  {
+   "dia": 78,
+   "paraula": {
+    "text": "Erklärungsnot",
+    "llengua": "alemany",
+    "significat": "El tràngol d’haver de donar explicacions immediatament"
+   },
+   "curiositat": {
+    "titol": "Urà gira gitat.",
+    "text": "Potser algú molt gran li va pegar fa milions d’anys."
+   },
+   "pregunta": "Què portaries a la Lluna per a fer-la acollidora?"
+  },
+  {
+   "dia": 79,
+   "paraula": {
+    "text": "Apericena",
+    "llengua": "italià",
+    "significat": "Un aperitiu tan llarg que ja has sopat"
+   },
+   "curiositat": {
+    "titol": "Hi va haver un papa a Peníscola.",
+    "text": "Benet XIII, el papa Luna, que no va voler renunciar."
+   },
+   "pregunta": "Quina cosa donaries per bona si ja fora 2037?"
+  },
+  {
+   "dia": 80,
+   "paraula": {
+    "text": "Gambiarra",
+    "llengua": "portugués",
+    "significat": "Un apanyo casolà amb el que hi ha a mà"
+   },
+   "curiositat": {
+    "titol": "Llívia és un tros d’Espanya dins de França.",
+    "text": "Per un tractat que parlava de pobles, i Llívia era vila."
+   },
+   "pregunta": "Quina pregunta li faries a una pedra molt vella?"
+  },
+  {
+   "dia": 81,
+   "paraula": {
+    "text": "Umay",
+    "llengua": "tagal",
+    "significat": "Estar fart d’un menjar de tant menjar-ne"
+   },
+   "curiositat": {
+    "titol": "Les gavines fan ballar els peus per a pescar cucs.",
+    "text": "El soroll s’assembla al de la pluja."
+   },
+   "pregunta": "Si hui fora un esport, quin seria?"
+  },
+  {
+   "dia": 82,
+   "paraula": {
+    "text": "Luftschloss",
+    "llengua": "alemany",
+    "significat": "Un castell a l’aire: un somni que no es complirà"
+   },
+   "curiositat": {
+    "titol": "La muntanya més alta coneguda en un planeta és a Mart.",
+    "text": "El mont Olimp fa uns 22 quilòmetres."
+   },
+   "pregunta": "Si fores un entrepà, què portaries?"
+  },
+  {
+   "dia": 83,
+   "paraula": {
+    "text": "Deltangi",
+    "llengua": "persa",
+    "significat": "Tindre el cor estret d’enyorar algú"
+   },
+   "curiositat": {
+    "titol": "La figa és un ramell de flors cap a dins.",
+    "text": "No es veuen fins que l’obris."
+   },
+   "pregunta": "Què has après últimament sense voler?"
+  },
+  {
+   "dia": 84,
+   "paraula": {
+    "text": "Harambee",
+    "llengua": "suahili",
+    "significat": "Estirar tots junts per a aconseguir una cosa"
+   },
+   "curiositat": {
+    "titol": "Qualsevol cub de Rubik es resol en 20 moviments o menys.",
+    "text": "El difícil és trobar-los."
+   },
+   "pregunta": "Si hui fora una estació de l’any, quina seria?"
+  },
+  {
+   "dia": 85,
+   "paraula": {
+    "text": "Sisu",
+    "llengua": "finés",
+    "significat": "La determinació de continuar quan ja no et queden forces"
+   },
+   "curiositat": {
+    "titol": "Sarcasme ve de mossegar la carn.",
+    "text": "En grec. Té sentit."
+   },
+   "pregunta": "En quin lloc has estat més tranquil?"
+  },
+  {
+   "dia": 86,
+   "paraula": {
+    "text": "Senbazuru",
+    "llengua": "japonés",
+    "significat": "Mil grues de paper unides, que es pleguen per a demanar un desig"
+   },
+   "curiositat": {
+    "titol": "La xufa no és cap fruit sec.",
+    "text": "És un tubercle, com la creïlla."
+   },
+   "pregunta": "Si els somnis tingueren anuncis, de què serien?"
+  },
+  {
+   "dia": 87,
+   "paraula": {
+    "text": "Sseom",
+    "llengua": "coreà",
+    "significat": "El que hi ha entre dos abans de ser parella"
+   },
+   "curiositat": {
+    "titol": "Dissabte ve del sàbat jueu.",
+    "text": "I la resta de dies, quasi tots, dels planetes."
+   },
+   "pregunta": "En una illa, qui aguantaria més: tu o el teu millor amic?"
+  },
+  {
+   "dia": 88,
+   "paraula": {
+    "text": "Habseligkeiten",
+    "llengua": "alemany",
+    "significat": "Les poques coses menudes que tens i que estimes"
+   },
+   "curiositat": {
+    "titol": "Per cada persona hi ha uns 2,5 milions de formigues.",
+    "text": "Més o menys: algú va fer el càlcul."
+   },
+   "pregunta": "Si les emocions feren cua, quina es colaria?"
+  },
+  {
+   "dia": 89,
+   "paraula": {
+    "text": "Zatyshok",
+    "llengua": "ucraïnés",
+    "significat": "La calma en un lloc arrecerat i tranquil"
+   },
+   "curiositat": {
+    "titol": "El velcro ve de les llavors que s’enganxen als gossos.",
+    "text": "Un suís va tornar de passejar el seu i va mirar al microscopi."
+   },
+   "pregunta": "Quin menjar té el pitjor nom?"
+  },
+  {
+   "dia": 90,
+   "paraula": {
+    "text": "Dadirri",
+    "llengua": "ngan’gikurunggurr",
+    "significat": "Escoltar per dins, en silenci i sense pressa"
+   },
+   "curiositat": {
+    "titol": "A la Gomera es pot parlar xiulant.",
+    "text": "El silbo se sent a quilòmetres."
+   },
+   "pregunta": "Quin estiu et tornaries a posar?"
+  },
+  {
+   "dia": 91,
+   "paraula": {
+    "text": "Irusu",
+    "llengua": "japonés",
+    "significat": "Fer com que no estàs a casa quan toquen a la porta"
+   },
+   "curiositat": {
+    "titol": "El fax és més antic que el telèfon.",
+    "text": "La primera patent és del 1843."
+   },
+   "pregunta": "Quina olor de cuina et fa parar?"
+  },
+  {
+   "dia": 92,
+   "paraula": {
+    "text": "Jiāyóu",
+    "llengua": "xinés",
+    "significat": "Afig oli: ànim, tu pots"
+   },
+   "curiositat": {
+    "titol": "Hi ha un concert que acabarà l’any 2640.",
+    "text": "És una peça de John Cage per a orgue, a Alemanya."
+   },
+   "pregunta": "Quin museu faries amb les coses que perd la gent?"
+  },
+  {
+   "dia": 93,
+   "paraula": {
+    "text": "Llatai",
+    "llengua": "gal·lés",
+    "significat": "El missatger d’amor, que podia ser un ocell o el vent"
+   },
+   "curiositat": {
+    "titol": "Hi ha gent que té l’esperanto com a llengua materna.",
+    "text": "Els seus pares es van conéixer parlant-lo."
+   },
+   "pregunta": "Si hui fora una beguda, portaria gel?"
+  },
+  {
+   "dia": 94,
+   "paraula": {
+    "text": "Tsukimi",
+    "llengua": "japonés",
+    "significat": "Reunir-se per a contemplar la lluna de tardor"
+   },
+   "curiositat": {
+    "titol": "El nucli de la Terra és tan calent com la superfície del Sol.",
+    "text": "Més de 5.000 graus."
+   },
+   "pregunta": "Quina cosa de casa amaga més secrets?"
+  },
+  {
+   "dia": 95,
+   "paraula": {
+    "text": "Borrel",
+    "llengua": "neerlandés",
+    "significat": "Quedar per a beure i picar alguna cosa en acabar el dia"
+   },
+   "curiositat": {
+    "titol": "Les pomes suren.",
+    "text": "Una quarta part és aire."
+   },
+   "pregunta": "Quina combinació estranya de menjar defens?"
+  },
+  {
+   "dia": 96,
+   "paraula": {
+    "text": "Oodal",
+    "llengua": "tàmil",
+    "significat": "L’enuig fingit entre enamorats"
+   },
+   "curiositat": {
+    "titol": "No uses només el 10% del cervell.",
+    "text": "L’uses tot, encara que no tot alhora."
+   },
+   "pregunta": "Quantes rialles caben en una maleta?"
+  },
+  {
+   "dia": 97,
+   "paraula": {
+    "text": "Omenie",
+    "llengua": "romanés",
+    "significat": "Ser bona persona: decent, amable i hospitalari"
+   },
+   "curiositat": {
+    "titol": "Una de les primeres novel·les la va escriure una dona.",
+    "text": "El Genji, de Murasaki Shikibu, fa uns mil anys."
+   },
+   "pregunta": "Quin hàbit li recomanaries al teu enemic?"
+  },
+  {
+   "dia": 98,
+   "paraula": {
+    "text": "Pantofolaio",
+    "llengua": "italià",
+    "significat": "Qui és feliç a casa amb les sabatilles posades"
+   },
+   "curiositat": {
+    "titol": "La trompa d’un elefant té desenes de milers de músculs.",
+    "text": "Tot el teu cos en té uns 600."
+   },
+   "pregunta": "Quina cosa fas igual que els teus pares?"
+  },
+  {
+   "dia": 99,
+   "paraula": {
+    "text": "Mít kliku",
+    "llengua": "txec",
+    "significat": "Tindre la maneta de la porta: tindre sort"
+   },
+   "curiositat": {
+    "titol": "Les ungles de les mans creixen més ràpid que les dels peus.",
+    "text": "Unes dos o tres vegades més."
+   },
+   "pregunta": "Quina app hauria d’existir i quina no?"
+  },
+  {
+   "dia": 100,
+   "paraula": {
+    "text": "IJsberen",
+    "llengua": "neerlandés",
+    "significat": "Caminar amunt i avall pensant, com un os polar"
+   },
+   "curiositat": {
+    "titol": "Els castors tenen les dents taronja.",
+    "text": "És pel ferro, que les fa més dures."
+   },
+   "pregunta": "Què li regalaries a algú que ja ho té tot?"
+  },
+  {
+   "dia": 101,
+   "paraula": {
+    "text": "Eselsbrücke",
+    "llengua": "alemany",
+    "significat": "Un pont d’ase: el truc per a recordar una cosa"
+   },
+   "curiositat": {
+    "titol": "Ciao ve d’esclau.",
+    "text": "En venecià: soc el teu servidor."
+   },
+   "pregunta": "Si el teu mòbil fora una persona, com et cauria?"
+  },
+  {
+   "dia": 102,
+   "paraula": {
+    "text": "Betsubara",
+    "llengua": "japonés",
+    "significat": "L’estómac de més que sempre queda per a les postres"
+   },
+   "curiositat": {
+    "titol": "Els ocells són dinosaures.",
+    "text": "Són els descendents dels que no es van extingir."
+   },
+   "pregunta": "Esternudar confeti o plorar llimonada?"
+  },
+  {
+   "dia": 103,
+   "paraula": {
+    "text": "Avos",
+    "llengua": "rus",
+    "significat": "Confiar que eixirà bé sense fer res perquè isca"
+   },
+   "curiositat": {
+    "titol": "Robot ve de treball forçat.",
+    "text": "En txec, robota. Ix en una obra del 1920."
+   },
+   "pregunta": "Què hauria de fer pudor per a avisar-nos?"
+  },
+  {
+   "dia": 104,
+   "paraula": {
+    "text": "Tsavt tanem",
+    "llengua": "armeni",
+    "significat": "Em quede el teu dolor: es diu a qui estimes"
+   },
+   "curiositat": {
+    "titol": "La Gioconda es va fer molt famosa quan la van robar.",
+    "text": "El 1911, un treballador se la va emportar baix de la bata."
+   },
+   "pregunta": "Quina tradició inventaries?"
+  },
+  {
+   "dia": 105,
+   "paraula": {
+    "text": "Forelsket",
+    "llengua": "noruec",
+    "significat": "L’eufòria de començar a enamorar-te"
+   },
+   "curiositat": {
+    "titol": "El diamant i la mina del llapis són el mateix.",
+    "text": "Carboni, però ordenat d’una altra manera."
+   },
+   "pregunta": "Anar sempre costera amunt o sempre contra el vent?"
+  },
+  {
+   "dia": 106,
+   "paraula": {
+    "text": "Cèilidh",
+    "llengua": "gaèlic escocés",
+    "significat": "Una vetlada de música, ball i històries amb gent"
+   },
+   "curiositat": {
+    "titol": "Les meduses no tenen cervell, ni cor, ni ossos.",
+    "text": "I porten més de 500 milions d’anys ací."
+   },
+   "pregunta": "Quin joc de l’escola tornaries a jugar demà?"
+  },
+  {
+   "dia": 107,
+   "paraula": {
+    "text": "Sonmat",
+    "llengua": "coreà",
+    "significat": "El gust de la mà: el toc especial de qui cuina"
+   },
+   "curiositat": {
+    "titol": "La temperatura més baixa mesurada és de 89 sota zero.",
+    "text": "A la base Vostok, a l’Antàrtida, el 1983."
+   },
+   "pregunta": "On van els calcetins que desapareixen?"
+  },
+  {
+   "dia": 108,
+   "paraula": {
+    "text": "Paratge",
+    "llengua": "occità",
+    "significat": "La noblesa del cor: honor, dret i igualtat"
+   },
+   "curiositat": {
+    "titol": "Hipopòtam vol dir cavall de riu.",
+    "text": "En grec, i amb molta imaginació."
+   },
+   "pregunta": "Amb qui estaries bé en silenci tres hores?"
+  },
+  {
+   "dia": 109,
+   "paraula": {
+    "text": "Owambe",
+    "llengua": "ioruba",
+    "significat": "Una festa enorme on tots van mudats"
+   },
+   "curiositat": {
+    "titol": "Els tigres tenen ratlles fins i tot a la pell.",
+    "text": "Si els afaitares, encara se’ls veurien."
+   },
+   "pregunta": "De quin animal voldries tindre la cua?"
+  },
+  {
+   "dia": 110,
+   "paraula": {
+    "text": "Qualunquismo",
+    "llengua": "italià",
+    "significat": "Passar de la política pensant que tots són iguals"
+   },
+   "curiositat": {
+    "titol": "Company és amb qui compartixes el pa.",
+    "text": "Del llatí cum i panis."
+   },
+   "pregunta": "Viure sense dilluns o amb dos divendres?"
+  },
+  {
+   "dia": 111,
+   "paraula": {
+    "text": "Terroir",
+    "llengua": "francés",
+    "significat": "El que la terra, el clima i la gent deixen en un producte"
+   },
+   "curiositat": {
+    "titol": "Hi ha una gambeta que dispara bambolles.",
+    "text": "El soroll deixa atordida la presa."
+   },
+   "pregunta": "Quina moda tornarà i t’agafarà amb la roba guardada?"
+  },
+  {
+   "dia": 112,
+   "paraula": {
+    "text": "Gurfa",
+    "llengua": "àrab",
+    "significat": "L’aigua que cap en una mà"
+   },
+   "curiositat": {
+    "titol": "A Gal·les hi ha un poble amb 58 lletres.",
+    "text": "Té estació de tren i un cartell molt llarg."
+   },
+   "pregunta": "Quin objecte teu mereix jubilar-se?"
+  },
+  {
+   "dia": 113,
+   "paraula": {
+    "text": "Nrimo",
+    "llengua": "javanés",
+    "significat": "Acceptar amb serenitat el que et toca"
+   },
+   "curiositat": {
+    "titol": "Una abella fa ben poca mel en tota la vida.",
+    "text": "Una dotzena part d’una culleradeta."
+   },
+   "pregunta": "Quin invent del món li explicaries a una àvia medieval?"
+  },
+  {
+   "dia": 114,
+   "paraula": {
+    "text": "Jäääär",
+    "llengua": "estonià",
+    "significat": "La vora del gel, amb quatre as seguides"
+   },
+   "curiositat": {
+    "titol": "A Samoa van saltar-se un dia sencer.",
+    "text": "El 30 de desembre del 2011 no va existir."
+   },
+   "pregunta": "Quin color falta en el món?"
+  },
+  {
+   "dia": 115,
+   "paraula": {
+    "text": "Smirr",
+    "llengua": "escocés",
+    "significat": "Una pluja finíssima que quasi no es nota"
+   },
+   "curiositat": {
+    "titol": "A l’espai no hi ha sons.",
+    "text": "No hi ha aire que els porte."
+   },
+   "pregunta": "Quin és el primer record que tens?"
+  },
+  {
+   "dia": 116,
+   "paraula": {
+    "text": "Thương",
+    "llengua": "vietnamita",
+    "significat": "Un amor tranquil, fet de cura i de tendresa"
+   },
+   "curiositat": {
+    "titol": "El limó sura i la llima s’afona.",
+    "text": "Quasi sempre: prova-ho en un got."
+   },
+   "pregunta": "Sobre què has canviat d’opinió?"
+  },
+  {
+   "dia": 117,
+   "paraula": {
+    "text": "Sabai",
+    "llengua": "tailandés",
+    "significat": "Estar bé, còmode i sense preocupacions"
+   },
+   "curiositat": {
+    "titol": "Les vaques tenen millors amigues.",
+    "text": "I s’estressen menys quan estan juntes."
+   },
+   "pregunta": "Què li posaries a l’arròs per a provocar un escàndol?"
+  },
+  {
+   "dia": 118,
+   "paraula": {
+    "text": "Sevdah",
+    "llengua": "bosnià",
+    "significat": "La melancolia d’amor que es canta"
+   },
+   "curiositat": {
+    "titol": "El teu cos brilla.",
+    "text": "Però la llum és unes mil vegades massa feble per a vore-la."
+   },
+   "pregunta": "Quin gest de hui repetiries demà?"
+  },
+  {
+   "dia": 119,
+   "paraula": {
+    "text": "Tapetenwechsel",
+    "llengua": "alemany",
+    "significat": "Canviar de paper de paret: necessitar un canvi d’aires"
+   },
+   "curiositat": {
+    "titol": "Per a saber si un ou és cuit, fes-lo girar.",
+    "text": "El cru gira mal, perquè es mou per dins."
+   },
+   "pregunta": "Què seria més útil: una cadira que vola o un got infinit?"
+  },
+  {
+   "dia": 120,
+   "paraula": {
+    "text": "Kuchisabishii",
+    "llengua": "japonés",
+    "significat": "Menjar per avorriment: la boca se sent sola"
+   },
+   "curiositat": {
+    "titol": "Els axolots poden fer créixer una pota nova.",
+    "text": "I també reparar parts del cor i del cervell."
+   },
+   "pregunta": "Quin professor recordes, i per què?"
+  },
+  {
+   "dia": 121,
+   "paraula": {
+    "text": "Xīnkǔ",
+    "llengua": "xinés",
+    "significat": "Reconéixer a algú el cansament del seu esforç"
+   },
+   "curiositat": {
+    "titol": "La primera webcam vigilava una cafetera.",
+    "text": "Era a Cambridge, per a no fer el viatge debades."
+   },
+   "pregunta": "Quin monstre et cauria bé?"
+  },
+  {
+   "dia": 122,
+   "paraula": {
+    "text": "Sgrìob",
+    "llengua": "gaèlic escocés",
+    "significat": "El pessigolleig al llavi abans de beure un whisky"
+   },
+   "curiositat": {
+    "titol": "La gran taca de Júpiter és una tempesta.",
+    "text": "Més gran que la Terra, i dura des de fa segles."
+   },
+   "pregunta": "A qui li donaries un premi hui, i de què?"
+  },
+  {
+   "dia": 123,
+   "paraula": {
+    "text": "Ma",
+    "llengua": "japonés",
+    "significat": "El buit entre les coses, que també té significat"
+   },
+   "curiositat": {
+    "titol": "El tap del boli té un forat per a salvar vides.",
+    "text": "Si algú se l’empassa, deixa passar aire."
+   },
+   "pregunta": "Quin seria el teu punt feble com a superheroi?"
+  },
+  {
+   "dia": 124,
+   "paraula": {
+    "text": "Vobba",
+    "llengua": "suec",
+    "significat": "Quedar-se a casa amb el xiquet malalt i treballar igualment"
+   },
+   "curiositat": {
+    "titol": "A Saturn hi ha una tempesta en forma d’hexàgon.",
+    "text": "Està al pol nord, i hi cabria la Terra."
+   },
+   "pregunta": "Qui faria de tu en una pel·lícula?"
+  },
+  {
+   "dia": 125,
+   "paraula": {
+    "text": "Màntūntūn",
+    "llengua": "xinés",
+    "significat": "Fer les coses tan a poc a poc que desesperes els altres"
+   },
+   "curiositat": {
+    "titol": "Les llavors de la maduixa són els seus fruits.",
+    "text": "En porta unes 200 per fora."
+   },
+   "pregunta": "Què no ha canviat gens en tu des de xiquet?"
+  },
+  {
+   "dia": 126,
+   "paraula": {
+    "text": "Morgenmuffel",
+    "llengua": "alemany",
+    "significat": "Qui està de mal humor de bon matí"
+   },
+   "curiositat": {
+    "titol": "Un albatros pot passar anys sense xafar terra.",
+    "text": "Dorm i menja en alta mar."
+   },
+   "pregunta": "Menjar sempre fred o sempre massa calent?"
+  },
+  {
+   "dia": 127,
+   "paraula": {
+    "text": "Dor",
+    "llengua": "romanés",
+    "significat": "Enyorar algú o un lloc fins que fa mal"
+   },
+   "curiositat": {
+    "titol": "Haití i Liechtenstein tenien la mateixa bandera.",
+    "text": "Se’n van adonar als Jocs del 1936."
+   },
+   "pregunta": "Quina cosa hauria de poder-se llogar per hores?"
+  },
+  {
+   "dia": 128,
+   "paraula": {
+    "text": "Apricity",
+    "llengua": "anglés",
+    "significat": "La calor del sol en un dia d’hivern"
+   },
+   "curiositat": {
+    "titol": "En el teu cos hi ha tants bacteris com cèl·lules.",
+    "text": "Però són tan menuts que quasi no pesen."
+   },
+   "pregunta": "Quina por teua fa un poc de gràcia?"
+  },
+  {
+   "dia": 129,
+   "paraula": {
+    "text": "Ngabuburit",
+    "llengua": "indonesi",
+    "significat": "Passar l’estona fins que cau el sol en Ramadà"
+   },
+   "curiositat": {
+    "titol": "El Monopoly va nàixer per a criticar els monopolis.",
+    "text": "El va idear Lizzie Magie."
+   },
+   "pregunta": "Quin himne tindria la teua cuina?"
+  },
+  {
+   "dia": 130,
+   "paraula": {
+    "text": "Omotenashi",
+    "llengua": "japonés",
+    "significat": "Cuidar un convidat endevinant el que necessita, sense esperar res"
+   },
+   "curiositat": {
+    "titol": "Potser la nostra galàxia xocarà amb Andròmeda.",
+    "text": "Si passa, d’ací a milers de milions d’anys."
+   },
+   "pregunta": "Què t’agrada fer lentament?"
+  },
+  {
+   "dia": 131,
+   "paraula": {
+    "text": "Khalyava",
+    "llengua": "rus",
+    "significat": "Allò que aconseguixes debades i sense esforç"
+   },
+   "curiositat": {
+    "titol": "Els asteques pagaven amb grans de cacau.",
+    "text": "Literalment, els diners creixien als arbres."
+   },
+   "pregunta": "Quina paraula vos heu inventat a casa?"
+  },
+  {
+   "dia": 132,
+   "paraula": {
+    "text": "Otium",
+    "llengua": "llatí",
+    "significat": "El temps lliure dedicat a créixer i pensar"
+   },
+   "curiositat": {
+    "titol": "L’ornitorinc pon ous i dona llet.",
+    "text": "Quan en van portar un a Europa, pensaven que era una broma."
+   },
+   "pregunta": "Què li contaries a algú de l’any 1500?"
+  },
+  {
+   "dia": 133,
+   "paraula": {
+    "text": "Glaikit",
+    "llengua": "escocés",
+    "significat": "Amb cara de no enterar-se de res"
+   },
+   "curiositat": {
+    "titol": "Múscul vol dir ratolinet.",
+    "text": "En llatí. Mira’t el braç quan el mous."
+   },
+   "pregunta": "Quin electrodomèstic té més personalitat?"
+  },
+  {
+   "dia": 134,
+   "paraula": {
+    "text": "Ogooglebar",
+    "llengua": "suec",
+    "significat": "Que no es pot trobar a internet"
+   },
+   "curiositat": {
+    "titol": "Els gats adults miolen sobretot a les persones.",
+    "text": "Entre ells quasi no ho fan."
+   },
+   "pregunta": "Si els peixos tingueren tele, què mirarien?"
+  },
+  {
+   "dia": 135,
+   "paraula": {
+    "text": "Titchadesh",
+    "llengua": "hebreu",
+    "significat": "El que es diu a qui estrena una cosa"
+   },
+   "curiositat": {
+    "titol": "Les caixes negres dels avions són taronja.",
+    "text": "Així és més fàcil trobar-les."
+   },
+   "pregunta": "Quina textura ha tingut el dia?"
+  },
+  {
+   "dia": 136,
+   "paraula": {
+    "text": "Pohoda",
+    "llengua": "txec",
+    "significat": "Estar tranquil, a gust i sense cap problema"
+   },
+   "curiositat": {
+    "titol": "La falzia pot volar deu mesos sense parar.",
+    "text": "Menja i dorm en l’aire."
+   },
+   "pregunta": "Conéixer el futur o oblidar el ridícul?"
+  },
+  {
+   "dia": 137,
+   "paraula": {
+    "text": "Psithyrisma",
+    "llengua": "grec",
+    "significat": "El murmuri del vent entre les fulles"
+   },
+   "curiositat": {
+    "titol": "S’ha jugat al golf a la Lluna.",
+    "text": "Alan Shepard hi va pegar dos boles el 1971."
+   },
+   "pregunta": "Si hui tinguera un botó de repetir, el tocaries?"
+  },
+  {
+   "dia": 138,
+   "paraula": {
+    "text": "Davka",
+    "llengua": "hebreu",
+    "significat": "Precisament això, i a posta per a portar la contrària"
+   },
+   "curiositat": {
+    "titol": "Nova Zelanda va ser el primer país on van votar les dones.",
+    "text": "El 1893."
+   },
+   "pregunta": "Què faria la teua ombra amb un dia lliure?"
+  },
+  {
+   "dia": 139,
+   "paraula": {
+    "text": "Ya’aburnee",
+    "llengua": "àrab",
+    "significat": "Que m’enterres tu: no voldria viure sense tu"
+   },
+   "curiositat": {
+    "titol": "Les formigues no tenen pulmons.",
+    "text": "L’aire els entra per foradets del cos."
+   },
+   "pregunta": "Quin animal fantàstic voldries que existira?"
+  },
+  {
+   "dia": 140,
+   "paraula": {
+    "text": "Kabelsalat",
+    "llengua": "alemany",
+    "significat": "L’embolic de cables de darrere de la taula"
+   },
+   "curiositat": {
+    "titol": "La taronja va donar nom al color.",
+    "text": "Abans, a Europa, solien dir-ne roig o groc."
+   },
+   "pregunta": "Quin moment històric voldries vore des d’una finestra?"
+  },
+  {
+   "dia": 141,
+   "paraula": {
+    "text": "Üşenmek",
+    "llengua": "turc",
+    "significat": "Que et faça perea fins i tot començar"
+   },
+   "curiositat": {
+    "titol": "Els víkings no portaven banyes al casc.",
+    "text": "És cosa de les òperes del segle XIX."
+   },
+   "pregunta": "Quina planta series en un balcó?"
+  },
+  {
+   "dia": 142,
+   "paraula": {
+    "text": "Jijivisha",
+    "llengua": "hindi",
+    "significat": "Les ganes fortes de viure"
+   },
+   "curiositat": {
+    "titol": "Un quart dels teus ossos està en els peus.",
+    "text": "Són 52 dels 206."
+   },
+   "pregunta": "Quin impost absurd posaries?"
+  },
+  {
+   "dia": 143,
+   "paraula": {
+    "text": "Txikiteo",
+    "llengua": "basc",
+    "significat": "Anar de bar en bar fent gotets amb la colla"
+   },
+   "curiositat": {
+    "titol": "Venus és més calent que Mercuri.",
+    "text": "Encara que està més lluny del Sol: l’atmosfera l’abriga."
+   },
+   "pregunta": "Què feies fa just deu anys?"
+  },
+  {
+   "dia": 144,
+   "paraula": {
+    "text": "Cianalas",
+    "llengua": "gaèlic escocés",
+    "significat": "L’enyorança profunda de la terra on vas nàixer"
+   },
+   "curiositat": {
+    "titol": "La gambeta mantis pega un colp com una bala.",
+    "text": "És tan ràpid que fa bullir l’aigua un instant."
+   },
+   "pregunta": "Quin animal portaries a un sopar formal?"
+  },
+  {
+   "dia": 145,
+   "paraula": {
+    "text": "Menefreghista",
+    "llengua": "italià",
+    "significat": "Algú a qui tot li dona igual"
+   },
+   "curiositat": {
+    "titol": "Hi ha un lloc on els veïns solen ser astronautes.",
+    "text": "És el punt Nemo, al Pacífic, lluníssim de qualsevol costa."
+   },
+   "pregunta": "Escriure una cançó famosa o descobrir una illa?"
+  },
+  {
+   "dia": 146,
+   "paraula": {
+    "text": "Innerer Schweinehund",
+    "llengua": "alemany",
+    "significat": "El gos porc de dins que et diu que ho deixes per a demà"
+   },
+   "curiositat": {
+    "titol": "Els polps pensen també amb els braços.",
+    "text": "Hi tenen dos terços de les neurones."
+   },
+   "pregunta": "Quina salsa duries en una pistola d’aigua?"
+  },
+  {
+   "dia": 147,
+   "paraula": {
+    "text": "Chindōgu",
+    "llengua": "japonés",
+    "significat": "Un invent enginyós que resol un problema i és completament inútil"
+   },
+   "curiositat": {
+    "titol": "L’estàtua de la Llibertat era de color coure.",
+    "text": "El verd va vindre amb els anys."
+   },
+   "pregunta": "Què vendries en una botiga de coses impossibles?"
+  },
+  {
+   "dia": 148,
+   "paraula": {
+    "text": "Ahimsa",
+    "llengua": "sànscrit",
+    "significat": "No fer mal a cap ésser viu"
+   },
+   "curiositat": {
+    "titol": "Vacuna ve de vaca.",
+    "text": "La primera es va fer amb la verola bovina."
+   },
+   "pregunta": "Si només pogueres esmorzar una cosa, quina?"
+  },
+  {
+   "dia": 149,
+   "paraula": {
+    "text": "Filotimo",
+    "llengua": "grec",
+    "significat": "L’honor de fer el que està bé, encara que no et convinga"
+   },
+   "curiositat": {
+    "titol": "El primer SMS deia bon Nadal.",
+    "text": "Es va enviar el desembre de 1992."
+   },
+   "pregunta": "Qui guanyaria: mil caragols o un porter automàtic?"
+  },
+  {
+   "dia": 150,
+   "paraula": {
+    "text": "Sitzfleisch",
+    "llengua": "alemany",
+    "significat": "La capacitat d’aguantar assegut fins a acabar la faena"
+   },
+   "curiositat": {
+    "titol": "L’or del teu anell ve de les estreles.",
+    "text": "Es va formar en xocs i explosions d’estreles."
+   },
+   "pregunta": "Quin menjar prohibiries una setmana?"
+  },
+  {
+   "dia": 151,
+   "paraula": {
+    "text": "Yoko meshi",
+    "llengua": "japonés",
+    "significat": "L’estrés de parlar una llengua estrangera"
+   },
+   "curiositat": {
+    "titol": "Els salmons tornen al riu on van nàixer.",
+    "text": "Al final, el troben per l’olor."
+   },
+   "pregunta": "Quina estàtua es mouria si no mirares?"
+  },
+  {
+   "dia": 152,
+   "paraula": {
+    "text": "Fare la scarpetta",
+    "llengua": "italià",
+    "significat": "Sucar pa a la salsa fins a deixar el plat net"
+   },
+   "curiositat": {
+    "titol": "La còrnia no té sang.",
+    "text": "Agafa l’oxigen directament de l’aire."
+   },
+   "pregunta": "Amb qui compartiries l’últim tros de pizza?"
+  },
+  {
+   "dia": 153,
+   "paraula": {
+    "text": "Cafuné",
+    "llengua": "portugués",
+    "significat": "Passar els dits pels cabells d’algú que estimes"
+   },
+   "curiositat": {
+    "titol": "Desastre vol dir mala estrela.",
+    "text": "De quan es culpava el cel de tot."
+   },
+   "pregunta": "Quin objecte màgic trobaries en un mercat de segona mà?"
+  },
+  {
+   "dia": 154,
+   "paraula": {
+    "text": "Tatemae",
+    "llengua": "japonés",
+    "significat": "La cara que mostres en públic, penses el que penses"
+   },
+   "curiositat": {
+    "titol": "La primera foto d’un forat negre és del 2019.",
+    "text": "En realitat, es veu la llum que l’envolta."
+   },
+   "pregunta": "Quin poble té el millor nom?"
+  },
+  {
+   "dia": 155,
+   "paraula": {
+    "text": "Honbap",
+    "llengua": "coreà",
+    "significat": "Menjar a soles, i tan a gust"
+   },
+   "curiositat": {
+    "titol": "Al món es parlen unes 7.000 llengües.",
+    "text": "Quasi la mitat estan en perill."
+   },
+   "pregunta": "Quina notícia bona voldries llegir demà?"
+  },
+  {
+   "dia": 156,
+   "paraula": {
+    "text": "Qarrtsiluni",
+    "llengua": "inuktitut",
+    "significat": "Esperar junts en la foscor que passe una cosa"
+   },
+   "curiositat": {
+    "titol": "Els borinots juguen a pilota.",
+    "text": "En un estudi rodaven boletes sense cap premi."
+   },
+   "pregunta": "Quin vilà tenia un poc de raó?"
+  },
+  {
+   "dia": 157,
+   "paraula": {
+    "text": "Passeggiata",
+    "llengua": "italià",
+    "significat": "La volta de la vesprada per a vore gent i que et vegen"
+   },
+   "curiositat": {
+    "titol": "Quarantena ve de quaranta.",
+    "text": "Els dies que esperaven els barcos abans d’entrar a Venècia."
+   },
+   "pregunta": "Què hi ha al final de l’arc de Sant Martí?"
+  },
+  {
+   "dia": 158,
+   "paraula": {
+    "text": "Mai pen rai",
+    "llengua": "tailandés",
+    "significat": "No passa res, no et preocupes"
+   },
+   "curiositat": {
+    "titol": "Les petjades de la Lluna encara hi són.",
+    "text": "Allí no hi ha vent ni pluja que les esborre."
+   },
+   "pregunta": "Quin objecte no saps tirar, i per què?"
+  },
+  {
+   "dia": 159,
+   "paraula": {
+    "text": "Ćeif",
+    "llengua": "serbi",
+    "significat": "El caprici personal de fer una cosa exactament a la teua manera"
+   },
+   "curiositat": {
+    "titol": "Català a l’atac es llig igual al revés.",
+    "text": "Això és un palíndrom."
+   },
+   "pregunta": "Quin costum d’ara farà riure d’ací a cent anys?"
+  },
+  {
+   "dia": 160,
+   "paraula": {
+    "text": "Utepils",
+    "llengua": "noruec",
+    "significat": "La primera cervesa a l’aire lliure quan torna el sol"
+   },
+   "curiositat": {
+    "titol": "Els camaleons no canvien de color per a amagar-se.",
+    "text": "Sobretot ho fan per a comunicar-se i regular la calor."
+   },
+   "pregunta": "Quin acudit et fa riure encara que siga roín?"
+  },
+  {
+   "dia": 161,
+   "paraula": {
+    "text": "Santosha",
+    "llengua": "sànscrit",
+    "significat": "Estar content amb el que hi ha"
+   },
+   "curiositat": {
+    "titol": "Els tacons els portaven els hòmens.",
+    "text": "Genets perses, per a no perdre els estreps."
+   },
+   "pregunta": "Què faria un robot en el seu dia lliure?"
+  },
+  {
+   "dia": 162,
+   "paraula": {
+    "text": "Honne",
+    "llengua": "japonés",
+    "significat": "El que penses de veritat i no dius"
+   },
+   "curiositat": {
+    "titol": "El signe & són dos lletres abraçades.",
+    "text": "La e i la t: et, en llatí."
+   },
+   "pregunta": "Si fores alcalde un dia, què inauguraries?"
+  },
+  {
+   "dia": 163,
+   "paraula": {
+    "text": "Drachenfutter",
+    "llengua": "alemany",
+    "significat": "El regal per a calmar la parella quan l’has feta grossa"
+   },
+   "curiositat": {
+    "titol": "El calci dels teus ossos es va fer en una estrela.",
+    "text": "Literalment, eres pols d’estreles."
+   },
+   "pregunta": "Un any sense sucre o sense mòbil?"
+  },
+  {
+   "dia": 164,
+   "paraula": {
+    "text": "Resfeber",
+    "llengua": "suec",
+    "significat": "Els nervis i les ganes just abans d’un viatge"
+   },
+   "curiositat": {
+    "titol": "A València hi ha una façana de 107 centímetres.",
+    "text": "Està a la plaça de Lope de Vega."
+   },
+   "pregunta": "Quina paraula hauria d’existir i no existix?"
+  },
+  {
+   "dia": 165,
+   "paraula": {
+    "text": "Chalupář",
+    "llengua": "txec",
+    "significat": "Qui passa cada cap de setmana arreglant la caseta del camp"
+   },
+   "curiositat": {
+    "titol": "Compartixes més o menys la mitat dels gens amb un plàtan.",
+    "text": "Tots els éssers vius venim del mateix lloc."
+   },
+   "pregunta": "Quina mania de menut encara tens?"
+  },
+  {
+   "dia": 166,
+   "paraula": {
+    "text": "Aduantas",
+    "llengua": "irlandés",
+    "significat": "La inquietud d’estar en un lloc desconegut"
+   },
+   "curiositat": {
+    "titol": "Les medalles d’or olímpiques són quasi tot plata.",
+    "text": "Només porten uns sis grams d’or."
+   },
+   "pregunta": "Quin menjar hauria de tindre dia nacional?"
+  },
+  {
+   "dia": 167,
+   "paraula": {
+    "text": "Luftmensch",
+    "llengua": "jiddisch",
+    "significat": "Algú que viu en els núvols, sense faena clara"
+   },
+   "curiositat": {
+    "titol": "La bandera del Nepal no és un rectangle.",
+    "text": "És l’única d’un país que no té quatre costats."
+   },
+   "pregunta": "Quin senyal de trànsit faria falta?"
+  },
+  {
+   "dia": 168,
+   "paraula": {
+    "text": "Tonalli",
+    "llengua": "nàhuatl",
+    "significat": "La calor i la força vital amb què naixes"
+   },
+   "curiositat": {
+    "titol": "OK va nàixer d’una broma.",
+    "text": "Unes sigles mal escrites en un diari de Boston, el 1839."
+   },
+   "pregunta": "Quina cosa fas bé i quasi ningú ho sap?"
+  },
+  {
+   "dia": 169,
+   "paraula": {
+    "text": "Zweisamkeit",
+    "llengua": "alemany",
+    "significat": "Estar a soles, però de dos en dos"
+   },
+   "curiositat": {
+    "titol": "Les aranyes tenen la sang blavosa.",
+    "text": "Porta coure en lloc de ferro."
+   },
+   "pregunta": "Quin lema posaries a l’entrada del poble?"
+  },
+  {
+   "dia": 170,
+   "paraula": {
+    "text": "Tauhi vā",
+    "llengua": "tongà",
+    "significat": "Cuidar l’espai que hi ha entre tu i els altres"
+   },
+   "curiositat": {
+    "titol": "Mònaco és més menut que Central Park.",
+    "text": "I hi viuen unes 38.000 persones."
+   },
+   "pregunta": "Mil euros ara o un secret molt bo?"
+  },
+  {
+   "dia": 171,
+   "paraula": {
+    "text": "Boketto",
+    "llengua": "japonés",
+    "significat": "Quedar-se mirant a la llunyania sense pensar en res"
+   },
+   "curiositat": {
+    "titol": "El primer vídeo de YouTube és d’un xic en un zoo.",
+    "text": "Dura 19 segons i ixen elefants."
+   },
+   "pregunta": "Quin desig demanaries que cabera en una caixa de sabates?"
+  },
+  {
+   "dia": 172,
+   "paraula": {
+    "text": "Swither",
+    "llengua": "escocés",
+    "significat": "No saber decidir-se entre dues coses"
+   },
+   "curiositat": {
+    "titol": "El croissant ve d’Àustria.",
+    "text": "A França el van fer famós, i de fulls."
+   },
+   "pregunta": "Quin dia de l’any hauria de durar el doble?"
+  },
+  {
+   "dia": 173,
+   "paraula": {
+    "text": "Lítost",
+    "llengua": "txec",
+    "significat": "El turment de vore de colp la pròpia misèria"
+   },
+   "curiositat": {
+    "titol": "Hi ha un ocell que decora amb coses blaves per a lligar.",
+    "text": "Si troba un tap blau de botella, millor."
+   },
+   "pregunta": "Quin plat et recorda a algú?"
+  },
+  {
+   "dia": 174,
+   "paraula": {
+    "text": "Kuidaore",
+    "llengua": "japonés",
+    "significat": "Arruïnar-se de tant gastar en menjar bé"
+   },
+   "curiositat": {
+    "titol": "La vainilla ve d’una orquídia.",
+    "text": "I quasi sempre es pol·linitza a mà."
+   },
+   "pregunta": "Si pogueres guardar un minut de hui, quin seria?"
+  },
+  {
+   "dia": 175,
+   "paraula": {
+    "text": "Bothántaíocht",
+    "llengua": "irlandés",
+    "significat": "Anar de casa en casa per a assabentar-se dels xafardejos"
+   },
+   "curiositat": {
+    "titol": "Les gotes de pluja no tenen forma de llàgrima.",
+    "text": "Pareixen més un panet d’hamburguesa."
+   },
+   "pregunta": "Quin tros de la paella és el teu?"
+  },
+  {
+   "dia": 176,
+   "paraula": {
+    "text": "Gemas",
+    "llengua": "indonesi",
+    "significat": "Les ganes de pessigar una cosa molt graciosa"
+   },
+   "curiositat": {
+    "titol": "França té més fusos horaris que Rússia.",
+    "text": "Dotze, gràcies a les illes d’ultramar."
+   },
+   "pregunta": "On enterraries un tresor?"
+  },
+  {
+   "dia": 177,
+   "paraula": {
+    "text": "Auzolan",
+    "llengua": "basc",
+    "significat": "La faena que fa el poble junt per al bé de tots"
+   },
+   "curiositat": {
+    "titol": "En un avió, el menjar té menys gust.",
+    "text": "L’aire sec i el soroll apaguen el sabor."
+   },
+   "pregunta": "Si la Lluna tinguera un veí, qui seria?"
+  },
+  {
+   "dia": 178,
+   "paraula": {
+    "text": "Prozvonit",
+    "llengua": "txec",
+    "significat": "Fer una cridada perduda perquè et tornen la cridada"
+   },
+   "curiositat": {
+    "titol": "Les cabres tenen les pupil·les rectangulars.",
+    "text": "Així veuen quasi tot el que tenen al voltant."
+   },
+   "pregunta": "Quina multa posaries tu?"
+  },
+  {
+   "dia": 179,
+   "paraula": {
+    "text": "Talkoot",
+    "llengua": "finés",
+    "significat": "Ajuntar-se per a fer debades una faena entre tots"
+   },
+   "curiositat": {
+    "titol": "Les empremtes es formen abans de nàixer.",
+    "text": "I ni els bessons idèntics les tenen iguals."
+   },
+   "pregunta": "Quina cara tindria el teu dilluns?"
+  },
+  {
+   "dia": 180,
+   "paraula": {
+    "text": "Vorfreude",
+    "llengua": "alemany",
+    "significat": "L’alegria d’esperar una cosa bona"
+   },
+   "curiositat": {
+    "titol": "Els pingüins papua regalen pedres a la parella.",
+    "text": "Són per al niu, i les bones es roben."
+   },
+   "pregunta": "Si hui fora una falla, què hi hauria dalt de tot?"
+  },
+  {
+   "dia": 181,
+   "paraula": {
+    "text": "Otsukaresama",
+    "llengua": "japonés",
+    "significat": "Agrair a algú l’esforç i el cansament del dia"
+   },
+   "curiositat": {
+    "titol": "Plutó té quasi la mateixa superfície que Rússia.",
+    "text": "Uns 17 milions de quilòmetres quadrats."
+   },
+   "pregunta": "Què menjaries si ningú t’estiguera mirant?"
+  },
+  {
+   "dia": 182,
+   "paraula": {
+    "text": "Cazzimma",
+    "llengua": "napolità",
+    "significat": "Una astúcia un poc roïna per a eixir guanyant"
+   },
+   "curiositat": {
+    "titol": "Les orques són dofins.",
+    "text": "Els més grans de la família."
+   },
+   "pregunta": "Quin ball et representa?"
+  },
+  {
+   "dia": 183,
+   "paraula": {
+    "text": "Iktsuarpok",
+    "llengua": "inuktitut",
+    "significat": "Eixir una vegada i una altra a vore si arriba algú"
+   },
+   "curiositat": {
+    "titol": "El wasabi que coneixes quasi mai és wasabi.",
+    "text": "Sol ser rave picant amb colorant."
+   },
+   "pregunta": "Què hi hauria a la teua plaça ideal?"
+  },
+  {
+   "dia": 184,
+   "paraula": {
+    "text": "Smultronställe",
+    "llengua": "suec",
+    "significat": "El teu raconet especial, on creixen maduixes silvestres"
+   },
+   "curiositat": {
+    "titol": "Els gats no noten el gust dolç.",
+    "text": "Els falta un gen que nosaltres sí que tenim."
+   },
+   "pregunta": "Què trobaria un arqueòleg al teu calaix?"
+  },
+  {
+   "dia": 185,
+   "paraula": {
+    "text": "Desbundar",
+    "llengua": "portugués",
+    "significat": "Perdre la vergonya i passar-ho bé de veritat"
+   },
+   "curiositat": {
+    "titol": "Àfrica toca els quatre hemisferis.",
+    "text": "És l’únic continent que ho fa clarament."
+   },
+   "pregunta": "A quin lloc portaries algú per a impressionar-lo?"
+  },
+  {
+   "dia": 186,
+   "paraula": {
+    "text": "Zugzwang",
+    "llengua": "alemany",
+    "significat": "Haver de moure fitxa quan qualsevol moviment t’empitjora"
+   },
+   "curiositat": {
+    "titol": "Taronja és una paraula viatgera.",
+    "text": "Va passar pel persa i l’àrab abans d’arribar ací."
+   },
+   "pregunta": "Quina cosa et sap greu tirar?"
+  },
+  {
+   "dia": 187,
+   "paraula": {
+    "text": "Ta’ârof",
+    "llengua": "persa",
+    "significat": "L’art d’insistir i rebutjar per cortesia"
+   },
+   "curiositat": {
+    "titol": "Els diamants es poden cremar.",
+    "text": "Amb prou calor i oxigen, desapareixen."
+   },
+   "pregunta": "Quin idioma parlarien els arbres?"
+  },
+  {
+   "dia": 188,
+   "paraula": {
+    "text": "Pålegg",
+    "llengua": "noruec",
+    "significat": "Qualsevol cosa que es puga posar damunt d’una llesca de pa"
+   },
+   "curiositat": {
+    "titol": "El cor d’una balena blava pesa com una moto.",
+    "text": "Uns 180 quilos."
+   },
+   "pregunta": "Quin nom posaries a un planeta?"
+  },
+  {
+   "dia": 189,
+   "paraula": {
+    "text": "Hüzün",
+    "llengua": "turc",
+    "significat": "Una melancolia compartida, com la d’Istanbul"
+   },
+   "curiositat": {
+    "titol": "El mapa del metro de Londres menteix a posta.",
+    "text": "Les distàncies són falses perquè s’entenga millor."
+   },
+   "pregunta": "Quin anunci t’has après sense voler?"
+  },
+  {
+   "dia": 190,
+   "paraula": {
+    "text": "Riquiño",
+    "llengua": "gallec",
+    "significat": "Algú o alguna cosa menuda que cau bé i fa gràcia"
+   },
+   "curiositat": {
+    "titol": "Respires més per un forat del nas que per l’altre.",
+    "text": "I van canviant cada poques hores."
+   },
+   "pregunta": "Si hui fora un joc de taula, quin seria?"
+  },
+  {
+   "dia": 191,
+   "paraula": {
+    "text": "Glas wen",
+    "llengua": "gal·lés",
+    "significat": "Un somriure blau: el que és fals i burleta"
+   },
+   "curiositat": {
+    "titol": "Einstein no va suspendre matemàtiques.",
+    "text": "Als quinze anys ja sabia càlcul."
+   },
+   "pregunta": "Quin insecte seria millor amic teu?"
+  },
+  {
+   "dia": 192,
+   "paraula": {
+    "text": "Kairos",
+    "llengua": "grec antic",
+    "significat": "El moment just per a actuar"
+   },
+   "curiositat": {
+    "titol": "Els coales dormen fins a 20 hores al dia.",
+    "text": "Les fulles d’eucaliptus donen molt poca energia."
+   },
+   "pregunta": "Quin so de ta casa enyoraries?"
+  },
+  {
+   "dia": 193,
+   "paraula": {
+    "text": "Mokita",
+    "llengua": "kivila",
+    "significat": "La veritat que tots saben i ningú diu"
+   },
+   "curiositat": {
+    "titol": "Un dels éssers vius més grans del món és un fong.",
+    "text": "A Oregon n’hi ha un que ocupa quasi deu quilòmetres quadrats."
+   },
+   "pregunta": "Què diria de tu el teu jo de huitanta anys?"
+  },
+  {
+   "dia": 194,
+   "paraula": {
+    "text": "Xodó",
+    "llengua": "portugués",
+    "significat": "Una persona o cosa per qui tens una debilitat tendra"
+   },
+   "curiositat": {
+    "titol": "Les ovelles reconeixen cares.",
+    "text": "Poden recordar-ne unes cinquanta durant anys."
+   },
+   "pregunta": "Quina benedicció absurda li regalaries a un amic?"
+  },
+  {
+   "dia": 195,
+   "paraula": {
+    "text": "Retranca",
+    "llengua": "gallec",
+    "significat": "La ironia amagada de qui no diu mai ni sí ni no"
+   },
+   "curiositat": {
+    "titol": "Austràlia va perdre una guerra contra uns ocells.",
+    "text": "Eren emús, i va ser el 1932."
+   },
+   "pregunta": "Quin botó afegiries al comandament de la tele?"
+  },
+  {
+   "dia": 196,
+   "paraula": {
+    "text": "Asclán",
+    "llengua": "irlandés",
+    "significat": "El que et cap davall del braç"
+   },
+   "curiositat": {
+    "titol": "La llengua d’una girafa fa quasi mig metre.",
+    "text": "I és fosca, potser per a no cremar-se al sol."
+   },
+   "pregunta": "Quin menjar et representa millor?"
+  },
+  {
+   "dia": 197,
+   "paraula": {
+    "text": "Aspaldiko",
+    "llengua": "basc",
+    "significat": "El que dius amb alegria a qui feia molt que no veies"
+   },
+   "curiositat": {
+    "titol": "La planta carnívora sap comptar.",
+    "text": "Es tanca si la toquen dos vegades en pocs segons."
+   },
+   "pregunta": "Quina és la teua opinió menys important i més ferma?"
+  },
+  {
+   "dia": 198,
+   "paraula": {
+    "text": "Coisar",
+    "llengua": "portugués",
+    "significat": "El verb que servix per a quan no t’ix el verb"
+   },
+   "curiositat": {
+    "titol": "Cada cèl·lula guarda uns dos metres d’ADN.",
+    "text": "Ben plegadet, en un nucli microscòpic."
+   },
+   "pregunta": "Si la por fora una mascota, com li diries?"
+  },
+  {
+   "dia": 199,
+   "paraula": {
+    "text": "Voorpret",
+    "llengua": "neerlandés",
+    "significat": "La diversió que comença abans de la festa"
+   },
+   "curiositat": {
+    "titol": "Cervantes va salvar el Tirant lo Blanc de la foguera.",
+    "text": "En el Quixot en diu el millor llibre del món."
+   },
+   "pregunta": "Quantes estreles li posaries a hui, i quina ressenya?"
+  },
+  {
+   "dia": 200,
+   "paraula": {
+    "text": "Outwith",
+    "llengua": "escocés",
+    "significat": "Fora de, més enllà dels límits d’una cosa"
+   },
+   "curiositat": {
+    "titol": "Un llamp és més calent que la superfície del Sol.",
+    "text": "Unes cinc vegades més."
+   },
+   "pregunta": "Què faries amb una capa que et fera invisible una hora?"
+  },
+  {
+   "dia": 201,
+   "paraula": {
+    "text": "Magari",
+    "llengua": "italià",
+    "significat": "Tant de bo, i també potser: depén de com ho digues"
+   },
+   "curiositat": {
+    "titol": "Que les carlotes et fan vore de nit és propaganda.",
+    "text": "Britànica, de la Segona Guerra Mundial."
+   },
+   "pregunta": "Muntanya, mar o sofà?"
+  },
+  {
+   "dia": 202,
+   "paraula": {
+    "text": "Khiimori",
+    "llengua": "mongol",
+    "significat": "La força i la bona estrella que et fan anar amunt"
+   },
+   "curiositat": {
+    "titol": "Al cim de l’Everest hi ha restes d’animals marins.",
+    "text": "Eixa roca va ser el fons d’un oceà."
+   },
+   "pregunta": "Si la teua casa fora un país, quina bandera tindria?"
+  },
+  {
+   "dia": 203,
+   "paraula": {
+    "text": "Dugnad",
+    "llengua": "noruec",
+    "significat": "La faena voluntària que fan els veïns tots junts"
+   },
+   "curiositat": {
+    "titol": "Els elefants adults no poden botar.",
+    "text": "Sempre mantenen almenys una pota a terra."
+   },
+   "pregunta": "Quin nom li posaries al vent de hui?"
+  },
+  {
+   "dia": 204,
+   "paraula": {
+    "text": "Skämskudde",
+    "llengua": "suec",
+    "significat": "El coixí per a tapar-te quan un altre fa el ridícul"
+   },
+   "curiositat": {
+    "titol": "La pell de gallina és un record de quan teníem pèl.",
+    "text": "Servia per a unflar-lo i conservar la calor."
+   },
+   "pregunta": "Quin animal té el millor pentinat?"
+  },
+  {
+   "dia": 205,
+   "paraula": {
+    "text": "Bérézina",
+    "llengua": "francés",
+    "significat": "Una derrota desastrosa, un desastre total"
+   },
+   "curiositat": {
+    "titol": "El primer producte amb codi de barres va ser un xiclet.",
+    "text": "A Ohio, el 1974."
+   },
+   "pregunta": "Si plogueren coses, què voldries que ploguera?"
+  },
+  {
+   "dia": 206,
+   "paraula": {
+    "text": "Itadakimasu",
+    "llengua": "japonés",
+    "significat": "El que es diu abans de menjar per a agrair tot el que hi ha al plat"
+   },
+   "curiositat": {
+    "titol": "Istanbul està en dos continents.",
+    "text": "Pots desdejunar a Àsia i dinar a Europa."
+   },
+   "pregunta": "Quina pregunta t’hauria agradat que et feren hui?"
+  },
+  {
+   "dia": 207,
+   "paraula": {
+    "text": "Filoxenia",
+    "llengua": "grec",
+    "significat": "Estimar i acollir el foraster"
+   },
+   "curiositat": {
+    "titol": "Els tardígrads han sobreviscut a l’espai.",
+    "text": "Fan menys d’un mil·límetre."
+   },
+   "pregunta": "Quin lloc hauria de tindre silenci obligatori?"
+  },
+  {
+   "dia": 208,
+   "paraula": {
+    "text": "Arbejdsglæde",
+    "llengua": "danés",
+    "significat": "La felicitat que et dona la teua faena"
+   },
+   "curiositat": {
+    "titol": "Una sonda porta música nostra fora del sistema solar.",
+    "text": "És la Voyager 1, amb un disc d’or."
+   },
+   "pregunta": "Si fores un llum, de quina classe series?"
+  },
+  {
+   "dia": 209,
+   "paraula": {
+    "text": "Lepak",
+    "llengua": "malai",
+    "significat": "Passar l’estona sense fer res amb els amics"
+   },
+   "curiositat": {
+    "titol": "Els pandes tenen un dit de més.",
+    "text": "És un os de la monyica que els ajuda a agafar el bambú."
+   },
+   "pregunta": "Què portaria un núvol en la motxilla?"
+  },
+  {
+   "dia": 210,
+   "paraula": {
+    "text": "Gluggaveður",
+    "llengua": "islandés",
+    "significat": "L’oratge que és bonic només des de la finestra"
+   },
+   "curiositat": {
+    "titol": "La torre Eiffel havia de durar vint anys.",
+    "text": "La va salvar l’antena de ràdio."
+   },
+   "pregunta": "Quin títol tindria la teua autobiografia?"
+  },
+  {
+   "dia": 211,
+   "paraula": {
+    "text": "Schnapsidee",
+    "llengua": "alemany",
+    "significat": "Una idea que només podia semblar bona havent begut"
+   },
+   "curiositat": {
+    "titol": "L’ornitorinc brilla baix de la llum ultraviolada.",
+    "text": "Es va descobrir fa ben poc, el 2020."
+   },
+   "pregunta": "Quin invent t’hauria resolt el dia?"
+  },
+  {
+   "dia": 212,
+   "paraula": {
+    "text": "Tizita",
+    "llengua": "amhàric",
+    "significat": "La memòria i l’enyorança fetes cançó"
+   },
+   "curiositat": {
+    "titol": "Marie Curie va guanyar dos Nobel de ciències distintes.",
+    "text": "Els seus quaderns encara són radioactius."
+   },
+   "pregunta": "Pa sense crosta o crosta sense pa?"
+  },
+  {
+   "dia": 213,
+   "paraula": {
+    "text": "Inat",
+    "llengua": "serbi",
+    "significat": "Fer una cosa per orgull i tossudesa, encara que et perjudique"
+   },
+   "curiositat": {
+    "titol": "Albufera vol dir la mar menuda.",
+    "text": "Ve de l’àrab al-buhayra."
+   },
+   "pregunta": "Quin tros de hui contaries en un sopar?"
+  },
+  {
+   "dia": 214,
+   "paraula": {
+    "text": "Ujamaa",
+    "llengua": "suahili",
+    "significat": "Viure i treballar en comú com una gran família"
+   },
+   "curiositat": {
+    "titol": "A Noruega hi ha un poble que es diu Hell.",
+    "text": "I a l’hivern es gela, sí."
+   },
+   "pregunta": "Què necessites per a dir que estàs a casa?"
+  },
+  {
+   "dia": 215,
+   "paraula": {
+    "text": "Besa",
+    "llengua": "albanés",
+    "significat": "La paraula donada, que es complix passe el que passe"
+   },
+   "curiositat": {
+    "titol": "La Lluna s’allunya de nosaltres.",
+    "text": "Uns 3,8 centímetres a l’any, com et creixen les ungles."
+   },
+   "pregunta": "Quin museu faria falta i no existix?"
+  },
+  {
+   "dia": 216,
+   "paraula": {
+    "text": "Desenrascanço",
+    "llengua": "portugués",
+    "significat": "Eixir d’un embolic improvisant amb el que tens"
+   },
+   "curiositat": {
+    "titol": "A Holanda, una tulipa va arribar a costar com una casa.",
+    "text": "Va ser el 1637, i de sobte va caure tot."
+   },
+   "pregunta": "Quin animal seria bon veí?"
+  },
+  {
+   "dia": 217,
+   "paraula": {
+    "text": "Jugaad",
+    "llengua": "hindi",
+    "significat": "Una solució enginyosa i barata per a eixir del pas"
+   },
+   "curiositat": {
+    "titol": "Un disc de vinil té un sol solc per cada cara.",
+    "text": "Un camí molt llarg en espiral."
+   },
+   "pregunta": "Quin detall de hui hauries d’haver fotografiat?"
+  },
+  {
+   "dia": 218,
+   "paraula": {
+    "text": "Hanafubuki",
+    "llengua": "japonés",
+    "significat": "La nevada de pètals quan cauen les flors del cirerer"
+   },
+   "curiositat": {
+    "titol": "El xocolate blanc no porta pasta de cacau.",
+    "text": "Només la mantega."
+   },
+   "pregunta": "Què et faria dir que sí sense pensar?"
+  },
+  {
+   "dia": 219,
+   "paraula": {
+    "text": "Jólabókaflóð",
+    "llengua": "islandés",
+    "significat": "La riuada de llibres que es regalen per Nadal"
+   },
+   "curiositat": {
+    "titol": "Nintendo es va fundar el 1889.",
+    "text": "Feia cartes de jugar."
+   },
+   "pregunta": "Si fores una clau, què obriries?"
+  },
+  {
+   "dia": 220,
+   "paraula": {
+    "text": "Akrasia",
+    "llengua": "grec antic",
+    "significat": "Saber què et convé i fer el contrari"
+   },
+   "curiositat": {
+    "titol": "La llengua d’un camaleó pot ser més llarga que el seu cos.",
+    "text": "I ix disparada en una fracció de segon."
+   },
+   "pregunta": "Què et fa perdre la noció del temps?"
+  },
+  {
+   "dia": 221,
+   "paraula": {
+    "text": "Fingerspitzengefühl",
+    "llengua": "alemany",
+    "significat": "El tacte per a portar bé una situació delicada"
+   },
+   "curiositat": {
+    "titol": "El cacauet no és un fruit sec.",
+    "text": "És un llegum, com les llentilles."
+   },
+   "pregunta": "Si hui fora una pel·lícula, quin títol tindria?"
+  },
+  {
+   "dia": 222,
+   "paraula": {
+    "text": "Mensch",
+    "llengua": "jiddisch",
+    "significat": "Una persona íntegra, de les bones de veritat"
+   },
+   "curiositat": {
+    "titol": "A la Terra hi ha més arbres que estreles a la galàxia.",
+    "text": "Uns tres bilions."
+   },
+   "pregunta": "Quin lloc t’ha fet sentir menut?"
+  },
+  {
+   "dia": 223,
+   "paraula": {
+    "text": "Ailiak",
+    "llengua": "búlgar",
+    "significat": "Viure amb calma i sense donar importància als problemes"
+   },
+   "curiositat": {
+    "titol": "Gener es diu així per un déu de dos cares.",
+    "text": "Janus mirava alhora l’any vell i el nou."
+   },
+   "pregunta": "Quin berenar faria la pau al món?"
+  },
+  {
+   "dia": 224,
+   "paraula": {
+    "text": "Chardi kala",
+    "llengua": "panjabi",
+    "significat": "Mantindre l’ànim alt fins i tot en els mals moments"
+   },
+   "curiositat": {
+    "titol": "Hi ha cigales que passen 17 anys davall terra.",
+    "text": "I després ixen totes alhora."
+   },
+   "pregunta": "Quin seria el teu doctorat absurd?"
+  },
+  {
+   "dia": 225,
+   "paraula": {
+    "text": "Shemomedjamo",
+    "llengua": "georgià",
+    "significat": "Menjar-s’ho tot sense voler, de bo que està"
+   },
+   "curiositat": {
+    "titol": "El palmerar d’Elx és el més gran d’Europa.",
+    "text": "Té prop de 200.000 palmeres."
+   },
+   "pregunta": "Quin lloc et posa de bon humor només d’arribar?"
+  },
+  {
+   "dia": 226,
+   "paraula": {
+    "text": "Tretår",
+    "llengua": "suec",
+    "significat": "La tercera tassa de café"
+   },
+   "curiositat": {
+    "titol": "El so va quatre vegades més ràpid dins de l’aigua.",
+    "text": "Per això costa saber d’on ve."
+   },
+   "pregunta": "Saber quan menteixen o saber quan t’estimen?"
+  },
+  {
+   "dia": 227,
+   "paraula": {
+    "text": "Bricoleur",
+    "llengua": "francés",
+    "significat": "Qui ho arregla tot amb el que té a mà"
+   },
+   "curiositat": {
+    "titol": "Els gossos suen pels coixinets de les potes.",
+    "text": "Per això, per a refrescar-se, panteixen."
+   },
+   "pregunta": "Quin tatuatge et faries si durara un mes?"
+  },
+  {
+   "dia": 228,
+   "paraula": {
+    "text": "Commuovere",
+    "llengua": "italià",
+    "significat": "Emocionar algú fins a tocar-lo per dins"
+   },
+   "curiositat": {
+    "titol": "A Papua Nova Guinea es parlen més de 800 llengües.",
+    "text": "És el país que en té més."
+   },
+   "pregunta": "Quin poder tindries, però només els dimarts?"
+  },
+  {
+   "dia": 229,
+   "paraula": {
+    "text": "Backpfeifengesicht",
+    "llengua": "alemany",
+    "significat": "Una cara que demana una bufetada"
+   },
+   "curiositat": {
+    "titol": "Les pilotes de tenis eren blanques.",
+    "text": "Es van fer grogues perquè es veren millor per la tele."
+   },
+   "pregunta": "Quin veí de ficció voldries tindre?"
+  },
+  {
+   "dia": 230,
+   "paraula": {
+    "text": "Tidsoptimist",
+    "llengua": "suec",
+    "significat": "Qui sempre fa tard perquè creu que té més temps del que té"
+   },
+   "curiositat": {
+    "titol": "Les cabres agafen accent.",
+    "text": "Les cries que creixen juntes acaben belant paregut."
+   },
+   "pregunta": "Si fores un ocell, a on aniries primer?"
+  },
+  {
+   "dia": 231,
+   "paraula": {
+    "text": "Juhannustaika",
+    "llengua": "finés",
+    "significat": "Els encanteris d’amor de la nit de Sant Joan"
+   },
+   "curiositat": {
+    "titol": "Els espills són un poc verds.",
+    "text": "Si en poses dos enfrontats, ho voràs."
+   },
+   "pregunta": "Una vida sense formatge o sense xocolate?"
+  },
+  {
+   "dia": 232,
+   "paraula": {
+    "text": "Murr-ma",
+    "llengua": "wagiman",
+    "significat": "Caminar per l’aigua buscant una cosa amb els peus"
+   },
+   "curiositat": {
+    "titol": "Hi ha una muntanya més alta que l’Everest.",
+    "text": "El Mauna Kea, si comptes des del fons de la mar."
+   },
+   "pregunta": "Si hui fora un carrer, com es diria?"
+  },
+  {
+   "dia": 233,
+   "paraula": {
+    "text": "Whakapapa",
+    "llengua": "maori",
+    "significat": "La genealogia que t’unix amb els avantpassats i la terra"
+   },
+   "curiositat": {
+    "titol": "Una de cada cinc espècies de mamífers és un ratpenat.",
+    "text": "N’hi ha més de 1.400."
+   },
+   "pregunta": "Què faries si no et poguera eixir mal?"
+  },
+  {
+   "dia": 234,
+   "paraula": {
+    "text": "Manja",
+    "llengua": "malai",
+    "significat": "Deixar-se mimar o mimar algú"
+   },
+   "curiositat": {
+    "titol": "La primera pàgina web encara es pot visitar.",
+    "text": "És del CERN, i parla de què és la web."
+   },
+   "pregunta": "Quina cosa faries aparéixer ara mateix?"
+  },
+  {
+   "dia": 235,
+   "paraula": {
+    "text": "Aloha",
+    "llengua": "hawaià",
+    "significat": "Hola, adeu i amor, tot en una paraula"
+   },
+   "curiositat": {
+    "titol": "El GPS funciona gràcies a Einstein.",
+    "text": "Sense la relativitat, erraria quilòmetres cada dia."
+   },
+   "pregunta": "Quina cua d’internet no entens?"
+  },
+  {
+   "dia": 236,
+   "paraula": {
+    "text": "Kogarashi",
+    "llengua": "japonés",
+    "significat": "El primer vent fred que avisa que arriba l’hivern"
+   },
+   "curiositat": {
+    "titol": "A Veneçuela hi ha un lloc amb llamps quasi cada nit.",
+    "text": "On el riu Catatumbo entra al llac Maracaibo."
+   },
+   "pregunta": "Viuries en un far, en un vagó o en un arbre?"
+  },
+  {
+   "dia": 237,
+   "paraula": {
+    "text": "L’esprit de l’escalier",
+    "llengua": "francés",
+    "significat": "La rèplica perfecta que se t’ocorre massa tard"
+   },
+   "curiositat": {
+    "titol": "El codi QR es va inventar per a peces de cotxe.",
+    "text": "Al Japó, el 1994."
+   },
+   "pregunta": "Quina persona hauria de tindre un pòdcast?"
+  },
+  {
+   "dia": 238,
+   "paraula": {
+    "text": "Milltir sgwâr",
+    "llengua": "gal·lés",
+    "significat": "La milla quadrada on et vas criar i que coneixes de memòria"
+   },
+   "curiositat": {
+    "titol": "Setembre vol dir el seté mes.",
+    "text": "En el calendari romà antic, l’any començava al març."
+   },
+   "pregunta": "Si fores una eina de cuina, quina series?"
+  },
+  {
+   "dia": 239,
+   "paraula": {
+    "text": "Mierenneuker",
+    "llengua": "neerlandés",
+    "significat": "Qui busca defectes en les coses més menudes"
+   },
+   "curiositat": {
+    "titol": "Les pilotes de golf tenen clots per a volar més.",
+    "text": "Llises, arribarien a la mitat."
+   },
+   "pregunta": "Quina banda sonora ha tingut el matí?"
+  },
+  {
+   "dia": 240,
+   "paraula": {
+    "text": "Sumak kawsay",
+    "llengua": "quítxua",
+    "significat": "Viure bé, en harmonia amb els altres i la natura"
+   },
+   "curiositat": {
+    "titol": "Per a un gram de safrà calen unes 150 flors.",
+    "text": "I s’arreplega a mà."
+   },
+   "pregunta": "Quina frase diu sempre algú que estimes?"
+  },
+  {
+   "dia": 241,
+   "paraula": {
+    "text": "Uhtceare",
+    "llengua": "anglés antic",
+    "significat": "Els mals de cap que et desperten abans de l’alba"
+   },
+   "curiositat": {
+    "titol": "La guerra més curta va durar uns 38 minuts.",
+    "text": "Entre el Regne Unit i Zanzíbar, el 1896."
+   },
+   "pregunta": "Quina cosa hauria de fer menys soroll?"
+  },
+  {
+   "dia": 242,
+   "paraula": {
+    "text": "Żal",
+    "llengua": "polonés",
+    "significat": "Una barreja de pena, enyorança i ressentiment"
+   },
+   "curiositat": {
+    "titol": "Groenlàndia no és tan gran com pareix.",
+    "text": "En el mapa enganya: Àfrica és 14 vegades més gran."
+   },
+   "pregunta": "Preferiries escames, plomes o pèl?"
+  },
+  {
+   "dia": 243,
+   "paraula": {
+    "text": "Naeronambul",
+    "llengua": "coreà",
+    "significat": "Si ho faig jo és amor; si ho fan els altres, un escàndol"
+   },
+   "curiositat": {
+    "titol": "El 1582 van desaparéixer deu dies.",
+    "text": "Del 4 d’octubre es va passar al 15, ací i en altres països."
+   },
+   "pregunta": "Quin seria l’entrepà de la teua infància?"
+  },
+  {
+   "dia": 244,
+   "paraula": {
+    "text": "Beochaoineadh",
+    "llengua": "irlandés",
+    "significat": "El plor per algú que està viu però ja no tens"
+   },
+   "curiositat": {
+    "titol": "Els dinosaures tenien més dies a l’any que nosaltres.",
+    "text": "La Terra girava més ràpid i els dies eren més curts."
+   },
+   "pregunta": "Quina qualitat li robaries a un amic?"
+  },
+  {
+   "dia": 245,
+   "paraula": {
+    "text": "Kuleana",
+    "llengua": "hawaià",
+    "significat": "Una responsabilitat que és també un privilegi"
+   },
+   "curiositat": {
+    "titol": "Pànic ve del déu Pan.",
+    "text": "Es deia que espantava la gent al bosc."
+   },
+   "pregunta": "Quin lloc inventat visitaries?"
+  },
+  {
+   "dia": 246,
+   "paraula": {
+    "text": "Abhiman",
+    "llengua": "bengalí",
+    "significat": "Sentir-te ferit per algú que estimes i esperar que ho note"
+   },
+   "curiositat": {
+    "titol": "Les rates riuen quan els fas pessigolles.",
+    "text": "Però tan agut que no ho podem sentir."
+   },
+   "pregunta": "Tindre un doble que treballa o un que fa vacances?"
+  },
+  {
+   "dia": 247,
+   "paraula": {
+    "text": "Tyvsmake",
+    "llengua": "noruec",
+    "significat": "Tastar d’amagat el menjar mentres es cuina"
+   },
+   "curiositat": {
+    "titol": "Cantar el Happy Birthday en una peli costava diners.",
+    "text": "Tenia drets d’autor fins al 2016."
+   },
+   "pregunta": "Quant ha durat hui en hores de veritat?"
+  },
+  {
+   "dia": 248,
+   "paraula": {
+    "text": "Hygge",
+    "llengua": "danés",
+    "significat": "El benestar senzill d’estar a gust amb els teus"
+   },
+   "curiositat": {
+    "titol": "Els gossos també badallen quan ens veuen badallar.",
+    "text": "El badall s’encomana entre espècies."
+   },
+   "pregunta": "Si fores un moble, quin series?"
+  },
+  {
+   "dia": 249,
+   "paraula": {
+    "text": "Pole",
+    "llengua": "suahili",
+    "significat": "Sent el que et passa, encara que no siga culpa meua"
+   },
+   "curiositat": {
+    "titol": "El T. rex va viure més prop de tu que de l’estegosaure.",
+    "text": "Entre els dos dinosaures hi ha uns 80 milions d’anys."
+   },
+   "pregunta": "Què et diries davant de l’espill com a entrenador?"
+  },
+  {
+   "dia": 250,
+   "paraula": {
+    "text": "Belye nochi",
+    "llengua": "rus",
+    "significat": "Les nits blanques d’estiu en què no es fa fosc"
+   },
+   "curiositat": {
+    "titol": "Si remenes bé una baralla, eixe orde no ha existit mai.",
+    "text": "Hi ha més combinacions que àtoms té la Terra."
+   },
+   "pregunta": "Què diu la pluja quan pega a la finestra?"
+  },
+  {
+   "dia": 251,
+   "paraula": {
+    "text": "Yakamoz",
+    "llengua": "turc",
+    "significat": "La brillantor de la lluna damunt del mar"
+   },
+   "curiositat": {
+    "titol": "Els mussols no poden moure els ulls.",
+    "text": "Per això giren el cap fins a 270 graus."
+   },
+   "pregunta": "Si un restaurant portara el teu nom, què serviria?"
+  },
+  {
+   "dia": 252,
+   "paraula": {
+    "text": "Koi no yokan",
+    "llengua": "japonés",
+    "significat": "Pressentir, en conéixer algú, que acabaràs enamorant-te’n"
+   },
+   "curiositat": {
+    "titol": "Hi ha una illa que canvia de país cada sis mesos.",
+    "text": "La dels Faisans, entre Espanya i França."
+   },
+   "pregunta": "Si el món tinguera un manual, què diria la pàgina u?"
+  },
+  {
+   "dia": 253,
+   "paraula": {
+    "text": "Adda",
+    "llengua": "bengalí",
+    "significat": "Xarrar durant hores amb amics de qualsevol cosa"
+   },
+   "curiositat": {
+    "titol": "Els egipcis s’afaitaven les celles si es moria el gat.",
+    "text": "Ho conta Heròdot."
+   },
+   "pregunta": "Quin edifici canviaries de lloc?"
+  },
+  {
+   "dia": 254,
+   "paraula": {
+    "text": "Dusha",
+    "llengua": "rus",
+    "significat": "L’ànima, amb tot el que sents i eres"
+   },
+   "curiositat": {
+    "titol": "Escac i mat ve del persa.",
+    "text": "Ve a dir que el rei no té eixida."
+   },
+   "pregunta": "Quina cosa fas millor sense pensar?"
+  },
+  {
+   "dia": 255,
+   "paraula": {
+    "text": "Baper",
+    "llengua": "indonesi",
+    "significat": "Prendre’s una cosa massa a pit"
+   },
+   "curiositat": {
+    "titol": "Al principi, les cistelles de bàsquet eren de bresquilles.",
+    "text": "I amb fons: algú havia de pujar a per la pilota."
+   },
+   "pregunta": "Quina peça de roba ha treballat més hui?"
+  },
+  {
+   "dia": 256,
+   "paraula": {
+    "text": "Gökotta",
+    "llengua": "suec",
+    "significat": "Matinar per a sentir cantar els primers pardals"
+   },
+   "curiositat": {
+    "titol": "Els elefants també escolten amb els peus.",
+    "text": "Noten les vibracions que viatgen per terra."
+   },
+   "pregunta": "Quina festa del poble exportaries al món?"
+  },
+  {
+   "dia": 257,
+   "paraula": {
+    "text": "Shpilkes",
+    "llengua": "jiddisch",
+    "significat": "Tindre agulles: no poder estar quiet dels nervis"
+   },
+   "curiositat": {
+    "titol": "Hi va haver medalles olímpiques de poesia.",
+    "text": "I de pintura i de música, fins al 1948."
+   },
+   "pregunta": "Quin seria el titular de hui en portada?"
+  },
+  {
+   "dia": 258,
+   "paraula": {
+    "text": "Shinrin-yoku",
+    "llengua": "japonés",
+    "significat": "Passejar pel bosc sense pressa, com qui es banya en ell"
+   },
+   "curiositat": {
+    "titol": "Els hipopòtams fan la seua pròpia crema solar.",
+    "text": "És un líquid rogenc que els protegix la pell."
+   },
+   "pregunta": "Quin problema del món arreglaries primer?"
+  },
+  {
+   "dia": 259,
+   "paraula": {
+    "text": "Cwtch",
+    "llengua": "gal·lés",
+    "significat": "Una abraçada que és també un refugi"
+   },
+   "curiositat": {
+    "titol": "La reina dels escacs va agafar poder a València.",
+    "text": "Les regles noves ixen en un poema valencià de cap al 1475."
+   },
+   "pregunta": "Quina ferramenta series?"
+  },
+  {
+   "dia": 260,
+   "paraula": {
+    "text": "Fa’amiti",
+    "llengua": "samoà",
+    "significat": "El soroll de xuclar els llavis per a cridar un gos o un xiquet"
+   },
+   "curiositat": {
+    "titol": "A Mart, la posta de sol és blava.",
+    "text": "Per la pols de l’atmosfera."
+   },
+   "pregunta": "Quin compliment t’ha durat anys?"
+  },
+  {
+   "dia": 261,
+   "paraula": {
+    "text": "Parea",
+    "llengua": "grec",
+    "significat": "La colla d’amics amb qui compartixes la vida"
+   },
+   "curiositat": {
+    "titol": "El plàstic de bambolles havia de ser paper de paret.",
+    "text": "No va triomfar a les parets."
+   },
+   "pregunta": "Què li demanaries a un geni molt gandul?"
+  },
+  {
+   "dia": 262,
+   "paraula": {
+    "text": "Mómò",
+    "llengua": "xinés",
+    "significat": "En silenci, sense que ningú se n’adone"
+   },
+   "curiositat": {
+    "titol": "Les roses exploten per l’aigua que porten dins.",
+    "text": "El vapor pega un bac i li dona la volta al gra."
+   },
+   "pregunta": "Quin so fa una idea quan arriba?"
+  },
+  {
+   "dia": 263,
+   "paraula": {
+    "text": "Farpotshket",
+    "llengua": "jiddisch",
+    "significat": "Espatllat de tant intentar arreglar-ho"
+   },
+   "curiositat": {
+    "titol": "Austràlia és més ampla que la Lluna.",
+    "text": "Uns 4.000 quilòmetres contra 3.500."
+   },
+   "pregunta": "Hui has sigut més gat o més gos?"
+  },
+  {
+   "dia": 264,
+   "paraula": {
+    "text": "Dwam",
+    "llengua": "escocés",
+    "significat": "Estar en els núvols, somiant despert"
+   },
+   "curiositat": {
+    "titol": "No et pots fer pessigolles a tu mateix.",
+    "text": "El cervell ja sap què faràs."
+   },
+   "pregunta": "Què farà el sol quan es jubile?"
+  },
+  {
+   "dia": 265,
+   "paraula": {
+    "text": "Overskud",
+    "llengua": "danés",
+    "significat": "Tindre energia de sobra per a les coses i per als altres"
+   },
+   "curiositat": {
+    "titol": "En els anuncis, els rellotges marquen les deu i deu.",
+    "text": "Queda simètric i pareix que somriguen."
+   },
+   "pregunta": "Quin objecte et faria falta duplicat?"
+  },
+  {
+   "dia": 266,
+   "paraula": {
+    "text": "Verschlimmbessern",
+    "llengua": "alemany",
+    "significat": "Empitjorar una cosa intentant millorar-la"
+   },
+   "curiositat": {
+    "titol": "L’arrova era una mesura de pes.",
+    "text": "Uns onze o dotze quilos i mig."
+   },
+   "pregunta": "Què li demanaries al calendari?"
+  },
+  {
+   "dia": 267,
+   "paraula": {
+    "text": "Nepakartojama",
+    "llengua": "lituà",
+    "significat": "Un moment perfecte que no es pot repetir"
+   },
+   "curiositat": {
+    "titol": "Abans del segle XVI, a València no hi havia tomaques.",
+    "text": "Van arribar d’Amèrica, com les creïlles."
+   },
+   "pregunta": "Quina forma té el silenci?"
+  },
+  {
+   "dia": 268,
+   "paraula": {
+    "text": "Blether",
+    "llengua": "escocés",
+    "significat": "Xarrar molta estona de res en concret"
+   },
+   "curiositat": {
+    "titol": "A Finlàndia hi ha una sauna per cada dos persones.",
+    "text": "Uns tres milions."
+   },
+   "pregunta": "Quin plat cuinaries per a un extraterrestre?"
+  },
+  {
+   "dia": 269,
+   "paraula": {
+    "text": "Seigneur-terrasse",
+    "llengua": "francés",
+    "significat": "Qui passa hores en un café i quasi no gasta"
+   },
+   "curiositat": {
+    "titol": "Hi ha sequoies que necessiten foc per a nàixer.",
+    "text": "La calor obri les pinyes."
+   },
+   "pregunta": "Quin dinar familiar mereixeria una sèrie?"
+  },
+  {
+   "dia": 270,
+   "paraula": {
+    "text": "Dalalæða",
+    "llengua": "islandés",
+    "significat": "La boira baixa que s’arrossega per la vall"
+   },
+   "curiositat": {
+    "titol": "Els taurons són més antics que els arbres.",
+    "text": "Per unes quantes desenes de milions d’anys."
+   },
+   "pregunta": "Què t’ha fet alçar la mirada hui?"
+  },
+  {
+   "dia": 271,
+   "paraula": {
+    "text": "Szimpatikus",
+    "llengua": "hongarés",
+    "significat": "Algú que et cau bé de seguida"
+   },
+   "curiositat": {
+    "titol": "El pimentó verd i el roig són la mateixa planta.",
+    "text": "El verd s’ha collit abans de madurar."
+   },
+   "pregunta": "Quin esport olímpic afegiries?"
+  },
+  {
+   "dia": 272,
+   "paraula": {
+    "text": "Sprezzatura",
+    "llengua": "italià",
+    "significat": "Fer una cosa difícil com si no costara gens"
+   },
+   "curiositat": {
+    "titol": "Les piràmides eren blanques i brillants.",
+    "text": "Estaven cobertes de pedra calcària polida."
+   },
+   "pregunta": "Com es diria el capítol d’enguany de la teua vida?"
+  },
+  {
+   "dia": 273,
+   "paraula": {
+    "text": "Hankikanto",
+    "llengua": "finés",
+    "significat": "La neu tan dura que pots caminar per damunt"
+   },
+   "curiositat": {
+    "titol": "Hi ha formigues que cultiven el seu menjar.",
+    "text": "Tallen fulles per a criar-hi fongs."
+   },
+   "pregunta": "Quant pesa una bona notícia?"
+  },
+  {
+   "dia": 274,
+   "paraula": {
+    "text": "Muditā",
+    "llengua": "sànscrit",
+    "significat": "L’alegria per la felicitat dels altres"
+   },
+   "curiositat": {
+    "titol": "Quan es van fer les piràmides, encara hi havia mamuts.",
+    "text": "Els últims van viure en una illa de Sibèria."
+   },
+   "pregunta": "Quina cosa canviaries de color per a sempre?"
+  },
+  {
+   "dia": 275,
+   "paraula": {
+    "text": "Jigar tala",
+    "llengua": "persa",
+    "significat": "Fetge d’or: una persona molt estimada"
+   },
+   "curiositat": {
+    "titol": "La banya del narval és una dent.",
+    "text": "Pot fer més de dos metres."
+   },
+   "pregunta": "Si pogueres tindre finestra a qualsevol lloc, a on?"
+  },
+  {
+   "dia": 276,
+   "paraula": {
+    "text": "Löyly",
+    "llengua": "finés",
+    "significat": "El vapor que puja quan tires aigua a les pedres de la sauna"
+   },
+   "curiositat": {
+    "titol": "Hi va haver semàfors abans que cotxes.",
+    "text": "A Londres, el 1868, per als carruatges."
+   },
+   "pregunta": "Quin invent antic tornaries a posar de moda?"
+  },
+  {
+   "dia": 277,
+   "paraula": {
+    "text": "Zapoi",
+    "llengua": "rus",
+    "significat": "Dies seguits de beure sense parar"
+   },
+   "curiositat": {
+    "titol": "Una estrela de Hollywood va ajudar a inventar el futur.",
+    "text": "Hedy Lamarr va patentar una idea emparentada amb el wifi."
+   },
+   "pregunta": "Quina llista podries fer de memòria?"
+  },
+  {
+   "dia": 278,
+   "paraula": {
+    "text": "Kaffeslabberas",
+    "llengua": "danés",
+    "significat": "Una reunió informal per a prendre café i xarrar"
+   },
+   "curiositat": {
+    "titol": "Hi ha bambús que creixen quasi un metre al dia.",
+    "text": "Quasi els podries vore créixer."
+   },
+   "pregunta": "Quin consell has ignorat i era bo?"
+  },
+  {
+   "dia": 279,
+   "paraula": {
+    "text": "Morriña",
+    "llengua": "gallec",
+    "significat": "L’enyorança de la terra pròpia, que fa mal"
+   },
+   "curiositat": {
+    "titol": "El guepard no rugix: miola.",
+    "text": "I també ronca de gust, com un gat."
+   },
+   "pregunta": "Quina màgia menuda ja saps fer?"
+  },
+  {
+   "dia": 280,
+   "paraula": {
+    "text": "Loskop",
+    "llengua": "afrikaans",
+    "significat": "Qui té el cap solt i ho oblida tot"
+   },
+   "curiositat": {
+    "titol": "El cervell no pot sentir dolor.",
+    "text": "Per això hi ha operacions amb el pacient despert."
+   },
+   "pregunta": "Quin ofici inventaries?"
+  },
+  {
+   "dia": 281,
+   "paraula": {
+    "text": "Plotz",
+    "llengua": "jiddisch",
+    "significat": "Rebentar d’emoció, de riure o de menjar"
+   },
+   "curiositat": {
+    "titol": "Les galletes de la fortuna no són xineses.",
+    "text": "Venen del Japó i es van popularitzar a Califòrnia."
+   },
+   "pregunta": "Sempre deu minuts abans o vint minuts tard?"
+  },
+  {
+   "dia": 282,
+   "paraula": {
+    "text": "Sturmfrei",
+    "llengua": "alemany",
+    "significat": "Tindre la casa per a tu a soles"
+   },
+   "curiositat": {
+    "titol": "Els pereosos fan de ventre un colp a la setmana.",
+    "text": "I baixen de l’arbre expressament per a fer-ho."
+   },
+   "pregunta": "Quin emoji resumiria el dia?"
+  },
+  {
+   "dia": 283,
+   "paraula": {
+    "text": "Yūgen",
+    "llengua": "japonés",
+    "significat": "Una bellesa profunda i misteriosa que no es pot explicar"
+   },
+   "curiositat": {
+    "titol": "Rius molt més en companyia que a soles.",
+    "text": "Unes trenta vegades més, segons un estudi."
+   },
+   "pregunta": "Quin gust té la paraula vesprada?"
+  },
+  {
+   "dia": 284,
+   "paraula": {
+    "text": "Sayang",
+    "llengua": "tagal",
+    "significat": "La llàstima d’una cosa que quasi va poder ser"
+   },
+   "curiositat": {
+    "titol": "El pingüí emperador se submergix a més de 500 metres.",
+    "text": "I pot aguantar més de 20 minuts sense respirar."
+   },
+   "pregunta": "Si un gos et fera de psicòleg, què et diria?"
+  },
+  {
+   "dia": 285,
+   "paraula": {
+    "text": "Pachamama",
+    "llengua": "quítxua",
+    "significat": "La terra com a mare que ens cria"
+   },
+   "curiositat": {
+    "titol": "La kétchup es va vendre com a medicina.",
+    "text": "Als Estats Units, cap a 1830."
+   },
+   "pregunta": "Quina mania teua defensaries en un juí?"
+  },
+  {
+   "dia": 286,
+   "paraula": {
+    "text": "Xerîbî",
+    "llengua": "kurd",
+    "significat": "Sentir-se estrany i enyorat lluny dels teus"
+   },
+   "curiositat": {
+    "titol": "La calor decidix si una tortuga marina serà femella.",
+    "text": "Com més calenta està l’arena, més femelles."
+   },
+   "pregunta": "Si els núvols tingueren sabor, quin tindria el de hui?"
+  },
+  {
+   "dia": 287,
+   "paraula": {
+    "text": "Nāz",
+    "llengua": "persa",
+    "significat": "La coqueteria de qui se sap estimat"
+   },
+   "curiositat": {
+    "titol": "Si plegares un paper 42 vegades, arribaries a la Lluna.",
+    "text": "El problema és passar del seté plec."
+   },
+   "pregunta": "Si fores una ciutat, quina series?"
+  },
+  {
+   "dia": 288,
+   "paraula": {
+    "text": "Kintsugi",
+    "llengua": "japonés",
+    "significat": "Reparar la ceràmica trencada amb or perquè la cicatriu es veja"
+   },
+   "curiositat": {
+    "titol": "Tens tres classes de llàgrimes.",
+    "text": "Per a hidratar, per a protegir i per a plorar."
+   },
+   "pregunta": "Quina cosa barata t’ha fet més feliç?"
+  },
+  {
+   "dia": 289,
+   "paraula": {
+    "text": "Gunnen",
+    "llengua": "neerlandés",
+    "significat": "Alegrar-te que un altre tinga una cosa bona perquè la mereix"
+   },
+   "curiositat": {
+    "titol": "En els cavallets de mar, parixen els mascles.",
+    "text": "Porten els ous en una bossa al ventre."
+   },
+   "pregunta": "Dolç, salat, amarg o picant: com eres hui?"
+  },
+  {
+   "dia": 290,
+   "paraula": {
+    "text": "Kàopǔ",
+    "llengua": "xinés",
+    "significat": "Algú de qui et pots fiar"
+   },
+   "curiositat": {
+    "titol": "Els astronautes diuen que l’espai fa olor de carn cremada.",
+    "text": "Se’ls queda apegada als vestits."
+   },
+   "pregunta": "De què t’has fet expert sense triar-ho?"
+  },
+  {
+   "dia": 291,
+   "paraula": {
+    "text": "Dapjeongneo",
+    "llengua": "coreà",
+    "significat": "Qui pregunta quan ja ha decidit quina resposta vol"
+   },
+   "curiositat": {
+    "titol": "El baló blanc i negre es va fer popular per la tele.",
+    "text": "En les pantalles antigues es veia millor."
+   },
+   "pregunta": "Quin viatge faries amb els ulls tancats?"
+  },
+  {
+   "dia": 292,
+   "paraula": {
+    "text": "Mela",
+    "llengua": "maltés",
+    "significat": "Doncs, clar, vinga: servix per a tot"
+   },
+   "curiositat": {
+    "titol": "Els ossos polars tenen la pell negra.",
+    "text": "I el pèl no és blanc: és transparent."
+   },
+   "pregunta": "Si l’hivern fora una persona, l’invitaries a casa?"
+  },
+  {
+   "dia": 293,
+   "paraula": {
+    "text": "Døgn",
+    "llengua": "noruec",
+    "significat": "Un dia sencer de vint-i-quatre hores, nit inclosa"
+   },
+   "curiositat": {
+    "titol": "A Baarle, la frontera passa per dins de les cases.",
+    "text": "Mig poble és belga i mig neerlandés."
+   },
+   "pregunta": "Quina hora del dia t’emportaries a una illa?"
+  },
+  {
+   "dia": 294,
+   "paraula": {
+    "text": "Inshallah",
+    "llengua": "àrab",
+    "significat": "Si Déu vol: pot ser que sí i pot ser que mai"
+   },
+   "curiositat": {
+    "titol": "L’arrova del correu es va triar perquè quasi no s’usava.",
+    "text": "Va ser el 1971."
+   },
+   "pregunta": "Què hauria de vindre amb instruccions i no en porta?"
+  },
+  {
+   "dia": 295,
+   "paraula": {
+    "text": "Kaitiakitanga",
+    "llengua": "maori",
+    "significat": "Ser guardià de la natura"
+   },
+   "curiositat": {
+    "titol": "El president de França és també príncep d’Andorra.",
+    "text": "Compartix el càrrec amb el bisbe d’Urgell."
+   },
+   "pregunta": "Si hui fora un moble, seria còmode?"
+  },
+  {
+   "dia": 296,
+   "paraula": {
+    "text": "Ñapa",
+    "llengua": "espanyol d’Amèrica",
+    "significat": "Al Carib, el poquet de més que et regalen en comprar"
+   },
+   "curiositat": {
+    "titol": "El fetge es pot regenerar.",
+    "text": "Si en lleves un tros, torna a créixer."
+   },
+   "pregunta": "Quin mapa voldries tindre: tresors, records o dreceres?"
+  },
+  {
+   "dia": 297,
+   "paraula": {
+    "text": "Geborgenheit",
+    "llengua": "alemany",
+    "significat": "Sentir-te protegit i segur amb algú o en un lloc"
+   },
+   "curiositat": {
+    "titol": "Beni, en els pobles, vol dir els fills de.",
+    "text": "Benidorm, Benicàssim, Benimaclet…"
+   },
+   "pregunta": "Si portares un cartell al pit, què diria hui?"
+  },
+  {
+   "dia": 298,
+   "paraula": {
+    "text": "Natsukashii",
+    "llengua": "japonés",
+    "significat": "L’alegria nostàlgica de retrobar una cosa del passat"
+   },
+   "curiositat": {
+    "titol": "Els coloms poden distingir un Monet d’un Picasso.",
+    "text": "Ho van aprendre en un experiment el 1995."
+   },
+   "pregunta": "Quin eslògan tindria la nit?"
+  },
+  {
+   "dia": 299,
+   "paraula": {
+    "text": "Lagom",
+    "llengua": "suec",
+    "significat": "Ni massa ni massa poc: la mesura justa"
+   },
+   "curiositat": {
+    "titol": "Quan et menges una pinya, ella et menja un poc a tu.",
+    "text": "Té un enzim que desfà les proteïnes."
+   },
+   "pregunta": "Quin animal mereix més bona premsa?"
+  },
+  {
+   "dia": 300,
+   "paraula": {
+    "text": "Ayni",
+    "llengua": "quítxua",
+    "significat": "Hui per tu, demà per mi"
+   },
+   "curiositat": {
+    "titol": "El cervell gasta una cinquena part de la teua energia.",
+    "text": "I només és un 2% del pes."
+   },
+   "pregunta": "Quina paraula no suportes?"
+  },
+  {
+   "dia": 301,
+   "paraula": {
+    "text": "Ramé",
+    "llengua": "balinés",
+    "significat": "Un caos alegre"
+   },
+   "curiositat": {
+    "titol": "Reno està més a l’oest que Los Angeles.",
+    "text": "Mira-ho al mapa."
+   },
+   "pregunta": "Quin costum d’un altre país copiaries?"
+  },
+  {
+   "dia": 302,
+   "paraula": {
+    "text": "Þetta reddast",
+    "llengua": "islandés",
+    "significat": "Al final, d’una manera o altra, tot s’arregla"
+   },
+   "curiositat": {
+    "titol": "Una estació del Japó va tindre una gata de cap.",
+    "text": "Es deia Tama i duia gorra."
+   },
+   "pregunta": "Què voldries saber de l’any 2100?"
+  },
+  {
+   "dia": 303,
+   "paraula": {
+    "text": "Bashert",
+    "llengua": "jiddisch",
+    "significat": "La persona que et tenia destinada la vida"
+   },
+   "curiositat": {
+    "titol": "L’olor d’herba tallada és un crit d’alarma.",
+    "text": "Són substàncies que la planta solta quan la ferixen."
+   },
+   "pregunta": "Quin color ha tingut el dia?"
+  },
+  {
+   "dia": 304,
+   "paraula": {
+    "text": "Rènào",
+    "llengua": "xinés",
+    "significat": "Un lloc ple de gent, soroll i alegria"
+   },
+   "curiositat": {
+    "titol": "L’ensalada Cèsar és mexicana.",
+    "text": "Es va inventar a Tijuana cap al 1924."
+   },
+   "pregunta": "Quin menjar de menut no entenies i ara sí?"
+  },
+  {
+   "dia": 305,
+   "paraula": {
+    "text": "Epibreren",
+    "llengua": "neerlandés",
+    "significat": "Fer com que treballes en una cosa importantíssima"
+   },
+   "curiositat": {
+    "titol": "Pots distingir aproximadament un milió de colors.",
+    "text": "Encara que només en sàpies dir vint."
+   },
+   "pregunta": "Quina assignatura faltava a l’escola?"
+  },
+  {
+   "dia": 306,
+   "paraula": {
+    "text": "Hiraeth",
+    "llengua": "gal·lés",
+    "significat": "L’enyorança d’una casa on ja no pots tornar"
+   },
+   "curiositat": {
+    "titol": "Les girafes tenen set vèrtebres al coll.",
+    "text": "Les mateixes que tu, però molt més llargues."
+   },
+   "pregunta": "Quin talent inútil tens?"
+  },
+  {
+   "dia": 307,
+   "paraula": {
+    "text": "Chai-pani",
+    "llengua": "hindi",
+    "significat": "Té i aigua: una invitació, o un suborn menut"
+   },
+   "curiositat": {
+    "titol": "Som l’únic animal amb barbeta.",
+    "text": "I no se sap ben bé per a què servix."
+   },
+   "pregunta": "Un món sense mosquits o sense cues?"
+  },
+  {
+   "dia": 308,
+   "paraula": {
+    "text": "Teranga",
+    "llengua": "wòlof",
+    "significat": "Rebre el foraster com si fora de la família"
+   },
+   "curiositat": {
+    "titol": "La llum del Sol tarda huit minuts a arribar.",
+    "text": "El veus sempre com era fa una estona."
+   },
+   "pregunta": "Si pogueres saber una sola veritat, quina?"
+  },
+  {
+   "dia": 309,
+   "paraula": {
+    "text": "Fjaka",
+    "llengua": "croat",
+    "significat": "A Dalmàcia, el no fer res i no voler res per la calor"
+   },
+   "curiositat": {
+    "titol": "La teua llengua també té una empremta única.",
+    "text": "Però ningú et demanarà que la passes per l’escàner."
+   },
+   "pregunta": "Quin animal seria un bon cambrer?"
+  },
+  {
+   "dia": 310,
+   "paraula": {
+    "text": "Ataraxia",
+    "llengua": "grec antic",
+    "significat": "La calma de no deixar-se torbar per res"
+   },
+   "curiositat": {
+    "titol": "Les papallones tasten amb les potes.",
+    "text": "Així saben si una fulla és bona per a pondre-hi."
+   },
+   "pregunta": "Quin tipus de fantasma series?"
+  },
+  {
+   "dia": 311,
+   "paraula": {
+    "text": "Mottainai",
+    "llengua": "japonés",
+    "significat": "La llàstima que fa malgastar una cosa que encara servix"
+   },
+   "curiositat": {
+    "titol": "Fins al 2025, a Islàndia no s’havien trobat mosquits.",
+    "text": "Aquell any en van vore els primers."
+   },
+   "pregunta": "Quina llei de la física et saltaries una vegada?"
+  },
+  {
+   "dia": 312,
+   "paraula": {
+    "text": "Sehnsucht",
+    "llengua": "alemany",
+    "significat": "L’anhel intens d’una cosa que potser ni saps què és"
+   },
+   "curiositat": {
+    "titol": "Saturn és menys dens que l’aigua.",
+    "text": "Si hi haguera una banyera prou gran, suraria."
+   },
+   "pregunta": "Quin animal seria insuportable en un grup de WhatsApp?"
+  },
+  {
+   "dia": 313,
+   "paraula": {
+    "text": "Charmolypi",
+    "llengua": "grec",
+    "significat": "L’alegria i la pena barrejades"
+   },
+   "curiositat": {
+    "titol": "Els corbs recorden les cares.",
+    "text": "I poden guardar-te rancor durant anys."
+   },
+   "pregunta": "A qui li faries una estàtua a la seua plaça?"
+  },
+  {
+   "dia": 314,
+   "paraula": {
+    "text": "Friluftsliv",
+    "llengua": "noruec",
+    "significat": "Viure a l’aire lliure com a manera d’estar bé"
+   },
+   "curiositat": {
+    "titol": "Hi havia gent que cobrava per despertar els altres.",
+    "text": "A Anglaterra tocaven a la finestra amb un pal llarg."
+   },
+   "pregunta": "Si pogueres parar el temps cinc minuts, què faries?"
+  },
+  {
+   "dia": 315,
+   "paraula": {
+    "text": "Tereré",
+    "llengua": "guaraní",
+    "significat": "El mate fred, i l’estona compartida que l’acompanya"
+   },
+   "curiositat": {
+    "titol": "Els esquirols planten arbres sense voler.",
+    "text": "S’obliden d’on han amagat moltes llavors."
+   },
+   "pregunta": "Què trobaria més estrany de nosaltres un marcià?"
+  },
+  {
+   "dia": 316,
+   "paraula": {
+    "text": "Ikigai",
+    "llengua": "japonés",
+    "significat": "Allò que et fa alçar-te cada matí amb ganes"
+   },
+   "curiositat": {
+    "titol": "La llum d’Andròmeda va eixir fa 2,5 milions d’anys.",
+    "text": "Quan la mires, veus el passat."
+   },
+   "pregunta": "Quina conversa de hui mereix segona part?"
+  },
+  {
+   "dia": 317,
+   "paraula": {
+    "text": "Weltschmerz",
+    "llengua": "alemany",
+    "significat": "El dolor de vore que el món no és com hauria de ser"
+   },
+   "curiositat": {
+    "titol": "Les carlotes no sempre han sigut taronja.",
+    "text": "Les primeres cultivades eren morades i grogues."
+   },
+   "pregunta": "Quina edat tens hui per dins?"
+  },
+  {
+   "dia": 318,
+   "paraula": {
+    "text": "Yuánfèn",
+    "llengua": "xinés",
+    "significat": "El destí que fa que dues persones es troben"
+   },
+   "curiositat": {
+    "titol": "Els dofins tenen nom.",
+    "text": "Cada u té un xiulit propi, i els altres el criden amb ell."
+   },
+   "pregunta": "Quin racó del poble o la ciutat és secretament teu?"
+  },
+  {
+   "dia": 319,
+   "paraula": {
+    "text": "Mono no aware",
+    "llengua": "japonés",
+    "significat": "La tristesa dolça de saber que tot passa"
+   },
+   "curiositat": {
+    "titol": "El Post-it va nàixer d’una cola que no apegava bé.",
+    "text": "Buscaven justament el contrari."
+   },
+   "pregunta": "Peus de granota o orelles d’elefant?"
+  },
+  {
+   "dia": 320,
+   "paraula": {
+    "text": "Dreich",
+    "llengua": "escocés",
+    "significat": "Un dia gris, humit i trist"
+   },
+   "curiositat": {
+    "titol": "Algoritme ve del nom d’una persona.",
+    "text": "Al-Khwarizmi, un matemàtic persa del segle IX."
+   },
+   "pregunta": "De quin dia no tens cap foto i te’n recordes igual?"
+  },
+  {
+   "dia": 321,
+   "paraula": {
+    "text": "Saudade",
+    "llengua": "portugués",
+    "significat": "L’enyorança dolça d’algú o d’alguna cosa que potser no tornarà"
+   },
+   "curiositat": {
+    "titol": "Una puça bota més de cent vegades la seua llargària.",
+    "text": "Com si tu botares un gratacels."
+   },
+   "pregunta": "Quin nom de superheroi tindries hui?"
+  },
+  {
+   "dia": 322,
+   "paraula": {
+    "text": "Stam",
+    "llengua": "hebreu",
+    "significat": "Perquè sí, o era broma"
+   },
+   "curiositat": {
+    "titol": "Napoleó no era baixet.",
+    "text": "Feia vora 1,70, normal per a l’època."
+   },
+   "pregunta": "Quina lletra de l’abecedari eres?"
+  },
+  {
+   "dia": 323,
+   "paraula": {
+    "text": "Ghodar dim",
+    "llengua": "bengalí",
+    "significat": "Un ou de cavall: res de res"
+   },
+   "curiositat": {
+    "titol": "El picant no és un sabor.",
+    "text": "És dolor: el cervell creu que et cremes."
+   },
+   "pregunta": "Quina ha sigut la millor mossegada del dia?"
+  },
+  {
+   "dia": 324,
+   "paraula": {
+    "text": "Pana po’o",
+    "llengua": "hawaià",
+    "significat": "Rascar-se el cap per a recordar una cosa"
+   },
+   "curiositat": {
+    "titol": "El primer programa d’ordinador el va escriure una dona.",
+    "text": "Ada Lovelace, en el segle XIX."
+   },
+   "pregunta": "Quin consell donaries sense que te’l demanen?"
+  },
+  {
+   "dia": 325,
+   "paraula": {
+    "text": "Līgo",
+    "llengua": "letó",
+    "significat": "La festa i els cants de la nit de Sant Joan"
+   },
+   "curiositat": {
+    "titol": "Els colibrís poden volar cap arrere.",
+    "text": "Són els únics ocells que ho fan de veritat."
+   },
+   "pregunta": "Que et riguen tots els acudits o cap?"
+  },
+  {
+   "dia": 326,
+   "paraula": {
+    "text": "Gatvol",
+    "llengua": "afrikaans",
+    "significat": "Estar fins dalt d’una cosa"
+   },
+   "curiositat": {
+    "titol": "L’Antàrtida és un desert.",
+    "text": "El més gran del món: hi cau molt poca neu."
+   },
+   "pregunta": "Quin record et fa riure a soles?"
+  },
+  {
+   "dia": 327,
+   "paraula": {
+    "text": "Luscofusco",
+    "llengua": "gallec",
+    "significat": "L’hora en què ja no és de dia ni encara de nit"
+   },
+   "curiositat": {
+    "titol": "Les estreles de mar no tenen cervell ni sang.",
+    "text": "Fan circular aigua de la mar pel cos."
+   },
+   "pregunta": "Quin dia repetiries sense canviar res?"
+  },
+  {
+   "dia": 328,
+   "paraula": {
+    "text": "Tartle",
+    "llengua": "escocés",
+    "significat": "Dubtar en presentar algú perquè has oblidat el seu nom"
+   },
+   "curiositat": {
+    "titol": "Tots els ulls blaus podrien vindre d’una sola persona.",
+    "text": "Hauria viscut fa entre 6.000 i 10.000 anys."
+   },
+   "pregunta": "Teletransportar-te o no tindre mai son?"
+  },
+  {
+   "dia": 329,
+   "paraula": {
+    "text": "Házisárkány",
+    "llengua": "hongarés",
+    "significat": "El drac de casa: una parella que no para de renyir"
+   },
+   "curiositat": {
+    "titol": "El microones es va inventar per una xocolatina desfeta.",
+    "text": "La portava a la butxaca un enginyer que treballava amb radars."
+   },
+   "pregunta": "Quina cosa xicoteta faria el món un poc millor?"
+  },
+  {
+   "dia": 330,
+   "paraula": {
+    "text": "Zhaghzhagh",
+    "llengua": "persa",
+    "significat": "El soroll de les dents quan tremoles"
+   },
+   "curiositat": {
+    "titol": "Els caragols tenen milers de dents.",
+    "text": "Són microscòpiques i estan a la llengua."
+   },
+   "pregunta": "Si les teues sabates tingueren memòria, què recordarien?"
+  },
+  {
+   "dia": 331,
+   "paraula": {
+    "text": "Yaourt",
+    "llengua": "francés",
+    "significat": "Cantar en una llengua que no saps inventant-te els sons"
+   },
+   "curiositat": {
+    "titol": "La pizza hawaiana és del Canadà.",
+    "text": "La va inventar un grec el 1962."
+   },
+   "pregunta": "Quina ciutat construirien les formigues si foren gegants?"
+  },
+  {
+   "dia": 332,
+   "paraula": {
+    "text": "Serendipity",
+    "llengua": "anglés",
+    "significat": "Trobar per casualitat una cosa bona que no buscaves"
+   },
+   "curiositat": {
+    "titol": "El falcó pelegrí supera els 300 quilòmetres per hora.",
+    "text": "És l’animal més ràpid quan cau en picat."
+   },
+   "pregunta": "Quin instrument sonaria quan camines?"
+  },
+  {
+   "dia": 333,
+   "paraula": {
+    "text": "Feierabend",
+    "llengua": "alemany",
+    "significat": "El moment en què acabes la faena i el dia ja és teu"
+   },
+   "curiositat": {
+    "titol": "A Bolívia hi ha un espill de 10.000 quilòmetres quadrats.",
+    "text": "És el salar d’Uyuni quan ha plogut."
+   },
+   "pregunta": "Quin rellotge series: puntual, lent o parat?"
+  },
+  {
+   "dia": 334,
+   "paraula": {
+    "text": "Retrouvailles",
+    "llengua": "francés",
+    "significat": "L’alegria de retrobar algú després de molt de temps"
+   },
+   "curiositat": {
+    "titol": "Les anguiles de l’Albufera naixen a l’altra punta de l’oceà.",
+    "text": "Al mar dels Sargassos, prop de les Bermudes."
+   },
+   "pregunta": "Hui has sigut protagonista, extra o director?"
+  },
+  {
+   "dia": 335,
+   "paraula": {
+    "text": "Wabi-sabi",
+    "llengua": "japonés",
+    "significat": "La bellesa de les coses imperfectes, gastades i passatgeres"
+   },
+   "curiositat": {
+    "titol": "De matí eres un poc més alt.",
+    "text": "Durant el dia, els discos de l’esquena es comprimixen."
+   },
+   "pregunta": "Què posaries en una càpsula del temps?"
+  },
+  {
+   "dia": 336,
+   "paraula": {
+    "text": "Craic",
+    "llengua": "irlandés",
+    "significat": "La gràcia, la conversa i el bon ambient, tot junt"
+   },
+   "curiositat": {
+    "titol": "El tauró de Groenlàndia pot viure més de 250 anys.",
+    "text": "És el vertebrat més longeu que es coneix."
+   },
+   "pregunta": "Quin animal té més cara de saber un secret?"
+  },
+  {
+   "dia": 337,
+   "paraula": {
+    "text": "Merak",
+    "llengua": "serbi",
+    "significat": "El plaer de les coses xicotetes que et fa sentir part de tot"
+   },
+   "curiositat": {
+    "titol": "El color magenta no està en l’arc de Sant Martí.",
+    "text": "Se l’inventa el cervell."
+   },
+   "pregunta": "Quina data hauria de ser festa?"
+  },
+  {
+   "dia": 338,
+   "paraula": {
+    "text": "Manaakitanga",
+    "llengua": "maori",
+    "significat": "Cuidar i honrar els convidats"
+   },
+   "curiositat": {
+    "titol": "Els ulls de l’estruç són més grans que el seu cervell.",
+    "text": "Fan uns cinc centímetres."
+   },
+   "pregunta": "Quin banc del carrer mereix una placa?"
+  },
+  {
+   "dia": 339,
+   "paraula": {
+    "text": "Elmosolyodni",
+    "llengua": "hongarés",
+    "significat": "Que se t’escape un somriure"
+   },
+   "curiositat": {
+    "titol": "Sempre veiem la mateixa cara de la Lluna.",
+    "text": "Gira sobre si mateixa al mateix ritme que ens volta."
+   },
+   "pregunta": "Quin animal guanyaria al parxís?"
+  },
+  {
+   "dia": 340,
+   "paraula": {
+    "text": "Samfundssind",
+    "llengua": "danés",
+    "significat": "Posar el bé de tots per davant del propi"
+   },
+   "curiositat": {
+    "titol": "L’ametla és parenta de la bresquilla.",
+    "text": "Mira’n els pinyols."
+   },
+   "pregunta": "Quin personatge famós seria mal company de viatge?"
+  },
+  {
+   "dia": 341,
+   "paraula": {
+    "text": "Propuh",
+    "llengua": "croat",
+    "significat": "El corrent d’aire que, segons diuen, causa tots els mals"
+   },
+   "curiositat": {
+    "titol": "Els dragons de Komodo poden tindre cries sense mascle.",
+    "text": "S’ha vist en uns quants zoològics."
+   },
+   "pregunta": "Què diria la mar si poguera enviar un àudio?"
+  },
+  {
+   "dia": 342,
+   "paraula": {
+    "text": "Chutzpah",
+    "llengua": "jiddisch",
+    "significat": "Una barra impressionant"
+   },
+   "curiositat": {
+    "titol": "Els astronautes creixen a l’espai.",
+    "text": "Fins a cinc centímetres; ho perden en tornar."
+   },
+   "pregunta": "Quina norma teua no li has contat a ningú?"
+  },
+  {
+   "dia": 343,
+   "paraula": {
+    "text": "Hanyauku",
+    "llengua": "rukwangali",
+    "significat": "Caminar de puntetes sobre l’arena calenta"
+   },
+   "curiositat": {
+    "titol": "Els peixos pallasso naixen mascles.",
+    "text": "Quan falta la femella, el mascle dominant canvia de sexe."
+   },
+   "pregunta": "Parlar totes les llengües o tocar tots els instruments?"
+  },
+  {
+   "dia": 344,
+   "paraula": {
+    "text": "Torschlusspanik",
+    "llengua": "alemany",
+    "significat": "La por que se’t tanquen les portes a mesura que et fas gran"
+   },
+   "curiositat": {
+    "titol": "Tragèdia vol dir cant del boc.",
+    "text": "En grec, i encara es discutix per què."
+   },
+   "pregunta": "Quina espera t’agrada?"
+  },
+  {
+   "dia": 345,
+   "paraula": {
+    "text": "Mencolek",
+    "llengua": "indonesi",
+    "significat": "Tocar el muscle contrari a algú per a enganyar-lo"
+   },
+   "curiositat": {
+    "titol": "Hi ha una medusa que pot tornar a ser jove.",
+    "text": "Quan les coses van mal, torna a la fase de pòlip."
+   },
+   "pregunta": "Si pogueres posar un cartell a la Lluna, què diria?"
+  },
+  {
+   "dia": 346,
+   "paraula": {
+    "text": "Pochemuchka",
+    "llengua": "rus",
+    "significat": "El xiquet que no para de preguntar per què"
+   },
+   "curiositat": {
+    "titol": "Es feia pa abans que hi haguera agricultura.",
+    "text": "A Jordània n’han trobat de fa uns 14.000 anys."
+   },
+   "pregunta": "Què somien els semàfors?"
+  },
+  {
+   "dia": 347,
+   "paraula": {
+    "text": "Jeong",
+    "llengua": "coreà",
+    "significat": "L’afecte que naix amb el temps i que costa de trencar"
+   },
+   "curiositat": {
+    "titol": "Hem canviat el camí d’un asteroide.",
+    "text": "La NASA hi va estavellar una sonda el 2022."
+   },
+   "pregunta": "On faries una festa sense demanar permís?"
+  },
+  {
+   "dia": 348,
+   "paraula": {
+    "text": "Sanuk",
+    "llengua": "tailandés",
+    "significat": "Trobar la diversió en tot el que fas"
+   },
+   "curiositat": {
+    "titol": "Hi ha gent que no pot imaginar imatges.",
+    "text": "Es diu afantasia, i molts no saben que la tenen."
+   },
+   "pregunta": "Dilluns hauria de ser il·legal o reformat?"
+  },
+  {
+   "dia": 349,
+   "paraula": {
+    "text": "Eudaimonia",
+    "llengua": "grec antic",
+    "significat": "La felicitat de viure bé i amb sentit"
+   },
+   "curiositat": {
+    "titol": "Hi ha corbs que es fabriquen ferramentes.",
+    "text": "Els de Nova Caledònia fan ganxos amb branquetes."
+   },
+   "pregunta": "Quin gust tindria el color blau?"
+  },
+  {
+   "dia": 350,
+   "paraula": {
+    "text": "Kaamos",
+    "llengua": "finés",
+    "significat": "Els dies de l’hivern polar en què el sol no ix"
+   },
+   "curiositat": {
+    "titol": "Un home va tindre singlot durant 68 anys.",
+    "text": "Es deia Charles Osborne."
+   },
+   "pregunta": "Quina pregunta no té resposta i t’agrada igual?"
+  },
+  {
+   "dia": 351,
+   "paraula": {
+    "text": "Mångata",
+    "llengua": "suec",
+    "significat": "El camí de llum que fa la lluna sobre l’aigua"
+   },
+   "curiositat": {
+    "titol": "Els flamencs naixen grisos.",
+    "text": "El color rosa els ve del que mengen."
+   },
+   "pregunta": "De què podries parlar mitja hora sense preparar-t’ho?"
+  },
+  {
+   "dia": 352,
+   "paraula": {
+    "text": "Meriggiare",
+    "llengua": "italià",
+    "significat": "Descansar a l’ombra en les hores de més calor"
+   },
+   "curiositat": {
+    "titol": "El Mediterrani es va quedar quasi sec.",
+    "text": "Fa uns sis milions d’anys."
+   },
+   "pregunta": "Quina cua val la pena fer?"
+  },
+  {
+   "dia": 353,
+   "paraula": {
+    "text": "Uitwaaien",
+    "llengua": "neerlandés",
+    "significat": "Eixir a passejar amb vent per a aclarir les idees"
+   },
+   "curiositat": {
+    "titol": "Eres un 99,9% igual que qualsevol altra persona.",
+    "text": "Genèticament, la resta són detalls."
+   },
+   "pregunta": "Quin dibuix animat t’emportaries de viatge?"
+  },
+  {
+   "dia": 354,
+   "paraula": {
+    "text": "Schadenfreude",
+    "llengua": "alemany",
+    "significat": "Alegrar-se de la desgràcia d’un altre"
+   },
+   "curiositat": {
+    "titol": "L’eusquera no té família coneguda.",
+    "text": "No se sap d’on ve."
+   },
+   "pregunta": "De qui agafaries la veu per un dia?"
+  },
+  {
+   "dia": 355,
+   "paraula": {
+    "text": "Kolay gelsin",
+    "llengua": "turc",
+    "significat": "Que et siga fàcil: es diu a qui està treballant"
+   },
+   "curiositat": {
+    "titol": "Les abelles poden aprendre a reconéixer una cara humana.",
+    "text": "Amb un cervell com un gra d’arena."
+   },
+   "pregunta": "Què opina de tu el teu coixí?"
+  },
+  {
+   "dia": 356,
+   "paraula": {
+    "text": "Kilkanaście",
+    "llengua": "polonés",
+    "significat": "Un nombre indeterminat entre onze i dènou"
+   },
+   "curiositat": {
+    "titol": "Venus gira al revés que quasi tots els planetes.",
+    "text": "Allí, el sol ix per l’oest."
+   },
+   "pregunta": "Hui, a quina hora has sigut més tu?"
+  },
+  {
+   "dia": 357,
+   "paraula": {
+    "text": "Sankofa",
+    "llengua": "akan",
+    "significat": "Tornar arrere a buscar el que vas oblidar"
+   },
+   "curiositat": {
+    "titol": "Els conills fan bots de felicitat.",
+    "text": "Boten i es retorcen en l’aire quan estan contents."
+   },
+   "pregunta": "Què hi hauria a la porta secreta de la teua cambra?"
+  },
+  {
+   "dia": 358,
+   "paraula": {
+    "text": "Nunchi",
+    "llengua": "coreà",
+    "significat": "L’art de captar què senten els altres sense que ho diguen"
+   },
+   "curiositat": {
+    "titol": "A Tità, una lluna de Saturn, plou metà.",
+    "text": "I té rius i llacs, però no d’aigua."
+   },
+   "pregunta": "De quin moment de hui faries un quadre?"
+  },
+  {
+   "dia": 359,
+   "paraula": {
+    "text": "Soare cu dinți",
+    "llengua": "romanés",
+    "significat": "Sol amb dents: fa sol però gela"
+   },
+   "curiositat": {
+    "titol": "Les tortugues noten quan els toques la closca.",
+    "text": "Té nervis: forma part de l’esquelet."
+   },
+   "pregunta": "Quina porta t’agradaria tindre a casa, i on portaria?"
+  },
+  {
+   "dia": 360,
+   "paraula": {
+    "text": "Bahala na",
+    "llengua": "tagal",
+    "significat": "Que siga el que Déu vulga, i avant"
+   },
+   "curiositat": {
+    "titol": "Una lluna de Júpiter té un oceà davall del gel.",
+    "text": "Europa podria tindre més aigua que la Terra."
+   },
+   "pregunta": "Què hi ha davall del llit d’un monstre?"
+  },
+  {
+   "dia": 361,
+   "paraula": {
+    "text": "Waldeinsamkeit",
+    "llengua": "alemany",
+    "significat": "La sensació d’estar a soles enmig del bosc"
+   },
+   "curiositat": {
+    "titol": "Les llúdries marines poden dormir agafades de la mà.",
+    "text": "Així el corrent no les separa."
+   },
+   "pregunta": "Quin soroll ha fet el dia?"
+  },
+  {
+   "dia": 362,
+   "paraula": {
+    "text": "Dépaysement",
+    "llengua": "francés",
+    "significat": "L’estranyesa de trobar-te lluny del teu món"
+   },
+   "curiositat": {
+    "titol": "El bròcoli, la col i la coliflor són la mateixa planta.",
+    "text": "Només han canviat els llauradors durant segles."
+   },
+   "pregunta": "Quin animal guanyaria unes eleccions?"
+  },
+  {
+   "dia": 363,
+   "paraula": {
+    "text": "Apapachar",
+    "llengua": "espanyol d’Amèrica",
+    "significat": "Abraçar i fer mimos; a Mèxic, paraula d’origen nàhuatl"
+   },
+   "curiositat": {
+    "titol": "Els dofins dormen amb mig cervell.",
+    "text": "L’altra mitat vigila i els recorda que respiren."
+   },
+   "pregunta": "Què hi ha a la teua butxaca que explica qui eres?"
+  },
+  {
+   "dia": 364,
+   "paraula": {
+    "text": "Viraha",
+    "llengua": "hindi",
+    "significat": "La pena d’estimar algú de qui estàs separat"
+   },
+   "curiositat": {
+    "titol": "Lego fa més rodes que cap marca de cotxes.",
+    "text": "Centenars de milions a l’any."
+   },
+   "pregunta": "Quin so d’animal posaries de despertador?"
+  },
+  {
+   "dia": 365,
+   "paraula": {
+    "text": "Ubuntu",
+    "llengua": "zulu",
+    "significat": "Soc perquè som: la humanitat que compartim"
+   },
+   "curiositat": {
+    "titol": "Les empremtes dels coales s’assemblen a les nostres.",
+    "text": "Tant, que costa distingir-les."
+   },
+   "pregunta": "Quin premi Nobel faltaria crear?"
+  }
+ ],
+ "reserva": {
+  "paraules": [
+   {
+    "text": "Dreikäsehoch",
+    "llengua": "alemany",
+    "significat": "Un xiquet menut com tres formatges apilats"
+   },
+   {
+    "text": "Fachidiot",
+    "llengua": "alemany",
+    "significat": "Qui ho sap tot del seu camp i res de la resta"
+   },
+   {
+    "text": "Fahrvergnügen",
+    "llengua": "alemany",
+    "significat": "El plaer de conduir només per conduir"
+   },
+   {
+    "text": "Freizeitstress",
+    "llengua": "alemany",
+    "significat": "L’estrés de tindre massa plans en el temps lliure"
+   },
+   {
+    "text": "Fremdschämen",
+    "llengua": "alemany",
+    "significat": "Passar vergonya pel que fa un altre"
+   },
+   {
+    "text": "Frühjahrsmüdigkeit",
+    "llengua": "alemany",
+    "significat": "El cansament que entra amb la primavera"
+   },
+   {
+    "text": "Gemütlichkeit",
+    "llengua": "alemany",
+    "significat": "La calma d’un lloc acollidor amb bona companyia"
+   },
+   {
+    "text": "Handschuhschneeballwerfer",
+    "llengua": "alemany",
+    "significat": "Qui tira boles de neu amb guants: un covard"
+   },
+   {
+    "text": "Heimat",
+    "llengua": "alemany",
+    "significat": "El lloc on et sents de casa, més que on has nascut"
+   },
+   {
+    "text": "Kummerspeck",
+    "llengua": "alemany",
+    "significat": "Els quilos que agafes menjant per tristesa"
+   },
+   {
+    "text": "Ohrwurm",
+    "llengua": "alemany",
+    "significat": "La cançó que se t’apega i no te la lleves del cap"
+   },
+   {
+    "text": "Schilderwald",
+    "llengua": "alemany",
+    "significat": "Un carrer amb tants senyals que pareix un bosc"
+   },
+   {
+    "text": "Schwellenangst",
+    "llengua": "alemany",
+    "significat": "La por de travessar una porta i començar una cosa nova"
+   },
+   {
+    "text": "Sitzriese",
+    "llengua": "alemany",
+    "significat": "Qui pareix alt assegut i baixet quan s’alça"
+   },
+   {
+    "text": "Treppenwitz",
+    "llengua": "alemany",
+    "significat": "La resposta brillant que se t’ocorre quan ja baixes l’escala"
+   },
+   {
+    "text": "Vergangenheitsbewältigung",
+    "llengua": "alemany",
+    "significat": "L’esforç col·lectiu de fer front al passat"
+   },
+   {
+    "text": "Wanderlust",
+    "llengua": "alemany",
+    "significat": "Les ganes de caminar i vore món"
+   },
+   {
+    "text": "Warmduscher",
+    "llengua": "alemany",
+    "significat": "Qui es dutxa amb aigua calenta: poc valent"
+   },
+   {
+    "text": "Weichei",
+    "llengua": "alemany",
+    "significat": "Un ou bla: una persona fluixa"
+   },
+   {
+    "text": "Zechpreller",
+    "llengua": "alemany",
+    "significat": "Qui se’n va del bar sense pagar"
+   },
+   {
+    "text": "Overmorrow",
+    "llengua": "anglés",
+    "significat": "Despús-demà; una paraula antiga que quasi ningú usa"
+   },
+   {
+    "text": "Smirting",
+    "llengua": "anglés",
+    "significat": "Conéixer i lligar amb algú mentres fumeu a la porta"
+   },
+   {
+    "text": "Snaccident",
+    "llengua": "anglés",
+    "significat": "Menjar-se un paquet sencer sense voler"
+   },
+   {
+    "text": "Sirimiri",
+    "llengua": "basc",
+    "significat": "La pluja fina i persistent que va calant"
+   },
+   {
+    "text": "Gilchi",
+    "llengua": "coreà",
+    "significat": "Qui es perd sempre, fins i tot en llocs coneguts"
+   },
+   {
+    "text": "Gosohada",
+    "llengua": "coreà",
+    "significat": "El gust de vore que algú rep el que es mereix"
+   },
+   {
+    "text": "Han",
+    "llengua": "coreà",
+    "significat": "Una pena antiga i compartida que no s’acaba d’anar"
+   },
+   {
+    "text": "Hyo",
+    "llengua": "coreà",
+    "significat": "El deure i l’amor cap als pares"
+   },
+   {
+    "text": "Pomalo",
+    "llengua": "croat",
+    "significat": "A poc a poc, sense atabalar-se"
+   },
+   {
+    "text": "Vukojebina",
+    "llengua": "croat",
+    "significat": "Un lloc perdut on només van els llops"
+   },
+   {
+    "text": "Kæreste",
+    "llengua": "danés",
+    "significat": "La parella, sense dir si és nóvio o nóvia"
+   },
+   {
+    "text": "Morgenfrisk",
+    "llengua": "danés",
+    "significat": "Sentir-se descansat després d’haver dormit bé"
+   },
+   {
+    "text": "Haar",
+    "llengua": "escocés",
+    "significat": "La boira freda que entra del mar"
+   },
+   {
+    "text": "Hoolie",
+    "llengua": "escocés",
+    "significat": "Una ventada ben forta, o una bona festa"
+   },
+   {
+    "text": "Scunnered",
+    "llengua": "escocés",
+    "significat": "Fart i avorrit d’una cosa"
+   },
+   {
+    "text": "Shoogle",
+    "llengua": "escocés",
+    "significat": "Sacsejar una cosa suaument"
+   },
+   {
+    "text": "Stravaig",
+    "llengua": "escocés",
+    "significat": "Voltar sense rumb ni pressa"
+   },
+   {
+    "text": "Chuchaqui",
+    "llengua": "espanyol d’Amèrica",
+    "significat": "A l’Equador, la ressaca de l’endemà"
+   },
+   {
+    "text": "Enguayabado",
+    "llengua": "espanyol d’Amèrica",
+    "significat": "A Colòmbia, estar de ressaca"
+   },
+   {
+    "text": "Pena ajena",
+    "llengua": "espanyol d’Amèrica",
+    "significat": "A Mèxic, la vergonya que passes per un altre"
+   },
+   {
+    "text": "Viitsima",
+    "llengua": "estonià",
+    "significat": "Tindre ganes o paciència per a posar-se a fer una cosa"
+   },
+   {
+    "text": "Jaksaa",
+    "llengua": "finés",
+    "significat": "Tindre forces per a una cosa"
+   },
+   {
+    "text": "Lieko",
+    "llengua": "finés",
+    "significat": "Un tronc que descansa al fons d’un llac"
+   },
+   {
+    "text": "Myötähäpeä",
+    "llengua": "finés",
+    "significat": "La vergonya que sents pel que fa un altre"
+   },
+   {
+    "text": "Ruska",
+    "llengua": "finés",
+    "significat": "Els colors de la tardor a la natura del nord"
+   },
+   {
+    "text": "Tokka",
+    "llengua": "finés",
+    "significat": "Un gran ramat de rens"
+   },
+   {
+    "text": "Arlésienne",
+    "llengua": "francés",
+    "significat": "Algú de qui tothom parla i que no apareix mai"
+   },
+   {
+    "text": "Crapoter",
+    "llengua": "francés",
+    "significat": "Fumar sense tragar-se el fum"
+   },
+   {
+    "text": "Dépanner",
+    "llengua": "francés",
+    "significat": "Traure algú d’un destret amb un favor"
+   },
+   {
+    "text": "Empêchement",
+    "llengua": "francés",
+    "significat": "Un imprevist que t’impedix anar, sense haver d’explicar quin"
+   },
+   {
+    "text": "Flâner",
+    "llengua": "francés",
+    "significat": "Passejar per la ciutat sense rumb, només mirant"
+   },
+   {
+    "text": "Joie de vivre",
+    "llengua": "francés",
+    "significat": "El gust alegre d’estar viu"
+   },
+   {
+    "text": "Râler",
+    "llengua": "francés",
+    "significat": "Queixar-se per gust, quasi com a esport nacional"
+   },
+   {
+    "text": "Orballo",
+    "llengua": "gallec",
+    "significat": "La pluja menuda que quasi flota"
+   },
+   {
+    "text": "Hwyl",
+    "llengua": "gal·lés",
+    "significat": "L’entusiasme que et porta quan cantes o parles amb passió"
+   },
+   {
+    "text": "Siga siga",
+    "llengua": "grec",
+    "significat": "A poc a poc, sense presses"
+   },
+   {
+    "text": "Timepass",
+    "llengua": "hindi",
+    "significat": "Fer una cosa només per a passar l’estona"
+   },
+   {
+    "text": "Pihentagyú",
+    "llengua": "hongarés",
+    "significat": "De cervell descansat: qui té idees rares i enginyoses"
+   },
+   {
+    "text": "Belum",
+    "llengua": "indonesi",
+    "significat": "Encara no, però potser algun dia"
+   },
+   {
+    "text": "Gotong royong",
+    "llengua": "indonesi",
+    "significat": "Treballar tots junts per al bé comú"
+   },
+   {
+    "text": "Mager",
+    "llengua": "indonesi",
+    "significat": "No tindre ganes ni de moure’s"
+   },
+   {
+    "text": "Bogán",
+    "llengua": "irlandés",
+    "significat": "Un ou sense closca, tou"
+   },
+   {
+    "text": "Breacaimsir",
+    "llengua": "irlandés",
+    "significat": "L’oratge que no és ni bo ni roín"
+   },
+   {
+    "text": "Clagarnach",
+    "llengua": "irlandés",
+    "significat": "El soroll de la pluja forta damunt la teulada"
+   },
+   {
+    "text": "Nenna",
+    "llengua": "islandés",
+    "significat": "Tindre ganes de fer una cosa; quasi sempre es diu que no en tens"
+   },
+   {
+    "text": "Rúntur",
+    "llengua": "islandés",
+    "significat": "Fer voltes amb cotxe pel centre sense anar enlloc"
+   },
+   {
+    "text": "Vitja nafns",
+    "llengua": "islandés",
+    "significat": "Visitar un parent en somnis per a demanar que el nadó porte el seu nom"
+   },
+   {
+    "text": "Attaccabottoni",
+    "llengua": "italià",
+    "significat": "Qui t’enganxa i no et deixa anar contant-te la seua vida"
+   },
+   {
+    "text": "Cavoli riscaldati",
+    "llengua": "italià",
+    "significat": "Cols recalfades: voler revifar un amor acabat"
+   },
+   {
+    "text": "Ciofeca",
+    "llengua": "italià",
+    "significat": "Un café o una beguda malíssima"
+   },
+   {
+    "text": "Dietrologia",
+    "llengua": "italià",
+    "significat": "Buscar sempre què s’amaga darrere de cada notícia"
+   },
+   {
+    "text": "Gattara",
+    "llengua": "italià",
+    "significat": "La dona que cuida els gats del carrer"
+   },
+   {
+    "text": "Age-otori",
+    "llengua": "japonés",
+    "significat": "Quedar pitjor després de tallar-te els cabells"
+   },
+   {
+    "text": "Ganbaru",
+    "llengua": "japonés",
+    "significat": "Esforçar-se fins al final, encara que coste"
+   },
+   {
+    "text": "Hanami",
+    "llengua": "japonés",
+    "significat": "Quedar per a contemplar els cirerers en flor"
+   },
+   {
+    "text": "Majime",
+    "llengua": "japonés",
+    "significat": "Una persona seriosa i responsable que fa les coses sense soroll"
+   },
+   {
+    "text": "Nekojita",
+    "llengua": "japonés",
+    "significat": "Tindre llengua de gat: no poder menjar res massa calent"
+   },
+   {
+    "text": "Shibui",
+    "llengua": "japonés",
+    "significat": "Una bellesa discreta que guanya amb el temps"
+   },
+   {
+    "text": "Shoganai",
+    "llengua": "japonés",
+    "significat": "Acceptar que no hi ha res a fer i tirar avant"
+   },
+   {
+    "text": "Shokunin",
+    "llengua": "japonés",
+    "significat": "L’artesà que dedica la vida a fer bé una sola cosa"
+   },
+   {
+    "text": "Zanshin",
+    "llengua": "japonés",
+    "significat": "Estar relaxat i atent alhora, sobretot quan ja has acabat"
+   },
+   {
+    "text": "Kvetch",
+    "llengua": "jiddisch",
+    "significat": "Queixar-se sense parar, o qui ho fa"
+   },
+   {
+    "text": "Naches",
+    "llengua": "jiddisch",
+    "significat": "L’orgull feliç pels èxits dels fills"
+   },
+   {
+    "text": "Schlemiel",
+    "llengua": "jiddisch",
+    "significat": "El maldestre que sempre ho tira tot"
+   },
+   {
+    "text": "Shlimazl",
+    "llengua": "jiddisch",
+    "significat": "Qui té sempre mala sort"
+   },
+   {
+    "text": "Mora mora",
+    "llengua": "malgaix",
+    "significat": "A poc a poc, sense presses"
+   },
+   {
+    "text": "Whanaungatanga",
+    "llengua": "maori",
+    "significat": "Els llaços que ens fan sentir família"
+   },
+   {
+    "text": "Engelengeduld",
+    "llengua": "neerlandés",
+    "significat": "Una paciència d’àngel"
+   },
+   {
+    "text": "Natafelen",
+    "llengua": "neerlandés",
+    "significat": "Continuar xarrant a taula quan ja s’ha acabat el menjar"
+   },
+   {
+    "text": "Uitbuiken",
+    "llengua": "neerlandés",
+    "significat": "Quedar-se a taula relaxat perquè baixe el menjar"
+   },
+   {
+    "text": "Uitzieken",
+    "llengua": "neerlandés",
+    "significat": "Quedar-se malalt a casa fins a curar-se del tot"
+   },
+   {
+    "text": "Harry",
+    "llengua": "noruec",
+    "significat": "Cutre, però sense cap vergonya"
+   },
+   {
+    "text": "Koselig",
+    "llengua": "noruec",
+    "significat": "Calidesa, bona companyia i espelmes contra l’hivern"
+   },
+   {
+    "text": "Kukelure",
+    "llengua": "noruec",
+    "significat": "Estar assegut pensant, sense fer res"
+   },
+   {
+    "text": "Peiskos",
+    "llengua": "noruec",
+    "significat": "L’estar bé davant de la llar de foc"
+   },
+   {
+    "text": "Skjærgård",
+    "llengua": "noruec",
+    "significat": "El laberint d’illetes i roques davant de la costa"
+   },
+   {
+    "text": "Uffda",
+    "llengua": "noruec",
+    "significat": "El que dius quan una cosa cansa, sorprén o fa llàstima"
+   },
+   {
+    "text": "Dożywocie",
+    "llengua": "polonés",
+    "significat": "Donar la casa a canvi que et cuiden tota la vida"
+   },
+   {
+    "text": "Formacja",
+    "llengua": "polonés",
+    "significat": "La mentalitat que compartix una generació"
+   },
+   {
+    "text": "Przytulny",
+    "llengua": "polonés",
+    "significat": "Un lloc acollidor que pareix que t’abrace"
+   },
+   {
+    "text": "Desabafar",
+    "llengua": "portugués",
+    "significat": "Soltar tot el que portaves dins i quedar-te descansat"
+   },
+   {
+    "text": "Jeitinho",
+    "llengua": "portugués",
+    "significat": "Trobar sempre una manera d’esquivar l’obstacle"
+   },
+   {
+    "text": "Malandragem",
+    "llengua": "portugués",
+    "significat": "Viure d’espavilat, esquivant les normes amb gràcia"
+   },
+   {
+    "text": "Minka",
+    "llengua": "quítxua",
+    "significat": "La faena que la comunitat fa junta"
+   },
+   {
+    "text": "Mișto",
+    "llengua": "romanés",
+    "significat": "Que està molt bé, que mola"
+   },
+   {
+    "text": "Listopad",
+    "llengua": "rus",
+    "significat": "La caiguda de les fulles a la tardor"
+   },
+   {
+    "text": "Nadryv",
+    "llengua": "rus",
+    "significat": "Una explosió d’emocions que portaves amagades"
+   },
+   {
+    "text": "Prostor",
+    "llengua": "rus",
+    "significat": "Un espai immens que et fa sentir lliure"
+   },
+   {
+    "text": "Toska",
+    "llengua": "rus",
+    "significat": "Una angoixa de l’ànima sense causa concreta"
+   },
+   {
+    "text": "Balentia",
+    "llengua": "sard",
+    "significat": "El valor i l’honor de qui es fa respectar"
+   },
+   {
+    "text": "Ptači kwas",
+    "llengua": "sorab",
+    "significat": "Les noces dels ocells, una festa de gener per als xiquets"
+   },
+   {
+    "text": "Badkruka",
+    "llengua": "suec",
+    "significat": "Qui no gosa entrar a l’aigua freda"
+   },
+   {
+    "text": "Blunda",
+    "llengua": "suec",
+    "significat": "Tancar els ulls a posta, també per a no vore una veritat"
+   },
+   {
+    "text": "Farmor",
+    "llengua": "suec",
+    "significat": "La iaia, però només si és la mare del pare"
+   },
+   {
+    "text": "Fredagsmys",
+    "llengua": "suec",
+    "significat": "Quedar-se a gust a casa el divendres de nit"
+   },
+   {
+    "text": "Hinna",
+    "llengua": "suec",
+    "significat": "Arribar a temps o tindre temps de fer una cosa"
+   },
+   {
+    "text": "Lördagsgodis",
+    "llengua": "suec",
+    "significat": "Les llepolies que els xiquets mengen només els dissabtes"
+   },
+   {
+    "text": "Mysa",
+    "llengua": "suec",
+    "significat": "Estar a gust i calentet, sense fer res important"
+   },
+   {
+    "text": "Orka",
+    "llengua": "suec",
+    "significat": "Tindre energia o forces per a fer una cosa"
+   },
+   {
+    "text": "Vabba",
+    "llengua": "suec",
+    "significat": "Faltar a la faena per a cuidar un fill malalt"
+   },
+   {
+    "text": "Bayanihan",
+    "llengua": "tagal",
+    "significat": "Ajudar tots un veí, fins i tot a moure la casa"
+   },
+   {
+    "text": "Kilig",
+    "llengua": "tagal",
+    "significat": "Les papallones a la panxa per una cosa romàntica"
+   },
+   {
+    "text": "Kulit",
+    "llengua": "tagal",
+    "significat": "Qui insistix i pregunta fins a fer-se pesat"
+   },
+   {
+    "text": "Tampo",
+    "llengua": "tagal",
+    "significat": "Allunyar-se en silenci d’algú perquè t’ha dolgut"
+   },
+   {
+    "text": "Ehvenişer",
+    "llengua": "turc",
+    "significat": "El mal menor"
+   },
+   {
+    "text": "Eline sağlık",
+    "llengua": "turc",
+    "significat": "Salut a les teues mans: es diu a qui ha cuinat"
+   },
+   {
+    "text": "Gümüşservi",
+    "llengua": "turc",
+    "significat": "El reflex platejat de la lluna a l’aigua"
+   },
+   {
+    "text": "Keyif",
+    "llengua": "turc",
+    "significat": "El plaer tranquil d’estar bé sense fer res"
+   },
+   {
+    "text": "Sensizlik",
+    "llengua": "turc",
+    "significat": "L’estat d’estar sense tu"
+   },
+   {
+    "text": "Knedlík",
+    "llengua": "txec",
+    "significat": "També el nuc a la gola quan estàs a punt de plorar"
+   },
+   {
+    "text": "Chīkǔ",
+    "llengua": "xinés",
+    "significat": "Menjar amarg: aguantar les dificultats sense queixar-se"
+   },
+   {
+    "text": "Sājiāo",
+    "llengua": "xinés",
+    "significat": "Fer mimos i capricis perquè et facen cas"
+   },
+   {
+    "text": "Tuōyánzhèng",
+    "llengua": "xinés",
+    "significat": "La malaltia de deixar-ho tot per a després"
+   },
+   {
+    "text": "Wúwéi",
+    "llengua": "xinés",
+    "significat": "Actuar sense forçar les coses"
+   },
+   {
+    "text": "Baraka",
+    "llengua": "àrab",
+    "significat": "Una benedicció que fa que les coses cundisquen"
+   },
+   {
+    "text": "Sumud",
+    "llengua": "àrab",
+    "significat": "Resistir amb fermesa sense moure’s del lloc"
+   },
+   {
+    "text": "Wasta",
+    "llengua": "àrab",
+    "significat": "Els contactes que t’obrin les portes"
+   }
+  ],
+  "curiositats": [
+   {
+    "titol": "Els ratpenats són els únics mamífers que volen.",
+    "text": "Els altres, com a molt, planegen."
+   },
+   {
+    "titol": "El capibara és el rosegador més gran del món.",
+    "text": "Pot pesar com una persona."
+   },
+   {
+    "titol": "Els suricats fan torns de guàrdia.",
+    "text": "Un vigila mentres els altres busquen menjar."
+   },
+   {
+    "titol": "Les hienes no són gossos.",
+    "text": "Estan més prop dels gats."
+   },
+   {
+    "titol": "No hi ha dos zebres amb les mateixes ratlles.",
+    "text": "Són com una empremta."
+   },
+   {
+    "titol": "La balena blava és l’animal més gran que es coneix.",
+    "text": "Més que cap dinosaure conegut."
+   },
+   {
+    "titol": "Els porcs senglars i els porcs són la mateixa espècie.",
+    "text": "El porc és un senglar domesticat fa milers d’anys."
+   },
+   {
+    "titol": "Els mosquits que piquen són només femelles.",
+    "text": "Necessiten la sang per als ous."
+   },
+   {
+    "titol": "Els gossos naixen sords i cecs.",
+    "text": "Obrin els ulls al cap d’un parell de setmanes."
+   },
+   {
+    "titol": "El teu cor batega unes 100.000 vegades al dia.",
+    "text": "I no li ho has de recordar."
+   },
+   {
+    "titol": "L’òrgan més gran que tens és la pell.",
+    "text": "En un adult fa quasi dos metres quadrats."
+   },
+   {
+    "titol": "Passes un terç de la vida dormint.",
+    "text": "Uns 25 anys, si en vius 75."
+   },
+   {
+    "titol": "Hi ha gent que veu colors quan escolta música.",
+    "text": "Es diu sinestèsia."
+   },
+   {
+    "titol": "Fas al voltant d’un litre de saliva al dia.",
+    "text": "Prou per a omplir unes quantes banyeres en la vida."
+   },
+   {
+    "titol": "Una de cada deu persones és esquerrana.",
+    "text": "I això pareix que no ha canviat en milers d’anys."
+   },
+   {
+    "titol": "El múscul que més treballa és el cor.",
+    "text": "No descansa ni quan dorms."
+   },
+   {
+    "titol": "Quan et poses roig, l’estómac també s’hi posa.",
+    "text": "La sang acudix a tots dos llocs."
+   },
+   {
+    "titol": "Tens un punt cec a cada ull.",
+    "text": "El cervell l’ompli i tu ni te n’adones."
+   },
+   {
+    "titol": "Els ulls veuen el món cap per avall.",
+    "text": "El cervell li dona la volta."
+   },
+   {
+    "titol": "Parpelleges unes 15 vegades per minut.",
+    "text": "I menys quan mires una pantalla."
+   },
+   {
+    "titol": "Oblides quasi tots els somnis.",
+    "text": "Si no els apuntes en despertar-te, se’n van."
+   },
+   {
+    "titol": "Un dia a Júpiter dura menys de deu hores.",
+    "text": "És el més curt de tots els planetes."
+   },
+   {
+    "titol": "A Neptú fa vents de 2.000 quilòmetres per hora.",
+    "text": "Els més ràpids del sistema solar."
+   },
+   {
+    "titol": "A la Lluna també hi ha terratrémols.",
+    "text": "Els astronautes van deixar aparells que els van mesurar."
+   },
+   {
+    "titol": "Els anells de Saturn són quasi tot gel.",
+    "text": "Trossos des d’un gra de pols fins a una casa."
+   },
+   {
+    "titol": "Dins del Sol cabria més d’un milió de Terres.",
+    "text": "I com a estrela és de les mitjanes."
+   },
+   {
+    "titol": "La cua dels cometes no sempre va darrere.",
+    "text": "Apunta en direcció contrària al Sol."
+   },
+   {
+    "titol": "Les estreles fugaces no són estreles.",
+    "text": "Solen ser grans de pols que es cremen en entrar."
+   },
+   {
+    "titol": "Mart és roig perquè està rovellat.",
+    "text": "El seu sòl té molt de ferro."
+   },
+   {
+    "titol": "El gra de café no és un gra.",
+    "text": "És la llavor d’una fruita roja."
+   },
+   {
+    "titol": "El meló d’Alger és un 92% aigua.",
+    "text": "Quasi te’l beus."
+   },
+   {
+    "titol": "L’arròs alimenta més de mitja humanitat.",
+    "text": "I a València també fem la nostra part."
+   },
+   {
+    "titol": "El te és la beguda més consumida després de l’aigua.",
+    "text": "El café va per darrere."
+   },
+   {
+    "titol": "El café descafeïnat té cafeïna.",
+    "text": "Molt poca, però no zero."
+   },
+   {
+    "titol": "La nou moscada és la llavor d’un arbre d’Indonèsia.",
+    "text": "Holandesos i anglesos es van barallar per ella."
+   },
+   {
+    "titol": "El dolor de cap del gelat té nom.",
+    "text": "Esfenopalatina ganglioneuràlgia, si el vols dir."
+   },
+   {
+    "titol": "Candidat ve de blanc.",
+    "text": "A Roma es vestien així per a demanar el vot."
+   },
+   {
+    "titol": "El punt de la i té nom.",
+    "text": "En anglés li diuen tittle."
+   },
+   {
+    "titol": "La ciutat del Vaticà és el país més menut del món.",
+    "text": "Fa mig quilòmetre quadrat."
+   },
+   {
+    "titol": "El Canadà té més llacs que cap altre país.",
+    "text": "Quasi un 10% del país és aigua dolça."
+   },
+   {
+    "titol": "Suècia és el país amb més illes.",
+    "text": "Més de 200.000, quasi totes buides."
+   },
+   {
+    "titol": "Els continents es mouen com creixen les ungles.",
+    "text": "Uns centímetres a l’any."
+   },
+   {
+    "titol": "La Terra no és ben redona.",
+    "text": "Està un poc aixafada pels pols."
+   },
+   {
+    "titol": "L’Antàrtida guarda la major part de l’aigua dolça del món.",
+    "text": "En forma de gel."
+   },
+   {
+    "titol": "El riu Amazones quasi no té ponts.",
+    "text": "En milers de quilòmetres, cap al curs principal."
+   },
+   {
+    "titol": "Sis de cada deu persones viuen a Àsia.",
+    "text": "Només l’Índia i la Xina ja en són una tercera part."
+   },
+   {
+    "titol": "Xile fa més de 4.000 quilòmetres de llarg.",
+    "text": "I de mitjana, menys de 200 d’ample."
+   },
+   {
+    "titol": "Un núvol pot pesar 500 tones.",
+    "text": "Però està tan escampat que sura."
+   },
+   {
+    "titol": "Les finestretes dels avions són redones per seguretat.",
+    "text": "Els cantons de les quadrades acumulaven massa tensió."
+   },
+   {
+    "titol": "El vidre es pot reciclar sense fi.",
+    "text": "I no perd qualitat."
+   }
+  ],
+  "preguntes": [
+   "Què portaries sempre a un sopar de traïdor?",
+   "Quina mentida innocent dius sovint?",
+   "Quin animal faria millor la teua faena?",
+   "Quin seria el teu nom de pirata?",
+   "Quina cosa menuda t’ha salvat el dia?",
+   "Si hui fora un llibre, en quin prestatge estaria?",
+   "A quin menjar li faries un monument?",
+   "A qui li deus una telefonada?",
+   "Què esperes amb més ganes ara mateix?",
+   "Com es diria la teua mascota drac?",
+   "Quina cosa hauria de costar un euro sempre?",
+   "Dutxa de cinc hores o migdiada de deu minuts?",
+   "Quina tassa és la teua, i què passa si te l’agafen?",
+   "Què faries si demà et despertares sent un gat?",
+   "Com sona el color groc?",
+   "Quina part de tu és més de poble?",
+   "Què ha sigut hui més fàcil del que pensaves?",
+   "Quina illa fundaries, i amb quina única llei?",
+   "Quina part de hui passaries a càmera lenta?",
+   "Quina fruita té la millor personalitat?",
+   "Què ensenyaries en una classe de deu minuts?"
+  ]
+ }
+}

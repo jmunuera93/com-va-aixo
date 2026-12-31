@@ -1,0 +1,100 @@
+@font-face { font-family: 'Bricolage Grotesque'; src: url('./lletres/bricolage-grotesque-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Figtree; src: url('./lletres/figtree-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+:root {
+  --fons: #FAF9F6; --tinta: #16202F; --suau: #5A616B; --ratlla: #D8D4CB; --buit: #E9E7E1; --marca: #C8281C;
+  --ombra: 0 1px 2px rgba(0, 0, 0, .22);
+  color-scheme: light;
+  /* Respecta la mida de text triada en l'iPhone. */
+  font: -apple-system-body;
+}
+@supports not (font: -apple-system-body) { :root { font-size: 17px; } }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--fons); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fons); color: var(--tinta); font-family: Figtree, system-ui, sans-serif; font-size: max(16px, 1rem); line-height: 1.42; overflow-wrap: break-word; }
+#app { max-width: 480px; margin: 0 auto; }
+h1, h2 { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: 1.94rem; line-height: 1.2; }
+h2 { font-size: 1.65rem; line-height: 1.15; }
+p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { border: 0; padding: 0; background: transparent; cursor: pointer; text-align: inherit; touch-action: manipulation; }
+input, textarea { appearance: none; border-radius: 0; font-size: max(16px, 1rem); }
+:focus-visible { outline: 3px solid var(--marca); outline-offset: 3px; }
+::placeholder { color: var(--suau); opacity: 1; }
+.suau { color: var(--suau); font-size: max(16px, .94rem); line-height: 1.3; }
+.marge { padding-left: 20px; padding-right: 20px; }
+.ocult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.boto { display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 3px; background: var(--tinta); color: #fff; font-weight: 600; text-align: center; }
+.boto.clar { background: var(--buit); color: var(--tinta); }
+.boto.vora { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+.boto.perill { background: var(--marca); }
+.boto:disabled { opacity: .45; cursor: default; }
+.enllac { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.camp { width: 100%; min-height: 48px; padding: 10px 14px; border: 0; border-radius: 3px; background: var(--buit); }
+textarea.camp { display: block; min-height: 104px; resize: none; line-height: 1.42; field-sizing: content; }
+.avis { padding: 14px 16px; border-radius: 3px; background: var(--buit); }
+.avis.fort { background: var(--marca); color: #fff; }
+.avis .enllac { display: block; }
+.fila { display: flex; gap: 8px; align-items: center; }
+.fila > .camp { flex: 1; min-width: 0; }
+
+/* Pantalles senzilles: instal·lar, primer ús i ajustos */
+.full { min-height: 100dvh; display: flex; flex-direction: column; gap: 20px; padding: calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 24px); }
+.full > .baix { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.sanefa { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 0 -20px; }
+.sanefa > * { aspect-ratio: 1; box-shadow: var(--ombra); }
+.passos { margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.passos li { counter-increment: p; display: grid; grid-template-columns: 40px 1fr; padding: 14px 0; border-top: 1px solid var(--ratlla); }
+.passos li::before { content: counter(p); font: 700 1.5rem/1.2 'Bricolage Grotesque', system-ui, sans-serif; }
+
+
+/* Hui */
+.quadre { width: 100%; aspect-ratio: 1; box-shadow: var(--ombra); background: var(--buit); }
+.quadre.buit { display: flex; align-items: flex-end; padding: 20px; color: var(--suau); }
+.cap { padding-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+.frase { width: 100%; min-height: 48px; padding: 10px 0; border: 0; border-bottom: 2px solid var(--tinta); background: transparent; font-size: max(20px, 1.18rem); line-height: 1.3; resize: none; field-sizing: content; display: block; }
+.seccions { display: flex; flex-direction: column; gap: 40px; padding-top: 36px; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.taulells { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 4px; }
+.taulells > button { display: flex; flex-direction: column; min-width: 0; }
+.taulells .peca { display: block; width: 100%; aspect-ratio: 1; background: var(--buit); box-shadow: var(--ombra); }
+.taulells .peca > span { display: block; width: 100%; height: 100%; opacity: .2; filter: grayscale(1); transition: opacity .3s, filter .3s; }
+.taulells [aria-pressed=true] .peca > span { opacity: 1; filter: none; }
+.taulells .nom { display: flex; flex-direction: column; padding: 10px 12px 0; }
+.taulells > :nth-child(odd) .nom { padding-left: 20px; }
+.nom strong, .linia strong { -webkit-hyphens: auto; hyphens: auto; font-weight: 600; font-size: max(18px, 1.12rem); line-height: 1.3; }
+.linia { min-height: 68px; width: 100%; border-top: 1px solid var(--ratlla); display: flex; align-items: center; gap: 12px; }
+.linia > .toca { flex: 1; min-width: 0; min-height: 67px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.linia .cap2 { display: flex; flex-direction: column; min-width: 0; }
+.marcador { flex: none; width: 40px; height: 40px; background: var(--buit); box-shadow: inset 0 0 0 2px var(--suau); }
+.marcador.fet { box-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
+
+.barres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.columna { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.barra { position: relative; height: 240px; background: var(--buit); border-radius: 3px; overflow: hidden; cursor: ns-resize; box-shadow: inset 0 0 0 1px var(--ratlla), inset 0 3px 8px rgba(0, 0, 0, .12); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.barra .nivell { position: absolute; inset: 0; pointer-events: none; }
+.barra .pintura { position: absolute; top: 0; left: 50%; width: 88px; height: 330px; margin-left: -44px; }
+.barra .ratlla { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--tinta); }
+.barra .agafador { position: absolute; top: -5px; left: 50%; width: 32px; height: 13px; margin-left: -16px; border-radius: 3px; background: var(--tinta); box-shadow: 0 0 0 2px var(--fons); transition: transform .12s; }
+.barra.agafada .agafador { transform: scale(1.35); }
+.columna .peu { display: flex; flex-direction: column; }
+.columna .peu strong { font-weight: 600; }
+.columna .buidar { min-height: 44px; font-size: 16px; color: var(--suau); text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
+.miniquadre { height: 110px; box-shadow: var(--ombra); background: var(--buit); }
+.paraules { display: flex; flex-wrap: wrap; gap: 6px; }
+.paraules button { min-height: 46px; padding: 6px 15px; border-radius: 3px; background: var(--buit); font-weight: 500; }
+.paraules button[aria-pressed=true] { background: var(--tinta); color: #fff; }
+.paraules button.mes { background: transparent; box-shadow: inset 0 0 0 2px var(--ratlla); }
+
+.nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 32px 20px calc(env(safe-area-inset-bottom) + 24px); }
+.nav .ample { grid-column: 1 / -1; }
+.avisos { position: sticky; top: 0; z-index: 10; }
+.avisos .avis { border-radius: 0; padding-top: calc(env(safe-area-inset-top) + 12px); display: flex; flex-direction: column; gap: 8px; }
+.formulari { display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #fff; box-shadow: inset 0 0 0 2px var(--tinta); border-radius: 3px; }
+.tries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.tries button { min-height: 48px; padding: 4px; border-radius: 3px; background: var(--buit); font-weight: 600; text-align: center; }
+.tries button[aria-pressed=true] { background: var(--tinta); color: #fff; }
+.dalt { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

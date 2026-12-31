@@ -1,0 +1,158 @@
+[
+ {
+  "mes": 1,
+  "nom": "Gener",
+  "tema": "Galeria",
+  "colors": [
+   "#16202F",
+   "#12382E",
+   "#BFB6A6",
+   "#D9971E",
+   "#C8281C"
+  ],
+  "trossos": "01"
+ },
+ {
+  "mes": 2,
+  "nom": "Febrer",
+  "tema": "Carmí",
+  "colors": [
+   "#3B1F3D",
+   "#3F5573",
+   "#C2AEB5",
+   "#E58FA0",
+   "#B8123C"
+  ],
+  "trossos": "02"
+ },
+ {
+  "mes": 3,
+  "nom": "Març",
+  "tema": "Foc",
+  "colors": [
+   "#26211F",
+   "#6B1F2A",
+   "#C4B8A8",
+   "#E8481C",
+   "#F7B500"
+  ],
+  "trossos": "03"
+ },
+ {
+  "mes": 4,
+  "nom": "Abril",
+  "tema": "Pluja",
+  "colors": [
+   "#17404A",
+   "#6C94A8",
+   "#CFC6DC",
+   "#9CBF3B",
+   "#D9447F"
+  ],
+  "trossos": "04"
+ },
+ {
+  "mes": 5,
+  "nom": "Maig",
+  "tema": "Roselles",
+  "colors": [
+   "#1F4A2C",
+   "#6A4C9C",
+   "#EBC9C0",
+   "#F0608A",
+   "#E33A2C"
+  ],
+  "trossos": "05"
+ },
+ {
+  "mes": 6,
+  "nom": "Juny",
+  "tema": "Sant Joan",
+  "colors": [
+   "#141B4D",
+   "#5B2A6B",
+   "#E2CFA4",
+   "#FF9A5A",
+   "#FF4F3F"
+  ],
+  "trossos": "06"
+ },
+ {
+  "mes": 7,
+  "nom": "Juliol",
+  "tema": "Mar",
+  "colors": [
+   "#0B2F5B",
+   "#1F5FC4",
+   "#CFE3E1",
+   "#1FB0AC",
+   "#FFD02B"
+  ],
+  "trossos": "07"
+ },
+ {
+  "mes": 8,
+  "nom": "Agost",
+  "tema": "Meló d’Alger",
+  "colors": [
+   "#0F4A45",
+   "#A0432B",
+   "#F0D9A0",
+   "#FF9F0A",
+   "#F2495C"
+  ],
+  "trossos": "08"
+ },
+ {
+  "mes": 9,
+  "nom": "Setembre",
+  "tema": "Verema",
+  "colors": [
+   "#3A1636",
+   "#6B6B2A",
+   "#CDB9A2",
+   "#CF9A1C",
+   "#A81E4A"
+  ],
+  "trossos": "09"
+ },
+ {
+  "mes": 10,
+  "nom": "Octubre",
+  "tema": "Magrana",
+  "colors": [
+   "#3A2218",
+   "#4E5A2C",
+   "#CFA98A",
+   "#E0701C",
+   "#C21E35"
+  ],
+  "trossos": "10"
+ },
+ {
+  "mes": 11,
+  "nom": "Novembre",
+  "tema": "Boira",
+  "colors": [
+   "#23272B",
+   "#2C4F57",
+   "#BFC3C2",
+   "#B5562A",
+   "#E0A92E"
+  ],
+  "trossos": "11"
+ },
+ {
+  "mes": 12,
+  "nom": "Desembre",
+  "tema": "Nit d’hivern",
+  "colors": [
+   "#0F3327",
+   "#1B2C55",
+   "#D3DCE2",
+   "#C99A2E",
+   "#B0152F"
+  ],
+  "trossos": "12"
+ }
+]

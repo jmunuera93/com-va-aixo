@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-demo
+test-results
+playwright-report
+.DS_Store
+# Mai pujar còpies del diari
+*.cva
