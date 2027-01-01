@@ -4,7 +4,7 @@ import { avui, dilluns, nomDia, numMes, rang, suma, type Data } from '../nucli/d
 import type { Diari } from '../nucli/diari';
 import { gran, objectiu, pintura, variant, xic } from '../nucli/dibuixos';
 import { TRAMS, nouId, tram, type Puntual } from '../nucli/model';
-import { inicial, llista, resumSetmana, textAnim, textDies, textFet, textObjectius, type ResumSetmana } from '../nucli/resum';
+import { inicial, llista, resumSetmana, textAnim, textBons, textDies, textFet, textObjectius, type ResumSetmana } from '../nucli/resum';
 import { mida } from './Sorpresa';
 
 type Pantalla = { dalt: string; titol: string; text?: ComponentChildren; art: ComponentChildren };
@@ -41,6 +41,14 @@ export function Resum({ diari, setmana: l, tancar }: { diari: Diari; setmana: Da
       </div>
     ),
   }];
+  if (r.bons.si + r.bons.no) pantalles.push({
+    dalt: 'Ha sigut un bon dia?', ...textBons(r.bons),
+    art: (
+      <div class="peces tres" role="img" aria-label={r.dies.map((d) => `${nomDia(d.data)}: ${d.bonDia === undefined ? 'sense contestar' : d.bonDia ? 'sí' : 'no'}`).join(', ')}>
+        {r.dies.map((d) => <span key={d.data} class={d.bonDia === undefined ? 'buida' : 'resposta'} style={d.bonDia === undefined ? undefined : { background: xic(mes, d.bonDia ? 4 : 0, variant(d.data)) }}><b>{inicial(d.data)}{d.bonDia === undefined ? '' : d.bonDia ? ', sí' : ', no'}</b></span>)}
+      </div>
+    ),
+  });
   if (r.prou && r.objectius.length) pantalles.push({
     dalt: 'El que més has fet', ...textObjectius(r),
     art: (

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { nomDia, rang, setmana } from '../../src/nucli/dates';
 import { TRAMS, diaBuit, objectiusInicials, type Dia, type Puntual } from '../../src/nucli/model';
-import { resumSetmana, setmanaResum, textAnim, textDies, textObjectius } from '../../src/nucli/resum';
+import { resumSetmana, setmanaResum, textAnim, textBons, textDies, textObjectius } from '../../src/nucli/resum';
 
 const L = '2027-01-04';
 const o = objectiusInicials();
@@ -35,6 +35,14 @@ describe('resum de la setmana', () => {
     const r = resumSetmana(L, fes(L, [{ barres: { anim: 0 } }, { barres: { anim: 60 } }, { barres: { anim: 60 } }]), [], o, []);
     expect(r.anim?.mitjana).toBe(40);
     expect(r.millors.map((m) => nomDia(m.data))).toEqual(['dimarts 5', 'dimecres 6']);
+  });
+  it('compta els bons dies; sense contestar no és un no', () => {
+    const r = resumSetmana(L, fes(L, [{ bonDia: true }, { bonDia: false }, { frase: 'x' }, { bonDia: true }]), [], o, []);
+    expect(r.anotats).toBe(4);
+    expect(r.bons).toEqual({ si: 2, no: 1 });
+    expect(textBons(r.bons)).toEqual({ titol: '2 bons dies', text: 'I 1 dia vas dir que la veritat és que no.' });
+    expect(textBons({ si: 1, no: 0 })).toEqual({ titol: '1 bon dia', text: 'I cap «la veritat és que no».' });
+    expect(textBons({ si: 0, no: 3 })).toEqual({ titol: 'Cap «clar que sí»', text: '3 dies vas dir que la veritat és que no.' });
   });
   it('separa el que s’ha acabat del que queda', () => {
     const p: Puntual[] = [

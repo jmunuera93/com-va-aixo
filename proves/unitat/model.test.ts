@@ -12,6 +12,7 @@ describe('model', () => {
     expect(anotat({ ...d, sorpresaVista: true, frase: '  ' })).toBe(false);
     expect(anotat({ ...d, barres: { anim: 0 } })).toBe(true);
     expect(anotat({ ...d, frase: 'Bon dia' })).toBe(true);
+    expect(anotat({ ...d, bonDia: false })).toBe(true);
   });
   it('compta els dies fets, sense inventar-se els que falten', () => {
     const o = 'x';

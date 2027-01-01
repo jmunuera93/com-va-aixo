@@ -12,16 +12,20 @@ export const llista = (x: string[]) => (x.length < 2 ? x.join('') : `${x.slice(0
 export const setmanaResum = (d: Data, hui: Data) => { const l = dilluns(d); return suma(l, 6) <= hui ? l : suma(l, -7); };
 
 export type ResumSetmana = {
-  dies: { data: Data; anotat: boolean; anim?: number }[];
+  dies: { data: Data; anotat: boolean; anim?: number; bonDia?: boolean }[];
   anotats: number;
   prou: boolean;
   /** Ordenats del més fet al menys fet. */
   objectius: { nom: string; dibuix: number; fets: boolean[]; total: number }[];
   acabats: { nom: string; dia: Data }[];
   pendents: string[];
+  /** Només els dies contestats. */
+  bons: { si: number; no: number };
   anim?: { mitjana: number; dies: number; abans?: number };
   millors: { data: Data; anim: number; frase: string; perQue: string }[];
 };
+
+export const comptaBons = (dies: (Dia | undefined)[]) => ({ si: dies.filter((d) => d?.bonDia === true).length, no: dies.filter((d) => d?.bonDia === false).length });
 
 const mitjana = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length;
 const anims = (dies: (Dia | undefined)[]) => dies.map((d) => d?.barres.anim).filter((v): v is number => v !== undefined);
@@ -43,7 +47,7 @@ export function resumSetmana(l: Data, dies: (Dia | undefined)[], abans: (Dia | u
   const anim = v.length >= MINIM_DIES ? { mitjana: mitjana(v), dies: v.length, abans: va.length >= MINIM_DIES ? mitjana(va) : undefined } : undefined;
   const max = Math.max(...v);
   const millors = anim ? dies.flatMap((d, i) => (d?.barres.anim === max ? [{ data: dates[i], anim: max, frase: d.frase.trim(), perQue: d.perQue.trim() }] : [])) : [];
-  return { dies: dates.map((data, i) => ({ data, anotat: anotat(dies[i]), anim: dies[i]?.barres.anim })), anotats, prou, objectius: obj, acabats, pendents, anim, millors };
+  return { dies: dates.map((data, i) => ({ data, anotat: anotat(dies[i]), anim: dies[i]?.barres.anim, bonDia: dies[i]?.bonDia })), bons: comptaBons(dies), anotats, prou, objectius: obj, acabats, pendents, anim, millors };
 }
 
 /* Els textos, ací perquè es puguen provar */
@@ -73,6 +77,11 @@ export function textAnim(a: NonNullable<ResumSetmana['anim']>, paraules: string[
   return { titol: ara, text: `${base} ${com} que la setmana anterior, que va ser ${vell}.` };
 }
 
+export function textBons({ si, no }: { si: number; no: number }): { titol: string; text: string } {
+  const noes = no === 1 ? '1 dia vas dir que la veritat és que no.' : `${no} dies vas dir que la veritat és que no.`;
+  if (!si) return { titol: 'Cap «clar que sí»', text: noes[0].toUpperCase() + noes.slice(1) };
+  return { titol: si === 1 ? '1 bon dia' : `${si} bons dies`, text: no ? `I ${noes}` : 'I cap «la veritat és que no».' };
+}
 export const textFet = (x: { nom: string; dia: Data }) => `El vas marcar com a fet ${nomDia(x.dia)}.`;
 export const INICIALS = ['dl', 'dt', 'dc', 'dj', 'dv', 'ds', 'dg'];
 export const inicial = (d: Data) => INICIALS[diaSetmana(d)];

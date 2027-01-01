@@ -8,6 +8,7 @@ import { Diari, hiHaDiari, type EstatGuardat } from './nucli/diari';
 import { Ajustos } from './pantalles/Ajustos';
 import { Instalar, PrimerUs } from './pantalles/Entrada';
 import { Hui } from './pantalles/Hui';
+import { Mes } from './pantalles/Mes';
 import { Resum } from './pantalles/Resum';
 import { Copia, Restaura } from './pantalles/Copia';
 import { Pregunta, Sorpresa } from './pantalles/Sorpresa';
@@ -26,6 +27,8 @@ function App() {
   const [sorpresa, posaSorpresa] = useState<'no' | 'primera' | 'repas' | 'pregunta'>('no');
   const [copia, posaCopia] = useState(false);
   const [resum, posaResum] = useState<Data>();
+  /** El dia triat en la pantalla del mes, si és la que es veu. */
+  const [mes, posaMes] = useState<Data>();
   const [restaura, posaRestaura] = useState(false);
   const ref = useRef(estat);
   ref.current = estat;
@@ -35,7 +38,7 @@ function App() {
   const obri = async (diari: Diari) => {
     diari.enCanviar = posaGuardat;
     const toca = await tocaSorpresa(diari);
-    posaData(avui()); posaAjustos(false); posaCopia(false); posaRestaura(false); posaResum(undefined); posaGuardat('be'); posaSorpresa(toca ? 'primera' : 'no'); posa(diari);
+    posaData(avui()); posaAjustos(false); posaCopia(false); posaRestaura(false); posaResum(undefined); posaMes(undefined); posaGuardat('be'); posaSorpresa(toca ? 'primera' : 'no'); posa(diari);
   };
   const comenca = () => {
     if (!instalada()) return posa('instalar');
@@ -55,7 +58,7 @@ function App() {
         const vell = eraHui;
         posaData((d) => (d === vell ? avui() : d));
         const diari = ref.current;
-        if (diari instanceof Diari) void tocaSorpresa(diari).then((toca) => { if (toca) { posaData(avui()); posaAjustos(false); posaCopia(false); posaResum(undefined); posaSorpresa('primera'); } });
+        if (diari instanceof Diari) void tocaSorpresa(diari).then((toca) => { if (toca) { posaData(avui()); posaAjustos(false); posaCopia(false); posaResum(undefined); posaMes(undefined); posaSorpresa('primera'); } });
       }
     };
     document.addEventListener('visibilitychange', visible);
@@ -104,7 +107,9 @@ function App() {
         ? <Sorpresa key={data + sorpresa} diari={estat} data={data} repas={sorpresa === 'repas'} tancar={() => posaSorpresa('no')} />
         : ajustos
         ? <Ajustos base={base} diari={estat} tornar={() => posaAjustos(false)} copia={() => posaCopia(true)} esborrat={() => posa('primer')} />
-        : <Hui diari={estat} data={data} guardat={guardat} sorpresa={() => posaSorpresa('repas')} pregunta={() => posaSorpresa('pregunta')} resum={posaResum} copia={() => posaCopia(true)} vesA={posaData} ajustos={() => posaAjustos(true)} />}
+        : mes
+        ? <Mes diari={estat} dia={mes} tria={posaMes} resum={posaResum} edita={(d) => { posaData(d); posaMes(undefined); }} hui={() => { posaData(avui()); posaMes(undefined); }} />
+        : <Hui diari={estat} data={data} guardat={guardat} sorpresa={() => posaSorpresa('repas')} pregunta={() => posaSorpresa('pregunta')} resum={posaResum} copia={() => posaCopia(true)} vesA={posaData} ajustos={() => posaAjustos(true)} mes={() => posaMes(data)} />}
     </>
   );
 }

@@ -233,6 +233,7 @@ test('resum: ix el diumenge en guardar, avisa el dilluns i fa els comptes', asyn
     await page.getByRole('slider', { name: 'Ànim' }).press(anim);
     for (const f of fets) await page.getByRole('button', { name: f }).click();
     await page.getByLabel('I això per què?').fill(perQue);
+    await page.getByRole('button', { name: anim === 'End' ? 'Clar que sí' : 'La veritat és que no' }).click();
     await page.waitForTimeout(400);
   };
   await dia('2027-01-07', 'ArrowUp', [/^Mobilitat/], 'res');
@@ -244,6 +245,9 @@ test('resum: ix el diumenge en guardar, avisa el dilluns i fa els comptes', asyn
   await expect(page.getByRole('heading', { name: 'Del 4 al 10 de gener' })).toBeVisible();
   await expect(page.getByText('Has anotat 3 dels 7 dies.')).toBeVisible();
   const seguent = page.getByRole('button', { name: 'Següent' });
+  await seguent.click();
+  await expect(page.getByRole('heading', { name: '1 bon dia' })).toBeVisible();
+  await expect(page.getByText('I 2 dies vas dir que la veritat és que no.')).toBeVisible();
   await seguent.click();
   await expect(page.getByRole('heading', { name: 'Mobilitat' })).toBeVisible();
   await expect(page.getByText('3 dies de 7. Lectura, 1 de 7. Entrenament i Poc mòbil, 0 de 7.')).toBeVisible();
@@ -278,6 +282,61 @@ test('resum: ix el diumenge en guardar, avisa el dilluns i fa els comptes', asyn
   await expect(page.getByRole('heading', { name: 'Què vols acabar esta setmana?' })).toBeVisible();
 });
 
+test('mes: mosaic, comptes, canvi de mes i obrir un dia', async ({ page, context }) => {
+  await comIcona(context);
+  await page.clock.install({ time: new Date('2027-02-03T20:00:00+01:00') });
+  await primerUs(page, web.url);
+  await page.evaluate(() => new Promise<void>((fet) => {
+    const r = indexedDB.open('com-va-aixo');
+    r.onsuccess = () => {
+      const t = r.result.transaction('registres', 'readwrite'), m = t.objectStore('registres'), q = m.get('objectius');
+      q.onsuccess = () => {
+        const id = q.result.valor.map((o: { id: string }) => o.id);
+        const dia = (data: string, x: object) => m.put({ v: 1, valor: { data, objectius: {}, plans: {}, barres: {}, paraules: [], frase: '', perQue: '', text: '', respostaPregunta: '', sorpresaVista: true, creat: '', modificat: '2027-01-20T10:00:00Z', ...x } }, `dia:${data}`);
+        dia('2027-01-04', { objectius: { [id[1]]: true }, barres: { anim: 90, son: 20 }, paraules: ['Del chill'], frase: 'Un dilluns rodó' });
+        dia('2027-01-05', { objectius: { [id[1]]: true, [id[0]]: true }, barres: { anim: 70 }, paraules: ['Del chill', 'De categoria'] });
+        dia('2027-01-20', { text: 'només text' });
+      };
+      t.oncomplete = () => { r.result.close(); fet(); };
+    };
+  }));
+  await page.reload();
+  await page.getByRole('button', { name: 'Mes', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Febrer' })).toBeVisible();
+  await expect(page.getByText('Cap dia pintat encara')).toBeVisible();
+  await expect(page.getByRole('button', { name: '4 de febrer, encara no ha arribat', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Anar a març' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Anar a gener' }).click();
+  await expect(page.getByRole('heading', { name: 'Gener' })).toBeVisible();
+  await expect(page.getByText('3 dies pintats')).toBeVisible();
+  await expect(page.locator('.mosaic > button')).toHaveCount(31);
+  await expect(page.getByRole('button', { name: '20 de gener, anotat, sense l’ànim', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.objmes').nth(0)).toContainText('1 sí, 2 no');
+  await expect(page.locator('.objmes').nth(1)).toContainText('2 sí, 1 no');
+  await expect(page.locator('.mitjanes')).toContainText('ÀnimMolt bo');
+  await expect(page.locator('.mitjanes')).toContainText('EstrésSense anotar');
+  await expect(page.locator('.linia', { hasText: 'Del chill' })).toContainText('2 dies');
+  await page.getByRole('button', { name: '4 de gener, ànim molt bo', exact: true }).click();
+  await expect(page.getByText('Un dilluns rodó')).toBeVisible();
+  await page.getByRole('button', { name: 'Del 4 al 10 de gener' }).click();
+  await page.getByRole('button', { name: 'Tancar' }).click();
+  await page.getByRole('button', { name: '6 de gener, sense anotar', exact: true }).click();
+  await page.getByRole('button', { name: 'Omplir este dia' }).click();
+  await expect(page.getByRole('heading', { name: 'Dimecres, 6 de gener' })).toBeVisible();
+  await page.getByLabel('El dia en una frase').fill('Reis');
+  const no = page.getByRole('button', { name: 'La veritat és que no' }), si = page.getByRole('button', { name: 'Clar que sí' });
+  await no.click(); await no.click();
+  await expect(no).toHaveAttribute('aria-pressed', 'false'); // es pot desmarcar
+  await no.click(); await si.click();
+  await expect(no).toHaveAttribute('aria-pressed', 'false');
+  await page.getByRole('button', { name: 'Mes', exact: true }).click();
+  await expect(page.getByText('4 dies pintats')).toBeVisible();
+  await expect(page.locator('.bons')).toContainText('1Clar que sí0La veritat és que no');
+  await expect(page.getByText('Reis')).toBeVisible();
+  await page.getByRole('button', { name: 'Hui', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Dimecres, 3 de febrer' })).toBeVisible();
+});
+
 test('es pot omplir ahir però no demà', async ({ page, context }) => {
   await comIcona(context);
   await primerUs(page, web.url);
@@ -285,7 +344,7 @@ test('es pot omplir ahir però no demà', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Dia d’abans' }).click();
   await expect(page.getByRole('heading', { name: 'Què vas fer?' })).toBeVisible();
   await page.getByLabel('El dia en una frase').fill('Ahir');
-  await page.getByRole('button', { name: 'Tornar a hui' }).click();
+  await page.getByRole('button', { name: 'Hui', exact: true }).click();
   await expect(page.getByLabel('El dia en una frase')).toHaveValue('');
   await page.getByRole('button', { name: 'Dia d’abans' }).click();
   await expect(page.getByLabel('El dia en una frase')).toHaveValue('Ahir');

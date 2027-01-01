@@ -11,6 +11,8 @@ export type Dia = {
   paraules: string[];
   frase: string; perQue: string; text: string;
   respostaPregunta: string; sorpresaVista: boolean;
+  /** «Ha sigut un bon dia?» Absent = sense contestar, que no és un no. */
+  bonDia?: boolean;
   fotoId?: string;
   creat: string; modificat: string;
 };
@@ -30,6 +32,7 @@ export const TRAMS: Record<Barra, string[]> = {
   anim: ['Molt baix', 'Baix', 'Normal', 'Bo', 'Molt bo'],
   estres: ['Gens', 'Poc', 'Normal', 'Prou', 'Molt'],
 };
+export const BON_DIA = { pregunta: 'Ha sigut un bon dia?', si: 'Clar que sí', no: 'La veritat és que no' };
 export const tram = (v: number) => Math.min(4, Math.floor(v / 20));
 
 export const nouId = () => crypto.randomUUID();
@@ -45,7 +48,7 @@ const algun = (r: Record<string, boolean>) => Object.values(r).some(Boolean);
 /** Un dia està anotat si té almenys una dada. Haver vist la sorpresa no compta. */
 export const anotat = (d?: Dia): boolean =>
   !!d && (algun(d.objectius) || algun(d.plans) || Object.keys(d.barres).length > 0 || d.paraules.length > 0
-    || [d.frase, d.perQue, d.text, d.respostaPregunta].some((t) => t.trim() !== '') || !!d.fotoId);
+    || [d.frase, d.perQue, d.text, d.respostaPregunta].some((t) => t.trim() !== '') || d.bonDia !== undefined || !!d.fotoId);
 
 const vigent = (x: { des?: Data; arxivat?: Data }, d: Data) => (!x.des || x.des <= d) && (!x.arxivat || d < x.arxivat);
 

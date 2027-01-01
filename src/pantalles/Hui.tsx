@@ -5,7 +5,7 @@ import { setmanaResum } from '../nucli/resum';
 import { sorpresaDe } from '../nucli/sorpresa';
 import { gran, objectiu, variant, xic } from '../nucli/dibuixos';
 import {
-  PARAULES, anotat, arxiva, compta, nouId, objectiusDe, periodeDe, plansDe, puntualFet, puntualsDe, tram,
+  BON_DIA, PARAULES, anotat, arxiva, compta, nouId, objectiusDe, periodeDe, plansDe, puntualFet, puntualsDe, tram,
   type Barra as Quina, type Dia, type Objectiu, type Puntual,
 } from '../nucli/model';
 import { Barra } from './Barra';
@@ -21,10 +21,10 @@ const creix = (e: HTMLTextAreaElement | null) => {
   if (e.scrollHeight > e.clientHeight) e.style.height = `${e.scrollHeight + 2}px`;
 };
 
-type Props = { diari: Diari; data: Data; guardat: EstatGuardat; vesA: (d: Data) => void; ajustos: () => void; sorpresa: () => void; pregunta: () => void; copia: () => void; resum: (l: Data) => void };
+type Props = { diari: Diari; data: Data; guardat: EstatGuardat; vesA: (d: Data) => void; ajustos: () => void; sorpresa: () => void; pregunta: () => void; copia: () => void; resum: (l: Data) => void; mes: () => void };
 const hora = (iso: string) => { const d = new Date(iso); return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
 
-export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, copia, resum }: Props) {
+export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, copia, resum, mes: vesMes }: Props) {
   const [falta, posaFalta] = useState('');
   const [desat, posaDesat] = useState(false);
   useEffect(() => { void diari.copia().then((c) => { const n = diesDes(c); posaFalta(n === undefined || n > 7 ? quanCopia(c) : ''); }).catch(() => {}); }, [diari]);
@@ -130,6 +130,14 @@ export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, c
         </section>
         <Foto key={data} diari={diari} data={data} id={dia.fotoId} canviat={(d) => posaTot((t) => (t && t.data === d.data ? { ...t, dia: { ...t.dia, fotoId: d.fotoId, modificat: d.modificat } } : t))} />
         <section class="marge">
+          <h2 id="bondia">{esHui ? BON_DIA.pregunta : 'Va ser un bon dia?'}</h2>
+          <div class="sino" role="group" aria-labelledby="bondia">
+            {([true, false] as const).map((v) => (
+              <button key={String(v)} type="button" aria-pressed={dia.bonDia === v} onClick={() => canvia((d) => ({ bonDia: d.bonDia === v ? undefined : v }))}>{v ? BON_DIA.si : BON_DIA.no}</button>
+            ))}
+          </div>
+        </section>
+        <section class="marge">
           <h2><label for="frase">El dia en una frase</label></h2>
           <textarea ref={(e) => creix(e)} id="frase" class="frase" rows={1} placeholder="Posa-li títol al dia" value={dia.frase} enterkeyhint="done"
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }}
@@ -178,7 +186,8 @@ export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, c
       <nav class="nav" aria-label="Seccions">
         <button type="button" class="boto clar" onClick={() => vesA(suma(data, -1))}>Dia d’abans</button>
         <button type="button" class="boto clar" disabled={data >= avui()} onClick={() => vesA(suma(data, 1))}>Dia de després</button>
-        {!esHui && <button type="button" class="boto ample" onClick={() => vesA(avui())}>Tornar a hui</button>}
+        <button type="button" class={`boto ${esHui ? '' : 'clar'}`} aria-current={esHui ? 'page' : undefined} onClick={() => (esHui ? window.scrollTo({ top: 0, behavior: 'smooth' }) : vesA(avui()))}>Hui</button>
+        <button type="button" class="boto clar" onClick={vesMes}>Mes</button>
         <button type="button" class="boto vora ample" onClick={ajustos}>Ajustos</button>
       </nav>
     </>
