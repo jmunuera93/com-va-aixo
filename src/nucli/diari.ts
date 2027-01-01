@@ -3,7 +3,7 @@ import type { ConfigCopia } from './copia';
 import { setmana, type Data } from './dates';
 import { ESQUEMA, diaBuit, migra, nouId, type Dia, type Objectiu, type Puntual } from './model';
 
-type Registres = { objectius: Objectiu[]; puntuals: Puntual[]; paraules: string[] };
+type Registres = { objectius: Objectiu[]; puntuals: Puntual[]; paraules: string[]; /** Els dilluns de les setmanes que ja tenen el resum vist. */ vistos: Data[] };
 export type EstatGuardat = 'be' | 'guardant' | 'error';
 
 /** Un registre fet amb una versió de l'app més nova que esta. */

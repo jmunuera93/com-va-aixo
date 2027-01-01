@@ -222,6 +222,62 @@ test('foto: es reduïx, perd la ubicació, va en la còpia i es pot llevar', asy
   await expect.poll(async () => (await guardades()).length).toBe(0);
 });
 
+test('resum: ix el diumenge en guardar, avisa el dilluns i fa els comptes', async ({ page, context }) => {
+  await comIcona(context);
+  await page.clock.install({ time: new Date('2027-01-07T20:00:00+01:00') });
+  await primerUs(page, web.url);
+  const dia = async (data: string, anim: string, fets: RegExp[], perQue: string) => {
+    await page.clock.setSystemTime(new Date(`${data}T20:00:00+01:00`));
+    await page.reload();
+    if (data !== '2027-01-07') await passaSorpresa(page);
+    await page.getByRole('slider', { name: 'Ànim' }).press(anim);
+    for (const f of fets) await page.getByRole('button', { name: f }).click();
+    await page.getByLabel('I això per què?').fill(perQue);
+    await page.waitForTimeout(400);
+  };
+  await dia('2027-01-07', 'ArrowUp', [/^Mobilitat/], 'res');
+  await dia('2027-01-08', 'End', [/^Mobilitat/, /^Lectura/], 'He dormit com un tronc');
+  await expect(page.getByText('Resum de la setmana')).toHaveCount(0);
+  await dia('2027-01-10', 'ArrowUp', [/^Mobilitat/], 'diumenge');
+  await page.getByRole('button', { name: 'Guardar el dia' }).click();
+  await page.getByRole('button', { name: 'Hui no conteste' }).click();
+  await expect(page.getByRole('heading', { name: 'Del 4 al 10 de gener' })).toBeVisible();
+  await expect(page.getByText('Has anotat 3 dels 7 dies.')).toBeVisible();
+  const seguent = page.getByRole('button', { name: 'Següent' });
+  await seguent.click();
+  await expect(page.getByRole('heading', { name: 'Mobilitat' })).toBeVisible();
+  await expect(page.getByText('3 dies de 7. Lectura, 1 de 7. Entrenament i Poc mòbil, 0 de 7.')).toBeVisible();
+  await seguent.click();
+  await expect(page.getByText('no hi ha prou dies per a comparar')).toBeVisible();
+  await seguent.click();
+  await expect(page.getByRole('heading', { name: 'Divendres 8' })).toBeVisible();
+  await expect(page.getByText('«He dormit com un tronc»')).toBeVisible();
+  await seguent.click();
+  await page.getByLabel('Un objectiu per a la setmana').fill('Acabar el llibre');
+  await page.getByRole('button', { name: 'Afegir' }).click();
+  await page.getByRole('button', { name: 'Acabar', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Què has fet hui?' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Acabar el llibre/ })).toHaveCount(0); // és de la setmana que ve
+  await page.waitForTimeout(400);
+  // El dilluns ja està vist i no insistix, però es pot tornar a vore.
+  await page.clock.setSystemTime(new Date('2027-01-11T09:00:00+01:00'));
+  await page.reload(); await passaSorpresa(page);
+  await expect(page.getByText('El resum de la setmana ja està')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Acabar el llibre/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Resum de la setmana.*Del 4 al 10/ })).toBeVisible();
+  // El dilluns següent, sense haver-lo vist, avisa.
+  await page.getByLabel('Conta’m algo').fill('un dia solt');
+  await page.waitForTimeout(400);
+  await page.clock.setSystemTime(new Date('2027-01-18T09:00:00+01:00'));
+  await page.reload(); await passaSorpresa(page);
+  await page.getByRole('button', { name: 'Vore el resum' }).click();
+  await expect(page.getByText('no es poden traure conclusions')).toBeVisible();
+  await seguent.click();
+  await expect(page.getByText('Encara no està fet.')).toBeVisible();
+  await seguent.click();
+  await expect(page.getByRole('heading', { name: 'Què vols acabar esta setmana?' })).toBeVisible();
+});
+
 test('es pot omplir ahir però no demà', async ({ page, context }) => {
   await comIcona(context);
   await primerUs(page, web.url);

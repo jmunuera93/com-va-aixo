@@ -21,3 +21,11 @@ export const MESOS = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juli
 export const deMes = (m: number) => (/^[ao]/.test(MESOS[m - 1]) ? `d’${MESOS[m - 1]}` : `de ${MESOS[m - 1]}`);
 export const curta = (d: Data) => `${Number(d.slice(8))} ${deMes(numMes(d))} de ${d.slice(0, 4)}`;
 export const dataLlarga = (d: Data) => `${DIES[diaSetmana(d)]}, ${Number(d.slice(8))} ${deMes(numMes(d))}`;
+/** «dissabte 30» */
+export const nomDia = (d: Data) => `${DIES[diaSetmana(d)].toLowerCase()} ${Number(d.slice(8))}`;
+/** «Del 4 al 10 de gener», «Del 28 de desembre al 3 de gener», «De l’1 al 7 de febrer» */
+export const rang = (a: Data, b: Data) => {
+  const [x, y] = [a, b].map((d) => Number(d.slice(8)));
+  const vocal = (n: number) => n === 1 || n === 11;
+  return `${vocal(x) ? 'De l’' : 'Del '}${x}${mesDe(a) === mesDe(b) ? '' : ` ${deMes(numMes(a))}`} ${vocal(y) ? 'a l’' : 'al '}${y} ${deMes(numMes(b))}`;
+};

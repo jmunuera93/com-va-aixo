@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
-import { avui, dataLlarga, dilluns, mesDe, numMes, setmana, suma, type Data } from '../nucli/dates';
+import { avui, dataLlarga, dilluns, mesDe, numMes, rang, setmana, suma, type Data } from '../nucli/dates';
 import { VersioNova, type Diari, type EstatGuardat } from '../nucli/diari';
+import { setmanaResum } from '../nucli/resum';
 import { sorpresaDe } from '../nucli/sorpresa';
 import { gran, objectiu, variant, xic } from '../nucli/dibuixos';
 import {
@@ -11,7 +12,7 @@ import { Barra } from './Barra';
 import { Foto } from './Foto';
 import { diesDes, quanCopia } from './Copia';
 
-type Tot = { data: Data; dia: Dia; altres: (Dia | undefined)[]; objectius: Objectiu[]; puntuals: Puntual[]; paraules: string[] };
+type Tot = { data: Data; dia: Dia; altres: (Dia | undefined)[]; objectius: Objectiu[]; puntuals: Puntual[]; paraules: string[]; resum?: Data; vist: boolean };
 
 /** Els textos creixen amb el que s'escriu, també on Safari encara no ho fa sol. */
 const creix = (e: HTMLTextAreaElement | null) => {
@@ -20,10 +21,10 @@ const creix = (e: HTMLTextAreaElement | null) => {
   if (e.scrollHeight > e.clientHeight) e.style.height = `${e.scrollHeight + 2}px`;
 };
 
-type Props = { diari: Diari; data: Data; guardat: EstatGuardat; vesA: (d: Data) => void; ajustos: () => void; sorpresa: () => void; pregunta: () => void; copia: () => void };
+type Props = { diari: Diari; data: Data; guardat: EstatGuardat; vesA: (d: Data) => void; ajustos: () => void; sorpresa: () => void; pregunta: () => void; copia: () => void; resum: (l: Data) => void };
 const hora = (iso: string) => { const d = new Date(iso); return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
 
-export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, copia }: Props) {
+export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, copia, resum }: Props) {
   const [falta, posaFalta] = useState('');
   const [desat, posaDesat] = useState(false);
   useEffect(() => { void diari.copia().then((c) => { const n = diesDes(c); posaFalta(n === undefined || n > 7 ? quanCopia(c) : ''); }).catch(() => {}); }, [diari]);
@@ -33,8 +34,12 @@ export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, c
   useEffect(() => {
     let viu = true;
     posaError('');
-    void Promise.all([diari.diaOBuit(data), diari.setmana(data), diari.llista('objectius'), diari.llista('puntuals'), diari.llista('paraules')])
-      .then(([dia, altres, objectius, puntuals, paraules]) => { if (viu) posaTot({ data, dia, altres, objectius, puntuals, paraules }); })
+    void Promise.all([diari.diaOBuit(data), diari.setmana(data), diari.llista('objectius'), diari.llista('puntuals'), diari.llista('paraules'), diari.setmana(setmanaResum(data, avui())), diari.llista('vistos')])
+      .then(([dia, altres, objectius, puntuals, paraules, resumits, vistos]) => {
+        if (!viu) return;
+        const l = setmanaResum(data, avui());
+        posaTot({ data, dia, altres, objectius, puntuals, paraules, resum: l === dilluns(data) || resumits.some((d) => anotat(d)) ? l : undefined, vist: vistos.includes(l) });
+      })
       .catch((e) => { if (viu) posaError(e instanceof VersioNova ? e.message : 'Les dades no s’han tocat. Tanca l’app i torna-la a obrir.'); });
     window.scrollTo(0, 0);
     return () => { viu = false; };
@@ -66,6 +71,7 @@ export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, c
   const dies = setmana(data).map((x, i) => (x === data ? dia : tot.altres[i]));
   const anim = dia.barres.anim;
   const k = anim === undefined ? undefined : tram(anim);
+  const l = tot.resum && (tot.resum !== dilluns(data) || dies.some((d) => anotat(d))) ? tot.resum : undefined;
 
   return (
     <>
@@ -78,6 +84,15 @@ export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, c
         </div>
       </header>
       <main class="seccions">
+        {l && esHui && !tot.vist && l !== dilluns(data) && (
+          <section class="marge">
+            <div class="avis">
+              <strong>El resum de la setmana ja està</strong>
+              <span class="suau" style={{ display: 'block' }}>{rang(l, suma(l, 6))}</span>
+              <button type="button" class="boto" style={{ marginTop: '12px' }} onClick={() => resum(l)}>Vore el resum</button>
+            </div>
+          </section>
+        )}
         <section>
           <h2 class="marge">{esHui ? 'Què has fet hui?' : 'Què vas fer?'}</h2>
           <div class="taulells">
@@ -129,6 +144,14 @@ export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, c
               : <span class="suau">El que apuntes es guarda sol en este iPhone.</span>}
           </p>
           <div>
+            {l && (
+              <div class="linia">
+                <button type="button" class="toca" onClick={() => resum(l)}>
+                  <span class="cap2"><span class="suau">Resum de la setmana</span><strong>{rang(l, suma(l, 6))}</strong></span>
+                  <span class="suau">Vore</span>
+                </button>
+              </div>
+            )}
             <div class="linia">
               <button type="button" class="toca" onClick={sorpresa}>
                 <span class="cap2"><span class="suau">{esHui ? 'La sorpresa de hui' : 'La sorpresa del dia'}</span><strong>{sorpresaDe(data).paraula.text}</strong></span>

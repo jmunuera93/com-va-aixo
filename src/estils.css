@@ -119,4 +119,30 @@ section { display: flex; flex-direction: column; gap: 14px; }
 .fitxer:focus-within { outline: 3px solid var(--marca); outline-offset: 3px; }
 .guardat { display: flex; flex-direction: column; padding-top: 4px; }
 
+/* Resums */
+.resum { min-height: 100dvh; display: flex; flex-direction: column; }
+.resum > header { padding-top: calc(env(safe-area-inset-top) + 14px); padding-bottom: 10px; }
+.progres { display: flex; gap: 4px; }
+.progres > * { flex: 1; height: 4px; background: var(--ratlla); }
+.progres > .feta { background: var(--tinta); }
+.resum main { flex: 1; display: flex; flex-direction: column; }
+.resum .nav { padding-top: 16px; }
+.lletra { margin-top: auto; padding-top: 28px; display: flex; flex-direction: column; gap: 8px; }
+.lletra h1 { line-height: 1.02; outline: none; }
+.lletra p { font-size: max(18px, 1.06rem); }
+.peces { display: grid; gap: 3px; }
+.peces > span { aspect-ratio: 1; box-shadow: var(--ombra); }
+.peces > .buida, .peces > .anotat { background: var(--buit); color: var(--suau); display: flex; align-items: flex-end; padding: 8px 10px; }
+.peces > .anotat { background: var(--tinta); color: #fff; }
+.tres { grid-template-columns: repeat(3, 1fr); }
+.dos { grid-template-columns: 1fr 1fr; }
+.cinc { grid-template-columns: repeat(5, 1fr); }
+.set { grid-template-columns: repeat(7, 1fr); }
+.set > b, .setbarres b { text-align: center; font-weight: 500; font-size: 16px; color: var(--suau); }
+.setbarres { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 8px 20px 0; }
+.setbarres > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tub { height: 260px; position: relative; background: var(--buit); border-radius: 3px; overflow: hidden; }
+.tub > span { position: absolute; left: 0; right: 0; bottom: 0; border-top: 3px solid var(--tinta); overflow: hidden; }
+.tub i { position: absolute; top: 0; left: 50%; width: 70px; height: 262px; margin-left: -35px; }
+
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -8,7 +8,7 @@ import { sorpresaDe } from '../nucli/sorpresa';
 
 const MUR = [4, 0, 3, 1, 2, 4, 3, 4, 0, 0, 3, 1, 4, 1, 3, 2, 0, 4, 3, 4, 1, 0, 3, 2, 1, 4, 0];
 /** Fa el títol més menut si porta una paraula molt llarga, perquè no es talle. */
-const mida = (t: string, max: number) => `${Math.min(max, 290 / (Math.max(...t.split(/\s+/).map((x) => x.length)) * 0.6)) / 17}rem`;
+export const mida = (t: string, max: number) => `${Math.min(max, 290 / (Math.max(...t.split(/\s+/).map((x) => x.length)) * 0.6)) / 17}rem`;
 
 const Mur = ({ mes, children }: { mes: number; children: ComponentChildren }) => (
   <div class="sorpresa">

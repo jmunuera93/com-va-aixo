@@ -1,0 +1,78 @@
+import { diaSetmana, dilluns, nomDia, setmana, suma, type Data } from './dates';
+import { anotat, objectiusDe, tram, type Dia, type Objectiu, type Puntual } from './model';
+
+/** Amb menys dies que estos, el resum diu el que hi ha i no trau conclusions. */
+export const MINIM_DIES = 3;
+/** Una diferència més menuda que esta (sobre 100) es conta com a «pràcticament igual». */
+const IGUAL = 5;
+
+export const llista = (x: string[]) => (x.length < 2 ? x.join('') : `${x.slice(0, -1).join(', ')} i ${x[x.length - 1]}`);
+
+/** La setmana que es pot resumir des d'un dia: la seua si ja és diumenge o ha passat; si no, l'anterior. */
+export const setmanaResum = (d: Data, hui: Data) => { const l = dilluns(d); return suma(l, 6) <= hui ? l : suma(l, -7); };
+
+export type ResumSetmana = {
+  dies: { data: Data; anotat: boolean; anim?: number }[];
+  anotats: number;
+  prou: boolean;
+  /** Ordenats del més fet al menys fet. */
+  objectius: { nom: string; dibuix: number; fets: boolean[]; total: number }[];
+  acabats: { nom: string; dia: Data }[];
+  pendents: string[];
+  anim?: { mitjana: number; dies: number; abans?: number };
+  millors: { data: Data; anim: number; frase: string; perQue: string }[];
+};
+
+const mitjana = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length;
+const anims = (dies: (Dia | undefined)[]) => dies.map((d) => d?.barres.anim).filter((v): v is number => v !== undefined);
+
+export function resumSetmana(l: Data, dies: (Dia | undefined)[], abans: (Dia | undefined)[], objectius: Objectiu[], puntuals: Puntual[]): ResumSetmana {
+  const dates = setmana(l), fi = dates[6];
+  const anotats = dies.filter((d) => anotat(d)).length;
+  const prou = anotats >= MINIM_DIES;
+
+  const tocaven = objectius.filter((o) => dates.some((d, i) => objectiusDe([o], d, dies[i]).length > 0)).sort((a, b) => a.orde - b.orde);
+  const obj = tocaven.map((o) => { const fets = dies.map((d) => !!d?.objectius[o.id]); return { nom: o.nom, dibuix: o.dibuix, fets, total: fets.filter(Boolean).length }; })
+    .sort((a, b) => b.total - a.total);
+
+  const deSetmana = puntuals.filter((p) => p.tipus !== 'pla');
+  const acabats = deSetmana.filter((p) => p.fet && p.fet >= l && p.fet <= fi).sort((a, b) => a.fet!.localeCompare(b.fet!)).map((p) => ({ nom: p.nom, dia: p.fet! }));
+  const pendents = deSetmana.filter((p) => p.tipus === 'setmana' && p.periode! <= l && !(p.fet && p.fet <= fi) && !(p.arxivat && p.arxivat <= fi)).map((p) => p.nom);
+
+  const v = anims(dies), va = anims(abans);
+  const anim = v.length >= MINIM_DIES ? { mitjana: mitjana(v), dies: v.length, abans: va.length >= MINIM_DIES ? mitjana(va) : undefined } : undefined;
+  const max = Math.max(...v);
+  const millors = anim ? dies.flatMap((d, i) => (d?.barres.anim === max ? [{ data: dates[i], anim: max, frase: d.frase.trim(), perQue: d.perQue.trim() }] : [])) : [];
+  return { dies: dates.map((data, i) => ({ data, anotat: anotat(dies[i]), anim: dies[i]?.barres.anim })), anotats, prou, objectius: obj, acabats, pendents, anim, millors };
+}
+
+/* Els textos, ací perquè es puguen provar */
+export const textDies = (r: ResumSetmana) =>
+  `${r.anotats === 7 ? 'Has anotat els 7 dies.' : r.anotats === 1 ? 'Has anotat 1 dels 7 dies.' : `Has anotat ${r.anotats} dels 7 dies.`}${r.prou ? '' : ' Amb tan pocs dies no es poden traure conclusions.'}`;
+
+export function textObjectius(r: ResumSetmana): { titol: string; text: string } {
+  const max = r.objectius[0]?.total ?? 0;
+  if (!max) return { titol: 'Cap objectiu marcat', text: 'Esta setmana no n’has marcat cap.' };
+  const primers = r.objectius.filter((o) => o.total === max);
+  const grups = new Map<number, string[]>();
+  for (const o of r.objectius) if (o.total < max) grups.set(o.total, [...(grups.get(o.total) ?? []), o.nom]);
+  const resta = [...grups].map(([n, noms]) => `${llista(noms)}, ${n} de 7.`).join(' ');
+  return {
+    titol: primers.length === r.objectius.length && primers.length > 2 ? 'Tots igual' : llista(primers.map((o) => o.nom)),
+    text: `${max} ${max === 1 ? 'dia' : 'dies'} de 7${primers.length > 1 ? ' cadascun' : ''}. ${resta}`.trim(),
+  };
+}
+
+export function textAnim(a: NonNullable<ResumSetmana['anim']>, paraules: string[]): { titol: string; text: string } {
+  const ara = paraules[tram(a.mitjana)];
+  const base = `De mitjana, en ${a.dies} dies anotats.`;
+  if (a.abans === undefined) return { titol: ara, text: `${base} De la setmana anterior no hi ha prou dies per a comparar.` };
+  const dif = a.mitjana - a.abans, vell = paraules[tram(a.abans)].toLowerCase();
+  if (Math.abs(dif) < IGUAL) return { titol: ara, text: `${base} Pràcticament igual que la setmana anterior.` };
+  const com = dif > 0 ? 'Més alt' : 'Més baix';
+  return { titol: ara, text: `${base} ${com} que la setmana anterior, que va ser ${vell}.` };
+}
+
+export const textFet = (x: { nom: string; dia: Data }) => `El vas marcar com a fet ${nomDia(x.dia)}.`;
+export const INICIALS = ['dl', 'dt', 'dc', 'dj', 'dv', 'ds', 'dg'];
+export const inicial = (d: Data) => INICIALS[diaSetmana(d)];

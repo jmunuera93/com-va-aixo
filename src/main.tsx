@@ -3,11 +3,12 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import './estils.css';
 import { accepta, registra } from './nucli/actualitza';
 import { BaseIDB, BaseMemoria, type Base } from './nucli/base';
-import { avui, type Data } from './nucli/dates';
+import { avui, diaSetmana, dilluns, type Data } from './nucli/dates';
 import { Diari, hiHaDiari, type EstatGuardat } from './nucli/diari';
 import { Ajustos } from './pantalles/Ajustos';
 import { Instalar, PrimerUs } from './pantalles/Entrada';
 import { Hui } from './pantalles/Hui';
+import { Resum } from './pantalles/Resum';
 import { Copia, Restaura } from './pantalles/Copia';
 import { Pregunta, Sorpresa } from './pantalles/Sorpresa';
 
@@ -24,6 +25,7 @@ function App() {
   const [nova, posaNova] = useState(false);
   const [sorpresa, posaSorpresa] = useState<'no' | 'primera' | 'repas' | 'pregunta'>('no');
   const [copia, posaCopia] = useState(false);
+  const [resum, posaResum] = useState<Data>();
   const [restaura, posaRestaura] = useState(false);
   const ref = useRef(estat);
   ref.current = estat;
@@ -33,7 +35,7 @@ function App() {
   const obri = async (diari: Diari) => {
     diari.enCanviar = posaGuardat;
     const toca = await tocaSorpresa(diari);
-    posaData(avui()); posaAjustos(false); posaCopia(false); posaRestaura(false); posaGuardat('be'); posaSorpresa(toca ? 'primera' : 'no'); posa(diari);
+    posaData(avui()); posaAjustos(false); posaCopia(false); posaRestaura(false); posaResum(undefined); posaGuardat('be'); posaSorpresa(toca ? 'primera' : 'no'); posa(diari);
   };
   const comenca = () => {
     if (!instalada()) return posa('instalar');
@@ -53,7 +55,7 @@ function App() {
         const vell = eraHui;
         posaData((d) => (d === vell ? avui() : d));
         const diari = ref.current;
-        if (diari instanceof Diari) void tocaSorpresa(diari).then((toca) => { if (toca) { posaData(avui()); posaAjustos(false); posaCopia(false); posaSorpresa('primera'); } });
+        if (diari instanceof Diari) void tocaSorpresa(diari).then((toca) => { if (toca) { posaData(avui()); posaAjustos(false); posaCopia(false); posaResum(undefined); posaSorpresa('primera'); } });
       }
     };
     document.addEventListener('visibilitychange', visible);
@@ -78,7 +80,7 @@ function App() {
             <button type="button" class="boto clar" onClick={() => void estat.buida()}>Tornar a guardar</button>
           </div>
         )}
-        {nova && guardat !== 'error' && sorpresa === 'no' && (
+        {nova && guardat !== 'error' && sorpresa === 'no' && !resum && (
           <div class="avis" role="status">
             <span>Hi ha una versió nova de l’app. El diari no canvia.</span>
             <div class="fila">
@@ -90,13 +92,19 @@ function App() {
       </div>
       {copia
         ? <Copia base={base} diari={estat} tornar={() => posaCopia(false)} restaurat={() => void obri(new Diari(base))} />
+        : resum
+        ? <Resum key={resum} diari={estat} setmana={resum} tancar={() => posaResum(undefined)} />
         : sorpresa === 'pregunta'
-        ? <Pregunta diari={estat} data={data} tancar={() => posaSorpresa('no')} />
+        ? <Pregunta diari={estat} data={data} tancar={() => {
+            posaSorpresa('no');
+            // El diumenge, després de guardar el dia, ve el resum de la setmana.
+            if (data === avui() && diaSetmana(data) === 6) posaResum(dilluns(data));
+          }} />
         : sorpresa !== 'no'
         ? <Sorpresa key={data + sorpresa} diari={estat} data={data} repas={sorpresa === 'repas'} tancar={() => posaSorpresa('no')} />
         : ajustos
         ? <Ajustos base={base} diari={estat} tornar={() => posaAjustos(false)} copia={() => posaCopia(true)} esborrat={() => posa('primer')} />
-        : <Hui diari={estat} data={data} guardat={guardat} sorpresa={() => posaSorpresa('repas')} pregunta={() => posaSorpresa('pregunta')} copia={() => posaCopia(true)} vesA={posaData} ajustos={() => posaAjustos(true)} />}
+        : <Hui diari={estat} data={data} guardat={guardat} sorpresa={() => posaSorpresa('repas')} pregunta={() => posaSorpresa('pregunta')} resum={posaResum} copia={() => posaCopia(true)} vesA={posaData} ajustos={() => posaAjustos(true)} />}
     </>
   );
 }

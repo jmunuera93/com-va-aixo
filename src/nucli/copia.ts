@@ -45,7 +45,7 @@ function lligam(cap: Uint8Array, i: number, ultim: boolean) {
   return b;
 }
 
-const idBo = (id: string) => /^dia:\d{4}-\d{2}-\d{2}$/.test(id) || ['objectius', 'puntuals', 'paraules'].includes(id);
+const idBo = (id: string) => /^dia:\d{4}-\d{2}-\d{2}$/.test(id) || ['objectius', 'puntuals', 'paraules', 'vistos'].includes(id);
 
 const fotosDe = (r: [string, Registre][]) => r.filter(([id]) => id.startsWith('dia:')).map(([id, x]) => (migra(id, x.valor, x.v) as Dia).fotoId).filter((f): f is string => !!f);
 
