@@ -7,26 +7,73 @@ import { TRAMS, nouId, tram, type Puntual } from '../nucli/model';
 import { inicial, llista, resumSetmana, textAnim, textBons, textDies, textFet, textObjectius, type ResumSetmana } from '../nucli/resum';
 import { mida } from './Sorpresa';
 
-type Pantalla = { dalt: string; titol: string; text?: ComponentChildren; art: ComponentChildren };
-const cometes = (t: string) => `«${t}»`;
+export type Pantalla = { dalt: string; titol: string; text?: ComponentChildren; art: ComponentChildren };
+export const cometes = (t: string) => `«${t}»`;
+
+/** Marca un resum com a vist: el dilluns de la setmana o el mes ('2027-01'). */
+export const marcaVist = async (diari: Diari, quin: string) => { const v = await diari.llista('vistos'); if (!v.includes(quin)) diari.guardaLlista('vistos', [...v, quin]); };
+
+/** El marc de tots els resums: una pantalla darrere d'una altra i, al final, què vols acabar. */
+export function Marc({ nom, pantalles, final, tancar }: { nom: string; pantalles: Pantalla[]; final?: (titol: { current: HTMLHeadingElement | null }) => ComponentChildren; tancar: () => void }) {
+  const [i, posaI] = useState(0);
+  const titol = useRef<HTMLHeadingElement>(null);
+  // Abans de pintar: si el focus arribara tard, el llevaria d'un camp on ja s'està escrivint.
+  useLayoutEffect(() => { window.scrollTo(0, 0); titol.current?.focus({ preventScroll: true }); }, [i]);
+  const total = pantalles.length + (final ? 1 : 0);
+  const ultima = i === total - 1;
+  const avant = () => (ultima ? tancar() : posaI(i + 1));
+  const p = pantalles[i];
+  return (
+    <div class="resum">
+      <header class="marge">
+        <div class="progres" role="img" aria-label={`Pantalla ${i + 1} de ${total}`}>{Array.from({ length: total }, (_, k) => <span key={k} class={k <= i ? 'feta' : ''} />)}</div>
+        <div class="dalt"><strong>{nom}</strong><button type="button" class="enllac" onClick={tancar}>Tancar</button></div>
+      </header>
+      {p ? (
+        <main onClick={avant}>
+          {p.art}
+          <div class="lletra marge">
+            <p>{p.dalt}</p>
+            <h1 ref={titol} tabIndex={-1} style={{ fontSize: mida(p.titol, p.titol.length > 24 ? 34 : p.titol.length > 12 ? 44 : 64) }}>{p.titol}</h1>
+            {p.text && <p>{p.text}</p>}
+          </div>
+        </main>
+      ) : final?.(titol)}
+      <nav class="nav" aria-label="Pantalles del resum">
+        <button type="button" class="boto clar" disabled={i === 0} onClick={() => posaI(i - 1)}>Anterior</button>
+        <button type="button" class="boto" onClick={avant}>{ultima ? 'Acabar' : 'Següent'}</button>
+      </nav>
+    </div>
+  );
+}
+
+export const NoHaAnat = ({ tancar }: { tancar: () => void }) => <main class="full"><h1>No s’ha pogut fer el resum</h1><p>El diari està igual.</p><button type="button" class="boto" onClick={tancar}>Tancar</button></main>;
+
+/** La pantalla de les coses de la llista: les acabades i les que queden. */
+export function pantallaPuntuals({ acabats, pendents }: { acabats: { nom: string; dia: Data }[]; pendents: string[] }, mes: number, solta: string): Pantalla[] {
+  const falten = pendents.length ? `${pendents.length === 1 ? 'Queda pendent' : 'Queden pendents'}: ${llista(pendents)}.` : '';
+  if (!acabats.length && !falten) return [];
+  return [{
+    dalt: acabats.length ? 'Has acabat' : solta,
+    titol: acabats.length === 1 ? acabats[0].nom : acabats.length ? `${acabats.length} coses` : pendents.length === 1 ? pendents[0] : `${pendents.length} pendents`,
+    text: acabats.length === 1 ? `${textFet(acabats[0])} ${falten}` : acabats.length ? `${llista(acabats.map((x) => x.nom))}. ${falten}` : `${pendents.length === 1 ? 'Encara no està fet.' : `${llista(pendents)}.`} Continua en la llista fins que el marques o l’arxives.`,
+    art: <div class="peces dos" aria-hidden="true">{[0, 1, 2, 0].map((f, n) => acabats.length ? <span key={n} style={{ background: xic(mes, 3, f) }} /> : <span key={n} class="buida" />)}</div>,
+  }];
+}
 
 export function Resum({ diari, setmana: l, tancar }: { diari: Diari; setmana: Data; tancar: () => void }) {
   const [r, posaR] = useState<ResumSetmana>();
   const [puntuals, posaPuntuals] = useState<Puntual[]>([]);
   const [error, posaError] = useState(false);
-  const [i, posaI] = useState(0);
-  const titol = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    void Promise.all([diari.setmana(l), diari.setmana(suma(l, -7)), diari.llista('objectius'), diari.llista('puntuals'), diari.llista('vistos')]).then(([dies, abans, o, p, vistos]) => {
+    void Promise.all([diari.setmana(l), diari.setmana(suma(l, -7)), diari.llista('objectius'), diari.llista('puntuals')]).then(([dies, abans, o, p]) => {
       posaPuntuals(p);
       posaR(resumSetmana(l, dies, abans, o, p));
-      if (!vistos.includes(l)) diari.guardaLlista('vistos', [...vistos, l]);
+      return marcaVist(diari, l);
     }).catch(() => posaError(true));
   }, [diari, l]);
-  // Abans de pintar: si el focus arribara tard, el llevaria d'un camp on ja s'està escrivint.
-  useLayoutEffect(() => { window.scrollTo(0, 0); titol.current?.focus({ preventScroll: true }); }, [i, r]);
 
-  if (error) return <main class="full"><h1>No s’ha pogut fer el resum</h1><p>El diari està igual.</p><button type="button" class="boto" onClick={tancar}>Tancar</button></main>;
+  if (error) return <NoHaAnat tancar={tancar} />;
   if (!r) return <main class="full" aria-busy="true" />;
 
   const mes = numMes(suma(l, 3));
@@ -58,13 +105,7 @@ export function Resum({ diari, setmana: l, tancar }: { diari: Diari; setmana: Da
       </div>
     ),
   });
-  const falten = r.pendents.length ? `${r.pendents.length === 1 ? 'Queda pendent' : 'Queden pendents'}: ${llista(r.pendents)}.` : '';
-  if (r.acabats.length || falten) pantalles.push({
-    dalt: r.acabats.length ? 'Has acabat' : 'El teu objectiu de la setmana',
-    titol: r.acabats.length === 1 ? r.acabats[0].nom : r.acabats.length ? `${r.acabats.length} coses` : r.pendents.length === 1 ? r.pendents[0] : `${r.pendents.length} pendents`,
-    text: r.acabats.length === 1 ? `${textFet(r.acabats[0])} ${falten}` : r.acabats.length ? `${llista(r.acabats.map((x) => x.nom))}. ${falten}` : `${r.pendents.length === 1 ? 'Encara no està fet.' : `${llista(r.pendents)}.`} Continua en la llista fins que el marques o l’arxives.`,
-    art: <div class="peces dos" aria-hidden="true">{[0, 1, 2, 0].map((f, n) => r.acabats.length ? <span key={n} style={{ background: xic(mes, 3, f) }} /> : <span key={n} class="buida" />)}</div>,
-  });
+  pantalles.push(...pantallaPuntuals(r, mes, 'El teu objectiu de la setmana'));
   if (r.anim) pantalles.push({
     dalt: 'El teu ànim', ...textAnim(r.anim, TRAMS.anim),
     art: (
@@ -89,52 +130,33 @@ export function Resum({ diari, setmana: l, tancar }: { diari: Diari; setmana: Da
   }
   const ara = dilluns(avui());
   const planeja = seguent === ara || seguent === suma(ara, 7);
-  const total = pantalles.length + (planeja ? 1 : 0);
-  const ultima = i === total - 1;
-  const avant = () => (ultima ? tancar() : posaI(i + 1));
-  const p = pantalles[i];
   return (
-    <div class="resum">
-      <header class="marge">
-        <div class="progres" role="img" aria-label={`Pantalla ${i + 1} de ${total}`}>{Array.from({ length: total }, (_, k) => <span key={k} class={k <= i ? 'feta' : ''} />)}</div>
-        <div class="dalt"><strong>Resum de la setmana</strong><button type="button" class="enllac" onClick={tancar}>Tancar</button></div>
-      </header>
-      {p ? (
-        <main onClick={avant}>
-          {p.art}
-          <div class="lletra marge">
-            <p>{p.dalt}</p>
-            <h1 ref={titol} tabIndex={-1} style={{ fontSize: mida(p.titol, p.titol.length > 24 ? 34 : p.titol.length > 12 ? 44 : 64) }}>{p.titol}</h1>
-            {p.text && <p>{p.text}</p>}
-          </div>
-        </main>
-      ) : <Planeja titol={titol} mes={mes} setmana={seguent} actual={seguent === ara} puntuals={puntuals} canvia={(n) => { diari.guardaLlista('puntuals', n); posaPuntuals(n); }} />}
-      <nav class="nav" aria-label="Pantalles del resum">
-        <button type="button" class="boto clar" disabled={i === 0} onClick={() => posaI(i - 1)}>Anterior</button>
-        <button type="button" class="boto" onClick={avant}>{ultima ? 'Acabar' : 'Següent'}</button>
-      </nav>
-    </div>
+    <Marc nom="Resum de la setmana" pantalles={pantalles} tancar={tancar}
+      final={planeja ? (titol) => (
+        <Planeja titol={titol} mes={mes} tipus="setmana" periode={seguent} des={seguent} dalt="Setmana nova" pregunta={seguent === ara ? 'Què vols acabar esta setmana?' : 'Què vols acabar la setmana que ve?'}
+          puntuals={puntuals} canvia={(n) => { diari.guardaLlista('puntuals', n); posaPuntuals(n); }} />
+      ) : undefined} />
   );
 }
 
-type PropsPlaneja = { titol: { current: HTMLHeadingElement | null }; mes: number; setmana: Data; actual: boolean; puntuals: Puntual[]; canvia: (p: Puntual[]) => void };
-function Planeja({ titol, mes, setmana: l, actual, puntuals, canvia }: PropsPlaneja) {
+type PropsPlaneja = { titol: { current: HTMLHeadingElement | null }; mes: number; tipus: 'setmana' | 'mes'; periode: string; des: Data; dalt: string; pregunta: string; puntuals: Puntual[]; canvia: (p: Puntual[]) => void };
+export function Planeja({ titol, mes, tipus, periode, des, dalt, pregunta, puntuals, canvia }: PropsPlaneja) {
   const [nom, posaNom] = useState('');
-  const meus = puntuals.filter((p) => p.tipus === 'setmana' && p.periode === l && !p.arxivat);
+  const meus = puntuals.filter((p) => p.tipus === tipus && p.periode === periode && !p.arxivat);
   const afig = () => {
     if (!nom.trim()) return;
-    canvia([...puntuals, { id: nouId(), tipus: 'setmana', nom: nom.trim(), periode: l, des: l }]);
+    canvia([...puntuals, { id: nouId(), tipus, nom: nom.trim(), periode, des }]);
     posaNom('');
   };
   return (
     <main>
       <div class="peces cinc" aria-hidden="true">{[3, 1, 4, 0, 2, 4, 0, 3, 2, 1, 1, 3, 2, 4, 0].map((k, n) => <span key={n} style={{ background: xic(mes, k, n % 3) }} />)}</div>
       <div class="lletra marge">
-        <p>Setmana nova</p>
-        <h1 ref={titol} tabIndex={-1} style={{ fontSize: '2rem' }}>{actual ? 'Què vols acabar esta setmana?' : 'Què vols acabar la setmana que ve?'}</h1>
+        <p>{dalt}</p>
+        <h1 ref={titol} tabIndex={-1} style={{ fontSize: '2rem' }}>{pregunta}</h1>
         {meus.length > 0 && <div>{meus.map((p) => <div class="linia" key={p.id}><strong>{p.nom}</strong></div>)}</div>}
         <form class="fila" onSubmit={(e) => { e.preventDefault(); afig(); }}>
-          <input class="camp" aria-label="Un objectiu per a la setmana" placeholder="Acabar el llibre" maxLength={80} value={nom} onInput={(e) => posaNom(e.currentTarget.value)} />
+          <input class="camp" aria-label={tipus === 'mes' ? 'Un objectiu per al mes' : 'Un objectiu per a la setmana'} placeholder={tipus === 'mes' ? 'Fer la taula' : 'Acabar el llibre'} maxLength={80} value={nom} onInput={(e) => posaNom(e.currentTarget.value)} />
           <button class="boto" style={{ width: 'auto' }} disabled={!nom.trim()}>Afegir</button>
         </form>
         <p class="suau">Si no vols posar res, toca «Acabar».</p>

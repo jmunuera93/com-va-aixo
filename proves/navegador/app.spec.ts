@@ -10,6 +10,27 @@ test.afterAll(() => web.tanca());
 
 const barra = (p: Page, n: string) => p.getByRole('slider', { name: n });
 
+/** Omple dies inventats directament en la base. El primer porta una foto. */
+const ompliMes = (p: Page, mes: string, quins: number[]) => p.evaluate(async ([mes, quins]) => {
+  const l = document.createElement('canvas'); l.width = l.height = 40;
+  const foto = await (await new Promise<Blob>((f) => l.toBlob((b) => f(b!), 'image/jpeg'))).arrayBuffer();
+  await new Promise<void>((fet) => {
+    const r = indexedDB.open('com-va-aixo');
+    r.onsuccess = () => {
+      const t = r.result.transaction(['registres', 'fotos'], 'readwrite'), m = t.objectStore('registres'), q = m.get('objectius');
+      q.onsuccess = () => {
+        const id = q.result.valor.map((o: { id: string }) => o.id);
+        quins.forEach((n, i) => {
+          const data = `${mes}-${String(n).padStart(2, '0')}`;
+          if (!i) t.objectStore('fotos').put(foto, `foto-${mes}`);
+          m.put({ v: 1, valor: { data, objectius: { [id[1]]: true }, plans: {}, barres: { anim: i ? 60 : 90, energia: 70, son: 50, digestio: 45 }, paraules: ['Del chill'], frase: `Frase del ${n}`, perQue: '', text: '', respostaPregunta: '', sorpresaVista: true, bonDia: i % 2 === 0, ...(i ? {} : { fotoId: `foto-${mes}` }), creat: '', modificat: `${data}T10:00:00Z` } }, `dia:${data}`);
+        });
+      };
+      t.oncomplete = () => { r.result.close(); fet(); };
+    };
+  });
+}, [mes, quins] as const);
+
 test('en el navegador només explica com instal·lar-la', async ({ page }) => {
   await page.goto(web.url);
   await expect(page.getByText('Afegir a la pantalla d’inici')).toBeVisible();
@@ -335,6 +356,60 @@ test('mes: mosaic, comptes, canvi de mes i obrir un dia', async ({ page, context
   await expect(page.getByText('Reis')).toBeVisible();
   await page.getByRole('button', { name: 'Hui', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Dimecres, 3 de febrer' })).toBeVisible();
+});
+
+test('resum del mes: l’últim dia, darrere del de la setmana, i avís el mes següent', async ({ page, context }) => {
+  await comIcona(context);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.clock.install({ time: new Date('2027-01-31T20:00:00+01:00') }); // diumenge i últim dia
+  await primerUs(page, web.url);
+  await ompliMes(page, '2027-01', [4, 5, 12, 20, 29]);
+  await page.reload();
+  await page.getByRole('button', { name: 'Mes', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Resum de gener' })).toBeVisible();
+  await page.getByRole('button', { name: 'Hui', exact: true }).click();
+  await page.getByLabel('Conta’m algo').fill('final de mes');
+  await page.getByRole('button', { name: 'Guardar el dia' }).click();
+  await page.getByRole('button', { name: 'Hui no conteste' }).click();
+  await expect(page.getByRole('heading', { name: 'Del 25 al 31 de gener' })).toBeVisible();
+  await page.getByRole('button', { name: 'Tancar' }).click();
+  const seguent = page.getByRole('button', { name: 'Següent' });
+  const veu = async (titol: string, text?: string) => {
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(titol);
+    if (text) await expect(page.getByText(text)).toBeVisible();
+    await seguent.click();
+  };
+  await veu('Gener', 'Has anotat 6 dels 31 dies.');
+  await veu('3 bons dies', 'I 2 dies vas dir que la veritat és que no.');
+  await veu('Mobilitat', '5 dies, de 6 anotats.');
+  await veu('Del chill', '5 dies.');
+  await expect(page.locator('.trio')).toHaveText('EnergiaBonaSonRegularDigestióNormal');
+  await veu('El cos');
+  await veu('Bo', 'Del mes anterior no hi ha prou dies per a comparar.');
+  await expect(page.getByRole('img', { name: 'La foto de dilluns 4' })).toBeVisible();
+  await veu('1 foto');
+  await veu('«Frase del 4»', 'La vas escriure dilluns 4.');
+  await page.getByLabel('Un objectiu per al mes').fill('Fer la taula');
+  await page.getByRole('button', { name: 'Afegir' }).click();
+  await page.getByRole('button', { name: 'Acabar', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Què has fet hui?' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Fer la taula/ })).toHaveCount(0);
+  await page.waitForTimeout(400);
+  await page.clock.setSystemTime(new Date('2027-02-01T09:00:00+01:00'));
+  await page.reload(); await passaSorpresa(page);
+  await expect(page.getByRole('button', { name: /Fer la taula/ })).toBeVisible();
+  await expect(page.getByText('El resum de gener ja està')).toHaveCount(0); // ja vist
+  // Febrer no es mira fins a març: llavors avisa.
+  await ompliMes(page, '2027-02', [3, 4, 5]);
+  await page.clock.setSystemTime(new Date('2027-03-02T09:00:00+01:00'));
+  await page.reload(); await passaSorpresa(page);
+  await expect(page.getByText('El resum de febrer ja està')).toBeVisible();
+  await page.getByRole('button', { name: 'Vore el resum del mes' }).click();
+  await veu('Febrer', 'Has anotat 3 dels 28 dies.');
+  await page.getByRole('button', { name: 'Tancar' }).click();
+  await expect(page.getByText('El resum de febrer ja està')).toHaveCount(0);
+  expect(errors).toEqual([]);
 });
 
 test('es pot omplir ahir però no demà', async ({ page, context }) => {

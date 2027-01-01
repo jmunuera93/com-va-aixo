@@ -13,7 +13,7 @@ const COLOR_OBJECTIU = [4, 1, 0, 3];
 const COLOR_BARRA = { energia: 3, son: 0, digestio: 1, anim: 4, estres: 2 };
 const dies_ = (n: number) => `${n} ${n === 1 ? 'dia' : 'dies'}`;
 
-type Props = { diari: Diari; dia: Data; tria: (d: Data) => void; edita: (d: Data) => void; resum: (l: Data) => void; hui: () => void };
+type Props = { diari: Diari; dia: Data; tria: (d: Data) => void; edita: (d: Data) => void; resum: (quin: string) => void; hui: () => void };
 type Carregat = { mes: string; dies: Map<Data, Dia | undefined>; objectius: Objectiu[] };
 
 export function Mes({ diari, dia: triat, tria, edita, resum, hui }: Props) {
@@ -141,6 +141,13 @@ export function Mes({ diari, dia: triat, tria, edita, resum, hui }: Props) {
           <section class="marge">
             <h2>El que més has dit</h2>
             <div>{comptes.paraules.slice(0, 5).map((p) => <div class="linia baixa" key={p.nom}><strong style={{ flex: 1 }}>{p.nom}</strong><span class="suau">{dies_(p.dies)}</span></div>)}</div>
+          </section>
+        )}
+        {comptes.anotats > 0 && (
+          <section class="marge">
+            {dates[dates.length - 1] <= ara
+              ? <button type="button" class="boto" onClick={() => resum(c.mes)}>Resum {deMes(m)}</button>
+              : <p class="suau">El resum {deMes(m)} eixirà l’últim dia del mes, quan el guardes.</p>}
           </section>
         )}
         {setmanes.length > 0 && (

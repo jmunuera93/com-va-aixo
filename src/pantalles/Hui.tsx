@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
-import { avui, dataLlarga, dilluns, mesDe, numMes, rang, setmana, suma, type Data } from '../nucli/dates';
+import { avui, dataLlarga, dilluns, mesDe, deMes, numMes, rang, setmana, suma, type Data } from '../nucli/dates';
 import { VersioNova, type Diari, type EstatGuardat } from '../nucli/diari';
-import { setmanaResum } from '../nucli/resum';
+import { diesMes } from '../nucli/mes';
+import { MINIM_DIES, setmanaResum } from '../nucli/resum';
 import { sorpresaDe } from '../nucli/sorpresa';
 import { gran, objectiu, variant, xic } from '../nucli/dibuixos';
 import {
@@ -12,7 +13,7 @@ import { Barra } from './Barra';
 import { Foto } from './Foto';
 import { diesDes, quanCopia } from './Copia';
 
-type Tot = { data: Data; dia: Dia; altres: (Dia | undefined)[]; objectius: Objectiu[]; puntuals: Puntual[]; paraules: string[]; resum?: Data; vist: boolean };
+type Tot = { data: Data; dia: Dia; altres: (Dia | undefined)[]; objectius: Objectiu[]; puntuals: Puntual[]; paraules: string[]; resum?: Data; vist: boolean; mesNou?: string };
 
 /** Els textos creixen amb el que s'escriu, també on Safari encara no ho fa sol. */
 const creix = (e: HTMLTextAreaElement | null) => {
@@ -21,7 +22,7 @@ const creix = (e: HTMLTextAreaElement | null) => {
   if (e.scrollHeight > e.clientHeight) e.style.height = `${e.scrollHeight + 2}px`;
 };
 
-type Props = { diari: Diari; data: Data; guardat: EstatGuardat; vesA: (d: Data) => void; ajustos: () => void; sorpresa: () => void; pregunta: () => void; copia: () => void; resum: (l: Data) => void; mes: () => void };
+type Props = { diari: Diari; data: Data; guardat: EstatGuardat; vesA: (d: Data) => void; ajustos: () => void; sorpresa: () => void; pregunta: () => void; copia: () => void; resum: (quin: string) => void; mes: () => void };
 const hora = (iso: string) => { const d = new Date(iso); return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
 
 export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, copia, resum, mes: vesMes }: Props) {
@@ -35,10 +36,13 @@ export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, c
     let viu = true;
     posaError('');
     void Promise.all([diari.diaOBuit(data), diari.setmana(data), diari.llista('objectius'), diari.llista('puntuals'), diari.llista('paraules'), diari.setmana(setmanaResum(data, avui())), diari.llista('vistos')])
-      .then(([dia, altres, objectius, puntuals, paraules, resumits, vistos]) => {
+      .then(async ([dia, altres, objectius, puntuals, paraules, resumits, vistos]) => {
+        // El mes passat, si encara no se n'ha vist el resum i hi ha prou dies.
+        const passat = suma(`${mesDe(avui())}-01`, -1);
+        const mesNou = data === avui() && !vistos.includes(mesDe(passat)) && (await diari.dies(diesMes(passat))).filter((d) => anotat(d)).length >= MINIM_DIES ? mesDe(passat) : undefined;
         if (!viu) return;
         const l = setmanaResum(data, avui());
-        posaTot({ data, dia, altres, objectius, puntuals, paraules, resum: l === dilluns(data) || resumits.some((d) => anotat(d)) ? l : undefined, vist: vistos.includes(l) });
+        posaTot({ data, dia, altres, objectius, puntuals, paraules, resum: l === dilluns(data) || resumits.some((d) => anotat(d)) ? l : undefined, vist: vistos.includes(l), mesNou });
       })
       .catch((e) => { if (viu) posaError(e instanceof VersioNova ? e.message : 'Les dades no s’han tocat. Tanca l’app i torna-la a obrir.'); });
     window.scrollTo(0, 0);
@@ -84,6 +88,14 @@ export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, c
         </div>
       </header>
       <main class="seccions">
+        {tot.mesNou && esHui && (
+          <section class="marge">
+            <div class="avis">
+              <strong>El resum {deMes(numMes(`${tot.mesNou}-01`))} ja està</strong>
+              <button type="button" class="boto" style={{ marginTop: '12px' }} onClick={() => resum(tot.mesNou!)}>Vore el resum del mes</button>
+            </div>
+          </section>
+        )}
         {l && esHui && !tot.vist && l !== dilluns(data) && (
           <section class="marge">
             <div class="avis">

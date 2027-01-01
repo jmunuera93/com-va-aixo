@@ -162,6 +162,19 @@ section { display: flex; flex-direction: column; gap: 14px; }
 .linia.baixa { min-height: 52px; }
 .linia.baixa > .toca { min-height: 51px; }
 
+/* Resum del mes */
+.mur4 { grid-template-columns: repeat(4, 1fr); }
+.mur6 { grid-template-columns: repeat(6, 1fr); }
+.set > .buida, .set > .anotat { padding: 0; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 8px 20px 0; }
+.trio > div { display: flex; flex-direction: column; gap: 2px; }
+.trio .tub { height: 290px; margin-bottom: 6px; }
+.trio .tub i { width: 94px; height: 350px; margin-left: -47px; }
+.trio strong { font-weight: 600; }
+.trio span.suau { -webkit-hyphens: auto; hyphens: auto; }
+.fotos { display: grid; gap: 3px; }
+.fotos img, .fotos span { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--buit); }
+
 /* Resums */
 .resum { min-height: 100dvh; display: flex; flex-direction: column; }
 .resum > header { padding-top: calc(env(safe-area-inset-top) + 14px); padding-bottom: 10px; }

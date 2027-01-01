@@ -30,6 +30,13 @@ export const comptaBons = (dies: (Dia | undefined)[]) => ({ si: dies.filter((d) 
 const mitjana = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length;
 const anims = (dies: (Dia | undefined)[]) => dies.map((d) => d?.barres.anim).filter((v): v is number => v !== undefined);
 
+/** Tot el que es va acabar entre dos dies, i els objectius de setmana (o de mes) que quedaven sense fer. */
+export function objectiusPuntuals(puntuals: Puntual[], tipus: 'setmana' | 'mes', des: Data, fi: Data) {
+  const acabats = puntuals.filter((p) => p.tipus !== 'pla' && p.fet && p.fet >= des && p.fet <= fi).sort((a, b) => a.fet!.localeCompare(b.fet!)).map((p) => ({ nom: p.nom, dia: p.fet! }));
+  const pendents = puntuals.filter((p) => p.tipus === tipus && p.periode! <= (tipus === 'mes' ? des.slice(0, 7) : des) && !(p.fet && p.fet <= fi) && !(p.arxivat && p.arxivat <= fi)).map((p) => p.nom);
+  return { acabats, pendents };
+}
+
 export function resumSetmana(l: Data, dies: (Dia | undefined)[], abans: (Dia | undefined)[], objectius: Objectiu[], puntuals: Puntual[]): ResumSetmana {
   const dates = setmana(l), fi = dates[6];
   const anotats = dies.filter((d) => anotat(d)).length;
@@ -39,9 +46,7 @@ export function resumSetmana(l: Data, dies: (Dia | undefined)[], abans: (Dia | u
   const obj = tocaven.map((o) => { const fets = dies.map((d) => !!d?.objectius[o.id]); return { nom: o.nom, dibuix: o.dibuix, fets, total: fets.filter(Boolean).length }; })
     .sort((a, b) => b.total - a.total);
 
-  const deSetmana = puntuals.filter((p) => p.tipus !== 'pla');
-  const acabats = deSetmana.filter((p) => p.fet && p.fet >= l && p.fet <= fi).sort((a, b) => a.fet!.localeCompare(b.fet!)).map((p) => ({ nom: p.nom, dia: p.fet! }));
-  const pendents = deSetmana.filter((p) => p.tipus === 'setmana' && p.periode! <= l && !(p.fet && p.fet <= fi) && !(p.arxivat && p.arxivat <= fi)).map((p) => p.nom);
+  const { acabats, pendents } = objectiusPuntuals(puntuals, 'setmana', l, fi);
 
   const v = anims(dies), va = anims(abans);
   const anim = v.length >= MINIM_DIES ? { mitjana: mitjana(v), dies: v.length, abans: va.length >= MINIM_DIES ? mitjana(va) : undefined } : undefined;
@@ -67,14 +72,14 @@ export function textObjectius(r: ResumSetmana): { titol: string; text: string } 
   };
 }
 
-export function textAnim(a: NonNullable<ResumSetmana['anim']>, paraules: string[]): { titol: string; text: string } {
+export function textAnim(a: NonNullable<ResumSetmana['anim']>, paraules: string[], anterior = { de: 'De la setmana anterior', que: 'que la setmana anterior' }): { titol: string; text: string } {
   const ara = paraules[tram(a.mitjana)];
   const base = `De mitjana, en ${a.dies} dies anotats.`;
-  if (a.abans === undefined) return { titol: ara, text: `${base} De la setmana anterior no hi ha prou dies per a comparar.` };
+  if (a.abans === undefined) return { titol: ara, text: `${base} ${anterior.de} no hi ha prou dies per a comparar.` };
   const dif = a.mitjana - a.abans, vell = paraules[tram(a.abans)].toLowerCase();
-  if (Math.abs(dif) < IGUAL) return { titol: ara, text: `${base} Pràcticament igual que la setmana anterior.` };
+  if (Math.abs(dif) < IGUAL) return { titol: ara, text: `${base} Pràcticament igual ${anterior.que}.` };
   const com = dif > 0 ? 'Més alt' : 'Més baix';
-  return { titol: ara, text: `${base} ${com} que la setmana anterior, que va ser ${vell}.` };
+  return { titol: ara, text: `${base} ${com} ${anterior.que}, que va ser ${vell}.` };
 }
 
 export function textBons({ si, no }: { si: number; no: number }): { titol: string; text: string } {

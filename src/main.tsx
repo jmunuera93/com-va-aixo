@@ -3,11 +3,13 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import './estils.css';
 import { accepta, registra } from './nucli/actualitza';
 import { BaseIDB, BaseMemoria, type Base } from './nucli/base';
-import { avui, diaSetmana, dilluns, type Data } from './nucli/dates';
+import { avui, diaSetmana, dilluns, mesDe, type Data } from './nucli/dates';
+import { ultimDia } from './nucli/mes';
 import { Diari, hiHaDiari, type EstatGuardat } from './nucli/diari';
 import { Ajustos } from './pantalles/Ajustos';
 import { Instalar, PrimerUs } from './pantalles/Entrada';
 import { Hui } from './pantalles/Hui';
+import { ResumMes } from './pantalles/ResumMes';
 import { Mes } from './pantalles/Mes';
 import { Resum } from './pantalles/Resum';
 import { Copia, Restaura } from './pantalles/Copia';
@@ -26,7 +28,11 @@ function App() {
   const [nova, posaNova] = useState(false);
   const [sorpresa, posaSorpresa] = useState<'no' | 'primera' | 'repas' | 'pregunta'>('no');
   const [copia, posaCopia] = useState(false);
-  const [resum, posaResum] = useState<Data>();
+  /** Els resums per vore, un darrere de l'altre: el dilluns d'una setmana o un mes ('2027-01'). */
+  const [resums, posaResums] = useState<string[]>([]);
+  const resum = resums[0];
+  const posaResum = (x?: string) => posaResums(x ? [x] : []);
+  const tancaResum = () => posaResums((x) => x.slice(1));
   /** El dia triat en la pantalla del mes, si és la que es veu. */
   const [mes, posaMes] = useState<Data>();
   const [restaura, posaRestaura] = useState(false);
@@ -96,12 +102,14 @@ function App() {
       {copia
         ? <Copia base={base} diari={estat} tornar={() => posaCopia(false)} restaurat={() => void obri(new Diari(base))} />
         : resum
-        ? <Resum key={resum} diari={estat} setmana={resum} tancar={() => posaResum(undefined)} />
+        ? resum.length === 7
+          ? <ResumMes key={resum} diari={estat} mes={resum} tancar={tancaResum} />
+          : <Resum key={resum} diari={estat} setmana={resum} tancar={tancaResum} />
         : sorpresa === 'pregunta'
         ? <Pregunta diari={estat} data={data} tancar={() => {
             posaSorpresa('no');
-            // El diumenge, després de guardar el dia, ve el resum de la setmana.
-            if (data === avui() && diaSetmana(data) === 6) posaResum(dilluns(data));
+            // En guardar el diumenge ve el resum de la setmana; en guardar l'últim dia del mes, el del mes.
+            if (data === avui()) posaResums([...(diaSetmana(data) === 6 ? [dilluns(data)] : []), ...(data === ultimDia(data) ? [mesDe(data)] : [])]);
           }} />
         : sorpresa !== 'no'
         ? <Sorpresa key={data + sorpresa} diari={estat} data={data} repas={sorpresa === 'repas'} tancar={() => posaSorpresa('no')} />
