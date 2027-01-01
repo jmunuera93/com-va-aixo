@@ -18,7 +18,10 @@ export type Dia = {
 export type Objectiu = { id: string; nom: string; dibuix: 0 | 1 | 2 | 3; orde: number; des?: Data; arxivat?: Data };
 export type Puntual = { id: string; tipus: 'pla' | 'setmana' | 'mes'; nom: string; quan?: string; periode?: string; des?: Data; fet?: Data; arxivat?: Data };
 
-export const PARAULES = ['Tranquil', 'Content', 'Il·lusionat', 'Motivat', 'Atabalat', 'Cansat', 'Irritable', 'Trist'];
+export const PARAULES = [
+  'Del chill', 'No em queixe', 'Mejor que morirse', 'El millor dia de la meua vida',
+  'Fatal, gracias', 'De categoria', 'Otro día más en la oficina', 'Bé, però tampoc per a tirar coets',
+];
 export const NOMS_BARRA: Record<Barra, string> = { energia: 'Energia', son: 'Son', digestio: 'Digestió', anim: 'Ànim', estres: 'Estrés' };
 export const TRAMS: Record<Barra, string[]> = {
   energia: ['Sense forces', 'Baixa', 'Normal', 'Bona', 'A tope'],
@@ -65,9 +68,6 @@ export const puntualsDe = (tots: Puntual[], d: Data) =>
 export const puntualFet = (p: Puntual, d: Data) => !!p.fet && p.tipus !== 'pla' && periodeDe(p.tipus, p.fet) <= periodeDe(p.tipus, d);
 
 export const compta = (dies: (Dia | undefined)[], idObjectiu: string) => dies.filter((d) => d?.objectius[idObjectiu]).length;
-
-export const preguntaPerQue = (b: Dia['barres']) =>
-  (b.estres ?? -1) >= 60 ? 'Què t’ha generat estrés?' : (b.anim ?? -1) >= 60 ? 'Què t’ha fet sentir bé?' : 'Què t’ha fet sentir així?';
 
 /** Canviar un objectiu per un altre: el vell s'arxiva i el nou ocupa el seu lloc. */
 export const substituix = (tots: Objectiu[], id: string, nom: string, d: Data): Objectiu[] => {

@@ -14,6 +14,8 @@ export function Ajustos(p: Props) {
   const [part, posaPart] = useState<'inici' | 'esborrar'>('inici');
   const [c, posaC] = useState<ConfigCopia>({});
   useEffect(() => { void p.diari.copia().then(posaC); }, [p.diari]);
+  const [espai, posaEspai] = useState<number>();
+  useEffect(() => { void navigator.storage?.estimate?.().then((e) => posaEspai(e.usage)).catch(() => {}); }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [part]);
 
   if (part === 'esborrar') return <Esborrar base={p.base} diari={p.diari} esborrat={p.esborrat} tornar={() => posaPart('inici')} />;
@@ -29,7 +31,7 @@ export function Ajustos(p: Props) {
       </section>
       <section>
         <h2>El diari</h2>
-        <p>Està guardat només en este iPhone. Qui tinga el mòbil desbloquejat el pot obrir.</p>
+        <p>Està guardat només en este iPhone. Qui tinga el mòbil desbloquejat el pot obrir.{espai ? ` L’app ocupa uns ${Math.max(1, Math.round(espai / 1e6))} MB, comptant dibuixos i fotos.` : ''}</p>
         <button type="button" class="boto vora" onClick={() => posaPart('esborrar')}>Esborrar-ho tot</button>
       </section>
       <p class="suau">Versió {__VERSIO__}</p>
@@ -99,7 +101,7 @@ function Esborrar({ base, diari, esborrat, tornar }: { base: Base; diari: Diari;
   return (
     <main class="full">
       <h1>Esborrar-ho tot</h1>
-      <p>S’esborrarà el diari sencer d’este mòbil: tots els dies, els plans i els objectius. No es pot desfer. Si vols conservar-lo, fes abans una còpia.</p>
+      <p>S’esborrarà el diari sencer d’este mòbil: tots els dies, les fotos, els plans i els objectius. No es pot desfer. Si vols conservar-lo, fes abans una còpia.</p>
       <label for="esborrar" style={{ fontWeight: 600 }}>Escriu ESBORRAR per a continuar</label>
       <input id="esborrar" class="camp" autocomplete="off" autocapitalize="characters" value={text} onInput={(e) => { posa(e.currentTarget.value); posaSegur(false); }} />
       {error && <p role="alert" class="avis fort">{error}</p>}

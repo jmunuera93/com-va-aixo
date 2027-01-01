@@ -72,3 +72,55 @@ describe('còpia', () => {
     expect((await new Diari(base).dia('2027-01-01'))?.frase).toContain('Dia 0');
   });
 });
+
+describe('còpia amb fotos', () => {
+  const foto = (k: number, mida: number) => { const b = new Uint8Array(mida); for (let i = 0; i < mida; i += 65536) crypto.getRandomValues(b.subarray(i, Math.min(mida, i + 65536))); b[0] = k; return b.buffer; };
+  const ambFotos = async (quantes: number, mida: number) => {
+    const base = await any(quantes);
+    const d = new Diari(base);
+    for (let i = 0; i < quantes; i++) await d.posaFoto(suma('2027-01-01', i), foto(i, mida));
+    return base;
+  };
+  it('un any amb 365 fotos de 300 KB es fa i es restaura igual', async () => {
+    const base = await ambFotos(365, 300_000);
+    await base.posaFoto('orfe', foto(1, 10)); // una foto sense dia no va en la còpia
+    const { fitxer, resum } = await fesCopia(base, C, IT);
+    expect(resum).toMatchObject({ dies: 365, fotos: 365 });
+    const nova = new BaseIDB(`copia-${n++}`);
+    await restaura(nova, await obriCopia(fitxer, C), {});
+    const ids = await nova.idsFotos();
+    expect(ids).toHaveLength(365);
+    for (const id of ids) expect(Buffer.compare(Buffer.from((await nova.foto(id))!), Buffer.from((await base.foto(id))!))).toBe(0);
+  }, 60_000);
+  it('restaurar lleva les fotos d’abans, i si falla les conserva', async () => {
+    const base = await ambFotos(3, 1000);
+    const abans = { r: await base.tots(), f: await base.idsFotos() };
+    const c = await obriCopia((await fesCopia(await ambFotos(2, 1000), C, IT)).fitxer, C);
+    await expect(restaura(base, { ...c, registres: [...c.registres, ['dia:2027-05-05', { v: 1, valor: () => 0 }]] }, {})).rejects.toBeTruthy();
+    expect({ r: await base.tots(), f: await base.idsFotos() }).toEqual(abans);
+    await restaura(base, c, {});
+    expect((await base.idsFotos()).sort()).toEqual(c.fotos.map(([id]) => id).sort());
+  });
+  it('si falla el guardat de la foto, el text del dia continua', async () => {
+    const base = await any(1);
+    const d = new Diari(base);
+    base.posaFoto = async () => { throw new DOMException('ple', 'QuotaExceededError'); };
+    await expect(d.posaFoto('2027-01-01', foto(1, 10))).rejects.toBeTruthy();
+    expect(await d.dia('2027-01-01')).toMatchObject({ frase: expect.stringContaining('Dia 0') });
+    expect((await d.dia('2027-01-01'))?.fotoId).toBeUndefined();
+  });
+});
+
+it('obri la base de la versió anterior sense perdre res', async () => {
+  const nom = `vella-${n++}`;
+  const dia = { ...diaBuit('2027-01-01'), frase: 'Escrit amb la 0.3.1', paraules: ['Tranquil'] };
+  await new Promise<void>((be) => {
+    const r = indexedDB.open(nom, 1);
+    r.onupgradeneeded = () => { const m = r.result.createObjectStore('registres'); m.put({ v: 1, valor: objectiusInicials() }, 'objectius'); m.put({ v: 1, valor: dia }, 'dia:2027-01-01'); };
+    r.onsuccess = () => { r.result.close(); be(); };
+  });
+  const d = new Diari(new BaseIDB(nom));
+  expect(await d.dia('2027-01-01')).toEqual(dia);
+  await d.posaFoto('2027-01-01', new ArrayBuffer(8));
+  expect(await d.dia('2027-01-01')).toMatchObject({ frase: 'Escrit amb la 0.3.1', paraules: ['Tranquil'], fotoId: expect.any(String) });
+});

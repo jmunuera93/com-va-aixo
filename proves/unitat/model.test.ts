@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { anotat, arxiva, compta, diaBuit, migra, objectiusDe, objectiusInicials, plansDe, preguntaPerQue, puntualFet, puntualsDe, substituix, tram, type Puntual } from '../../src/nucli/model';
+import { anotat, arxiva, compta, diaBuit, migra, objectiusDe, objectiusInicials, plansDe, puntualFet, puntualsDe, substituix, tram, type Puntual } from '../../src/nucli/model';
 
 describe('model', () => {
   it('els trams de les barres són de vint en vint', () => {
@@ -17,11 +17,6 @@ describe('model', () => {
     const o = 'x';
     const fet = { ...diaBuit('2027-01-04'), objectius: { x: true } };
     expect(compta([fet, undefined, diaBuit('2027-01-06'), fet, undefined, undefined, undefined], o)).toBe(2);
-  });
-  it('tria la pregunta segons estrés i ànim', () => {
-    expect(preguntaPerQue({ estres: 60, anim: 90 })).toContain('estrés');
-    expect(preguntaPerQue({ estres: 59, anim: 60 })).toContain('sentir bé');
-    expect(preguntaPerQue({})).toContain('sentir així');
   });
   it('canviar un objectiu no altera els dies passats', () => {
     const o = objectiusInicials();

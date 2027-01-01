@@ -26,7 +26,7 @@ test('anotar un dia, tancar, i continua tot igual', async ({ page, context }) =>
   await primerUs(page, web.url);
   await expect(page.getByRole('slider')).toHaveCount(5);
   for (const n of ['Energia', 'Son', 'Digestió', 'Ànim', 'Estrés']) await expect(barra(page, n)).toHaveAttribute('aria-valuetext', 'Sense anotar');
-  await page.getByLabel('Posa-li títol al dia').fill('Paella a la vora del riu');
+  await page.getByLabel('El dia en una frase').fill('Paella a la vora del riu');
   await page.getByRole('button', { name: /Mobilitat/ }).click();
   await expect(page.getByRole('button', { name: /Mobilitat/ })).toContainText('1 de 7 esta setmana');
   await page.getByRole('button', { name: 'Afegir un pla' }).click();
@@ -35,7 +35,7 @@ test('anotar un dia, tancar, i continua tot igual', async ({ page, context }) =>
   await page.getByRole('button', { name: 'Guardar', exact: true }).click();
   await page.getByRole('button', { name: /Sense pantalles/ }).click();
   await barra(page, 'Ànim').press('End');
-  await expect(page.getByText('Què t’ha fet sentir bé?')).toBeVisible();
+  await page.getByLabel('I això per què?').fill('Perquè sí');
   await barra(page, 'Estrés').press('ArrowUp');
   await barra(page, 'Son').press('Home');
   await barra(page, 'Energia').press('End');
@@ -43,21 +43,21 @@ test('anotar un dia, tancar, i continua tot igual', async ({ page, context }) =>
   await page.getByRole('button', { name: 'Una altra' }).click();
   await page.getByLabel('Una paraula teua').fill('nostàlgic');
   await page.getByRole('button', { name: 'Afegir', exact: true }).click();
-  await page.getByLabel('Vols contar res més?').fill('Prova.');
+  await page.getByLabel('Conta’m algo').fill('Prova.');
   await visibilitat(page, 'hidden');
   await page.waitForTimeout(300);
   await page.close();
 
   const p2 = await context.newPage();
   await p2.goto(web.url);
-  await expect(p2.getByLabel('Posa-li títol al dia')).toHaveValue('Paella a la vora del riu');
+  await expect(p2.getByLabel('El dia en una frase')).toHaveValue('Paella a la vora del riu');
   await expect(p2.getByRole('button', { name: /Mobilitat/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(p2.getByRole('button', { name: /Sense pantalles/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(barra(p2, 'Ànim')).toHaveAttribute('aria-valuenow', '100');
   await expect(barra(p2, 'Son')).toHaveAttribute('aria-valuenow', '0');
   await expect(barra(p2, 'Energia')).toHaveAttribute('aria-valuetext', 'Sense anotar');
   await expect(p2.getByRole('button', { name: 'Nostàlgic' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(p2.getByLabel('Vols contar res més?')).toHaveValue('Prova.');
+  await expect(p2.getByLabel('Conta’m algo')).toHaveValue('Prova.');
   expect(fora).toEqual([]);
   expect(errors).toEqual([]);
 });
@@ -74,14 +74,14 @@ test('la sorpresa ix una volta al dia i la pregunta rara en guardar', async ({ p
   await passaSorpresa(page);
   await expect(page.getByRole('button', { name: 'Guardar el dia' })).toBeDisabled();
   await expect(page.getByText('Si hui fora un plat')).toHaveCount(0);
-  await page.getByLabel('Posa-li títol al dia').fill('Any nou');
+  await page.getByLabel('El dia en una frase').fill('Any nou');
   await page.getByRole('button', { name: 'Guardar el dia' }).click();
   await expect(page.getByRole('heading', { name: 'Si hui fora un plat, quin seria?' })).toBeVisible();
   await page.getByLabel('La teua resposta').fill('Un arròs al forn');
   await page.getByRole('button', { name: 'Guardar la resposta' }).click();
   await expect(page.getByRole('button', { name: /Un arròs al forn/ })).toBeVisible();
   await page.reload();
-  await expect(page.getByLabel('Posa-li títol al dia')).toHaveValue('Any nou');
+  await expect(page.getByLabel('El dia en una frase')).toHaveValue('Any nou');
   await expect(page.getByRole('button', { name: /Un arròs al forn/ })).toBeVisible();
   // Ja contestada, no torna a preguntar.
   await page.getByRole('button', { name: 'Guardar el dia' }).click();
@@ -98,7 +98,7 @@ test('la sorpresa ix una volta al dia i la pregunta rara en guardar', async ({ p
 test('còpia: fer-la, restaurar-la en una instal·lació buida i rebutjar les que no van bé', async ({ page, context, browser, contextOptions }) => {
   await comIcona(context);
   await primerUs(page, web.url);
-  await page.getByLabel('Posa-li títol al dia').fill('El dia de la còpia');
+  await page.getByLabel('El dia en una frase').fill('El dia de la còpia');
   await page.getByRole('slider', { name: 'Ànim' }).press('End');
   await expect(page.getByText('Encara no has fet cap còpia.')).toBeVisible();
   await page.getByRole('button', { name: 'Fer una còpia' }).click();
@@ -138,15 +138,15 @@ test('còpia: fer-la, restaurar-la en una instal·lació buida i rebutjar les qu
   await comprova.click();
   await expect(p.getByText('La còpia està bé')).toBeVisible();
   await p.getByRole('button', { name: 'Restaurar el diari' }).click();
-  await expect(p.getByLabel('Posa-li títol al dia')).toHaveValue('El dia de la còpia');
+  await expect(p.getByLabel('El dia en una frase')).toHaveValue('El dia de la còpia');
   await expect(p.getByRole('slider', { name: 'Ànim' })).toHaveAttribute('aria-valuenow', '100');
   await p.reload();
-  await expect(p.getByLabel('Posa-li títol al dia')).toHaveValue('El dia de la còpia');
+  await expect(p.getByLabel('El dia en una frase')).toHaveValue('El dia de la còpia');
   await altre.close();
 
   // Restaurar damunt d'un diari que ja té coses avisa i el substituïx.
   await page.getByRole('button', { name: 'Tancar' }).click();
-  await page.getByLabel('Posa-li títol al dia').fill('Canviat després');
+  await page.getByLabel('El dia en una frase').fill('Canviat després');
   await page.getByRole('button', { name: 'Ajustos' }).click();
   await page.getByRole('button', { name: 'Fer o restaurar una còpia' }).click();
   await page.getByRole('button', { name: 'Restaurar una còpia' }).click();
@@ -155,7 +155,71 @@ test('còpia: fer-la, restaurar-la en una instal·lació buida i rebutjar les qu
   await page.getByRole('button', { name: 'Comprovar la còpia' }).click();
   await expect(page.getByText('Substituirà el diari')).toBeVisible();
   await page.getByRole('button', { name: 'Substituir el diari' }).click();
-  await expect(page.getByLabel('Posa-li títol al dia')).toHaveValue('El dia de la còpia');
+  await expect(page.getByLabel('El dia en una frase')).toHaveValue('El dia de la còpia');
+});
+
+test('foto: es reduïx, perd la ubicació, va en la còpia i es pot llevar', async ({ page, context, browser, contextOptions }) => {
+  await comIcona(context);
+  await primerUs(page, web.url);
+  const foto = async (color: string) => {
+    const b = Buffer.from(await page.evaluate(async (c) => {
+      const l = document.createElement('canvas'); l.width = 3000; l.height = 2000;
+      const x = l.getContext('2d')!; x.fillStyle = c; x.fillRect(0, 0, 3000, 2000);
+      const j = await new Promise<Blob>((f) => l.toBlob((z) => f(z!), 'image/jpeg'));
+      return [...new Uint8Array(await j.arrayBuffer())];
+    }, color));
+    const dades = Buffer.from('Exif\0\0GPS-39.47N-0.37W');
+    return Buffer.concat([b.subarray(0, 2), Buffer.from([0xff, 0xe1, 0, dades.length + 2]), dades, b.subarray(2)]);
+  };
+  const puja = (n: string, buffer: Buffer, mimeType = 'image/jpeg') => page.getByLabel(n, { exact: true }).setInputFiles({ name: 'f.jpg', mimeType, buffer });
+  const guardades = () => page.evaluate(() => new Promise<string[]>((f) => {
+    const r = indexedDB.open('com-va-aixo');
+    r.onsuccess = () => { const q = r.result.transaction('fotos').objectStore('fotos').getAll(); q.onsuccess = () => { r.result.close(); f(q.result.map((x: ArrayBuffer) => Array.from(new Uint8Array(x), (n) => String.fromCharCode(n)).join(''))); }; };
+  }));
+  await page.getByLabel('El dia en una frase').fill('Amb foto');
+  await puja('Afegir una foto', Buffer.from('no és cap foto'));
+  await expect(page.getByText('No s’ha pogut obrir eixa foto')).toBeVisible();
+  await expect(page.getByLabel('El dia en una frase')).toHaveValue('Amb foto');
+  const original = await foto('#c8281c');
+  expect(original.toString('latin1')).toContain('GPS-39');
+  await puja('Afegir una foto', original);
+  const img = page.getByRole('img', { name: 'La foto del dia' });
+  await expect(img).toBeVisible();
+  await expect.poll(() => img.evaluate((i: HTMLImageElement) => [i.naturalWidth, i.naturalHeight])).toEqual([1600, 1067]);
+  const [a] = await guardades();
+  expect(a).not.toContain('GPS-39'); expect(a).not.toContain('Exif');
+  await puja('Canviar la foto', await foto('#1f4e9e'));
+  await expect.poll(async () => { const g = await guardades(); return g.length === 1 && g[0] !== a; }).toBe(true);
+  await page.reload();
+  await expect(img).toBeVisible();
+  await expect(page.getByLabel('El dia en una frase')).toHaveValue('Amb foto');
+
+  await page.getByRole('button', { name: 'Fer una còpia' }).click();
+  await page.getByLabel('Contrasenya', { exact: true }).fill('meló taula núvol gat');
+  await page.getByLabel('Repetix-la').fill('meló taula núvol gat');
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.getByText('i 1 foto')).toBeVisible();
+  const baixada = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Baixar la còpia' }).click();
+  const buffer = readFileSync(await (await baixada).path());
+  const altre = await browser.newContext(contextOptions);
+  await comIcona(altre);
+  const p = await altre.newPage();
+  await p.goto(web.url);
+  await p.getByRole('button', { name: 'Ja tinc una còpia' }).click();
+  await p.getByLabel('Fitxer de la còpia').setInputFiles({ name: 'a.cva', mimeType: 'application/octet-stream', buffer });
+  await p.getByLabel('Contrasenya de la còpia').fill('meló taula núvol gat');
+  await p.getByRole('button', { name: 'Comprovar la còpia' }).click();
+  await p.getByRole('button', { name: 'Restaurar el diari' }).click();
+  await expect(p.getByRole('img', { name: 'La foto del dia' })).toBeVisible();
+  await altre.close();
+
+  await page.getByRole('button', { name: 'Tancar' }).click();
+  await page.getByRole('button', { name: 'Llevar la foto' }).click();
+  await page.getByRole('button', { name: 'Sí, llevar-la' }).click();
+  await expect(page.getByLabel('Afegir una foto')).toBeAttached();
+  await expect(img).toHaveCount(0);
+  await expect.poll(async () => (await guardades()).length).toBe(0);
 });
 
 test('es pot omplir ahir però no demà', async ({ page, context }) => {
@@ -164,11 +228,11 @@ test('es pot omplir ahir però no demà', async ({ page, context }) => {
   await expect(page.getByRole('button', { name: 'Dia de després' })).toBeDisabled();
   await page.getByRole('button', { name: 'Dia d’abans' }).click();
   await expect(page.getByRole('heading', { name: 'Què vas fer?' })).toBeVisible();
-  await page.getByLabel('Posa-li títol al dia').fill('Ahir');
+  await page.getByLabel('El dia en una frase').fill('Ahir');
   await page.getByRole('button', { name: 'Tornar a hui' }).click();
-  await expect(page.getByLabel('Posa-li títol al dia')).toHaveValue('');
+  await expect(page.getByLabel('El dia en una frase')).toHaveValue('');
   await page.getByRole('button', { name: 'Dia d’abans' }).click();
-  await expect(page.getByLabel('Posa-li títol al dia')).toHaveValue('Ahir');
+  await expect(page.getByLabel('El dia en una frase')).toHaveValue('Ahir');
 });
 
 test('si passa la mitjanit en segon pla, en tornar mostra el dia nou i conserva el vell', async ({ page, context }) => {
@@ -176,15 +240,15 @@ test('si passa la mitjanit en segon pla, en tornar mostra el dia nou i conserva 
   await page.clock.install({ time: new Date('2027-01-06T23:50:00+01:00') });
   await primerUs(page, web.url);
   await expect(page.getByRole('heading', { name: 'Dimecres, 6 de gener' })).toBeVisible();
-  await page.getByLabel('Vols contar res més?').fill('a mig escriure');
+  await page.getByLabel('Conta’m algo').fill('a mig escriure');
   await visibilitat(page, 'hidden');
   await page.clock.fastForward(20 * 60_000);
   await visibilitat(page, 'visible');
   await passaSorpresa(page);
   await expect(page.getByRole('heading', { name: 'Dijous, 7 de gener' })).toBeVisible();
-  await expect(page.getByLabel('Vols contar res més?')).toHaveValue('');
+  await expect(page.getByLabel('Conta’m algo')).toHaveValue('');
   await page.getByRole('button', { name: 'Dia d’abans' }).click();
-  await expect(page.getByLabel('Vols contar res més?')).toHaveValue('a mig escriure');
+  await expect(page.getByLabel('Conta’m algo')).toHaveValue('a mig escriure');
 });
 
 test('canviar un objectiu i esborrar-ho tot', async ({ page, context }) => {
@@ -267,7 +331,7 @@ test('les dades sobreviuen a tancar el navegador, i obri sense connexió', async
   await comIcona(c);
   let p = await c.newPage();
   await primerUs(p, web.url);
-  await p.getByLabel('Posa-li títol al dia').fill('Abans de reiniciar');
+  await p.getByLabel('El dia en una frase').fill('Abans de reiniciar');
   await p.waitForFunction(async () => (await (await caches.open('com-va-aixo:dibuixos')).keys()).length === 36);
   await p.waitForTimeout(600);
   await c.close();
@@ -278,12 +342,12 @@ test('les dades sobreviuen a tancar el navegador, i obri sense connexió', async
   p = await c.newPage();
   await p.goto(web.url);
  
-  await expect(p.getByLabel('Posa-li títol al dia')).toHaveValue('Abans de reiniciar');
-  await p.getByLabel('Posa-li títol al dia').fill('Escrit en mode avió');
+  await expect(p.getByLabel('El dia en una frase')).toHaveValue('Abans de reiniciar');
+  await p.getByLabel('El dia en una frase').fill('Escrit en mode avió');
   await p.waitForTimeout(600);
   await p.reload();
  
-  await expect(p.getByLabel('Posa-li títol al dia')).toHaveValue('Escrit en mode avió');
+  await expect(p.getByLabel('El dia en una frase')).toHaveValue('Escrit en mode avió');
   await c.close();
 });
 
@@ -292,7 +356,7 @@ test('una versió nova espera el permís i no toca el diari', async ({ page, con
   const w = await new Web(web.dir).obri();
   await comIcona(context);
   await primerUs(page, w.url);
-  await page.getByLabel('Posa-li títol al dia').fill('No em perdes');
+  await page.getByLabel('El dia en una frase').fill('No em perdes');
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   w.dir = compila('dos');
   await page.waitForTimeout(500);
@@ -307,7 +371,7 @@ test('una versió nova espera el permís i no toca el diari', async ({ page, con
   await expect(p.getByText(/Versió .*-u$/)).toBeVisible();
   await p.getByRole('button', { name: 'Actualitzar' }).click();
  
-  await expect(p.getByLabel('Posa-li títol al dia')).toHaveValue('No em perdes');
+  await expect(p.getByLabel('El dia en una frase')).toHaveValue('No em perdes');
   await p.getByRole('button', { name: 'Ajustos' }).click();
   await expect(p.getByText(/Versió .*-dos$/)).toBeVisible();
   await expect(p.getByText('Hi ha una versió nova')).toHaveCount(0);

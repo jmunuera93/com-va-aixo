@@ -10,7 +10,7 @@ export const quanCopia = (c: ConfigCopia) => {
   const n = diesDes(c);
   return n === undefined ? 'Encara no has fet cap còpia.' : n <= 0 ? 'L’última còpia és de hui.' : n === 1 ? 'L’última còpia és d’ahir.' : `L’última còpia és de fa ${n} dies.`;
 };
-const quants = (r: Resum) => (r.dies === 0 ? 'Cap dia anotat' : `${r.dies} ${r.dies === 1 ? 'dia anotat' : 'dies anotats'}${r.dies > 1 ? `, del ${curta(r.primer!)} al ${curta(r.ultim!)}` : `, el ${curta(r.primer!)}`}`);
+const quants = (r: Resum) => (r.dies === 0 ? 'Cap dia anotat' : `${r.dies} ${r.dies === 1 ? 'dia anotat' : 'dies anotats'}${r.dies > 1 ? `, del ${curta(r.primer!)} al ${curta(r.ultim!)}` : `, el ${curta(r.primer!)}`}`) + (r.fotos ? `, i ${r.fotos} ${r.fotos === 1 ? 'foto' : 'fotos'}` : '');
 
 function Camp({ id, nom, valor, canvia, veu }: { id: string; nom: string; valor: string; canvia: (v: string) => void; veu: boolean }) {
   return (

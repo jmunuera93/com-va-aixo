@@ -6,7 +6,7 @@
  *
  * Cada fitxer té una sal nova i, per tant, una clau nova: el comptador de blocs servix d'IV sense repetir-se mai.
  * La capçalera, el número de bloc i si és l'últim van lligats a cada bloc: no es pot canviar l'orde ni tallar el fitxer.
- * El contingut: un bloc de resum i després els registres. El tipus 2 queda reservat per a les fotos.
+ * El contingut: un bloc de resum, els registres (tipus 1, JSON) i una foto per bloc (tipus 2: llargària de l'id, id i JPEG).
  */
 import type { Base, Registre } from './base';
 import { ESQUEMA, anotat, migra, type Dia } from './model';
@@ -18,11 +18,12 @@ export const ITERACIONS = 600_000;
 export const MINIM = 12;
 const PER_BLOC = 100;
 const JSON_ = 1;
+const FOTO = 2;
 /** El que no ix mai en la còpia: la configuració de la còpia mateixa (porta la contrasenya). */
 export const PRIVAT = 'copia';
 
-export type Resum = { creat: string; registres: number; dies: number; primer?: string; ultim?: string };
-export type Contingut = { resum: Resum; registres: [string, Registre][] };
+export type Resum = { creat: string; registres: number; dies: number; fotos?: number; primer?: string; ultim?: string };
+export type Contingut = { resum: Resum; registres: [string, Registre][]; fotos: [string, Blob][] };
 type Cap = { format: number; sal: string; iteracions: number };
 
 export class ErrorCopia extends Error {}
@@ -46,26 +47,40 @@ function lligam(cap: Uint8Array, i: number, ultim: boolean) {
 
 const idBo = (id: string) => /^dia:\d{4}-\d{2}-\d{2}$/.test(id) || ['objectius', 'puntuals', 'paraules'].includes(id);
 
-function resumeix(r: [string, Registre][], creat: string): Resum {
+const fotosDe = (r: [string, Registre][]) => r.filter(([id]) => id.startsWith('dia:')).map(([id, x]) => (migra(id, x.valor, x.v) as Dia).fotoId).filter((f): f is string => !!f);
+
+function resumeix(r: [string, Registre][], fotos: number, creat: string): Resum {
   const dies = r.filter(([id, x]) => id.startsWith('dia:') && anotat(migra(id, x.valor, x.v) as Dia)).map(([id]) => id.slice(4)).sort();
-  return { creat, registres: r.length, dies: dies.length, primer: dies[0], ultim: dies.at(-1) };
+  return { creat, registres: r.length, dies: dies.length, fotos, primer: dies[0], ultim: dies.at(-1) };
 }
 
 export async function fesCopia(base: Base, contrasenya: string, iteracions = ITERACIONS): Promise<{ fitxer: Blob; resum: Resum }> {
   const registres = (await base.tots()).filter(([id]) => id !== PRIVAT);
-  const resum = resumeix(registres, new Date().toISOString());
+  const hiHa = new Set(await base.idsFotos());
+  const fotos = fotosDe(registres).filter((id) => hiHa.has(id));
+  const resum = resumeix(registres, fotos.length, new Date().toISOString());
   const sal = crypto.getRandomValues(new Uint8Array(16));
   const cap = enc.encode(JSON.stringify({ format: FORMAT, sal: b64(sal), iteracions } satisfies Cap));
   const k = await clau(contrasenya, sal, iteracions, 'encrypt');
   const blocs: unknown[] = [resum];
   for (let i = 0; i < registres.length; i += PER_BLOC) blocs.push(registres.slice(i, i + PER_BLOC));
   const parts: BlobPart[] = [enc.encode(MAGIA), u32(cap.length), cap];
-  for (let i = 0; i < blocs.length; i++) {
-    const cos = enc.encode(JSON.stringify(blocs[i]));
-    const pla = new Uint8Array(cos.length + 1);
-    pla[0] = JSON_; pla.set(cos, 1);
-    const x = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv(i), additionalData: lligam(cap, i, i === blocs.length - 1) }, k, pla);
-    parts.push(u32(x.byteLength), x);
+  const total = blocs.length + fotos.length;
+  for (let i = 0; i < total; i++) {
+    let pla: Uint8Array<ArrayBuffer>;
+    if (i < blocs.length) {
+      const cos = enc.encode(JSON.stringify(blocs[i]));
+      pla = new Uint8Array(cos.length + 1);
+      pla[0] = JSON_; pla.set(cos, 1);
+    } else {
+      // Les fotos es lligen d'una en una perquè no s'òmpliga la memòria.
+      const id = fotos[i - blocs.length], nom = enc.encode(id), f = await base.foto(id);
+      if (!f) throw new Error('Falta una foto');
+      pla = new Uint8Array(2 + nom.length + f.byteLength);
+      pla[0] = FOTO; pla[1] = nom.length; pla.set(nom, 2); pla.set(new Uint8Array(f), 2 + nom.length);
+    }
+    const x = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv(i), additionalData: lligam(cap, i, i === total - 1) }, k, pla);
+    parts.push(new Blob([u32(x.byteLength), x])); // un Blob per bloc: el navegador els pot deixar en disc
   }
   return { fitxer: new Blob(parts, { type: 'application/octet-stream' }), resum };
 }
@@ -91,12 +106,18 @@ export async function obriCopia(fitxer: Blob, contrasenya: string): Promise<Cont
   const k = await clau(contrasenya, sal, c.iteracions, 'decrypt');
 
   const blocs: unknown[] = [];
+  const fotos: [string, Blob][] = [];
   while (p < fitxer.size) {
     const x = await llig(await num());
-    const i = blocs.length;
-    let pla: Uint8Array;
+    const i = blocs.length + fotos.length;
+    let pla: Uint8Array<ArrayBuffer>;
     try { pla = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv(i), additionalData: lligam(cap, i, p === fitxer.size) }, k, x)); }
     catch { throw new ErrorCopia(i === 0 ? 'No s’ha pogut obrir. Comprova la contrasenya. Si és la bona, el fitxer està fet malbé.' : MAL); }
+    if (pla[0] === FOTO) {
+      const fi = 2 + pla[1];
+      fotos.push([new TextDecoder().decode(pla.subarray(2, fi)), new Blob([pla.subarray(fi)], { type: 'image/jpeg' })]);
+      continue;
+    }
     if (pla[0] !== JSON_) throw new ErrorCopia('Esta còpia és d’una versió més nova de l’app. Actualitza l’app i torna-ho a provar.');
     blocs.push(JSON.parse(new TextDecoder().decode(pla.subarray(1))));
   }
@@ -104,11 +125,26 @@ export async function obriCopia(fitxer: Blob, contrasenya: string): Promise<Cont
   const registres = blocs.slice(1).flat() as [string, Registre][];
   if (!resum || registres.length !== resum.registres || !registres.some(([id]) => id === 'objectius') || !registres.every(([id]) => idBo(id))) throw new ErrorCopia(MAL);
   if (registres.some(([, x]) => x.v > ESQUEMA)) throw new ErrorCopia('Esta còpia és d’una versió més nova de l’app. Actualitza l’app i torna-ho a provar.');
-  return { resum, registres };
+  const ids = new Set(fotosDe(registres));
+  if (fotos.length !== (resum.fotos ?? 0) || fotos.some(([id, f]) => !ids.has(id) || !f.size)) throw new ErrorCopia(MAL);
+  return { resum, registres, fotos };
 }
 
-/** Substituïx el diari en una sola operació: o canvia tot, o no canvia res. La configuració de la còpia es conserva a banda. */
-export const restaura = (base: Base, c: Contingut, config: ConfigCopia) => base.substituix([...c.registres, [PRIVAT, { v: ESQUEMA, valor: config }]]);
+/**
+ * Primer guarda les fotos que falten, al costat de les que hi ha. Després canvia tots els registres
+ * en una sola operació. Si falla abans d'acabar, el diari d'abans queda intacte.
+ */
+export async function restaura(base: Base, c: Contingut, config: ConfigCopia) {
+  const hiHavia = new Set(await base.idsFotos());
+  const noves = c.fotos.filter(([id]) => !hiHavia.has(id));
+  try {
+    for (const [id, f] of noves) await base.posaFoto(id, await f.arrayBuffer());
+    await base.substituix([...c.registres, [PRIVAT, { v: ESQUEMA, valor: config }]], new Set(c.fotos.map(([id]) => id)));
+  } catch (e) {
+    for (const [id] of noves) await base.esborraFoto(id).catch(() => {});
+    throw e;
+  }
+}
 
 export type ConfigCopia = { contrasenya?: string; ultima?: string };
 export const nomFitxer = (d: string) => `com-va-aixo-${d}.cva`;

@@ -1,7 +1,7 @@
 import type { Base } from './base';
 import type { ConfigCopia } from './copia';
 import { setmana, type Data } from './dates';
-import { ESQUEMA, diaBuit, migra, type Dia, type Objectiu, type Puntual } from './model';
+import { ESQUEMA, diaBuit, migra, nouId, type Dia, type Objectiu, type Puntual } from './model';
 
 type Registres = { objectius: Objectiu[]; puntuals: Puntual[]; paraules: string[] };
 export type EstatGuardat = 'be' | 'guardant' | 'error';
@@ -57,6 +57,30 @@ export class Diari {
 
   /** Després de restaurar, este diari ja no ha de guardar res més. */
   oblida() { clearTimeout(this.rellotge); this.pendents.clear(); this.enCanviar = () => {}; }
+
+  foto = (id: string) => this.base.foto(id);
+  /** Canvia un dia des de fora de la pantalla: agafa sempre el que hi ha més recent, encara que no estiga guardat. */
+  private async canviaDia(d: Data, x: Partial<Dia>): Promise<Dia> {
+    const llegit = await this.diaOBuit(d);
+    const nou = { ...((this.pendents.get(`dia:${d}`) as Dia | undefined) ?? llegit), ...x, modificat: new Date().toISOString() };
+    this.guardaDia(nou);
+    return nou;
+  }
+  /** Primer es guarda la foto nova i després el dia. La vella només s'esborra quan tot això ja està segur. */
+  async posaFoto(d: Data, foto: ArrayBuffer): Promise<Dia> {
+    const vella = (await this.dia(d))?.fotoId;
+    const id = nouId();
+    await this.base.posaFoto(id, foto);
+    const nou = await this.canviaDia(d, { fotoId: id });
+    if ((await this.buida()) && vella) await this.base.esborraFoto(vella).catch(() => {});
+    return nou;
+  }
+  async llevaFoto(d: Data): Promise<Dia> {
+    const vella = (await this.dia(d))?.fotoId;
+    const nou = await this.canviaDia(d, { fotoId: undefined });
+    if ((await this.buida()) && vella) await this.base.esborraFoto(vella).catch(() => {});
+    return nou;
+  }
 
   async copia(): Promise<ConfigCopia> { return (await this.llig<ConfigCopia>('copia')) ?? {}; }
   guardaCopia(c: ConfigCopia) { this.guarda('copia', c); }

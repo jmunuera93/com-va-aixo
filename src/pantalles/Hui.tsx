@@ -4,10 +4,11 @@ import { VersioNova, type Diari, type EstatGuardat } from '../nucli/diari';
 import { sorpresaDe } from '../nucli/sorpresa';
 import { gran, objectiu, variant, xic } from '../nucli/dibuixos';
 import {
-  PARAULES, anotat, arxiva, compta, nouId, objectiusDe, periodeDe, plansDe, preguntaPerQue, puntualFet, puntualsDe, tram,
+  PARAULES, anotat, arxiva, compta, nouId, objectiusDe, periodeDe, plansDe, puntualFet, puntualsDe, tram,
   type Barra as Quina, type Dia, type Objectiu, type Puntual,
 } from '../nucli/model';
 import { Barra } from './Barra';
+import { Foto } from './Foto';
 import { diesDes, quanCopia } from './Copia';
 
 type Tot = { data: Data; dia: Dia; altres: (Dia | undefined)[]; objectius: Objectiu[]; puntuals: Puntual[]; paraules: string[] };
@@ -74,10 +75,6 @@ export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, c
           : <div class="quadre" role="img" aria-label="El quadre del dia" style={{ background: gran(mes, k) }} />}
         <div class="cap marge">
           <h1>{dataLlarga(data)}</h1>
-          <label for="frase" class="suau">Posa-li títol al dia</label>
-          <textarea ref={(e) => creix(e)} id="frase" class="frase" rows={1} placeholder="El dia en una frase" value={dia.frase} enterkeyhint="done"
-            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }}
-            onInput={(e) => { const frase = e.currentTarget.value.replace(/\n/g, ' '); canvia(() => ({ frase })); }} />
         </div>
       </header>
       <main class="seccions">
@@ -111,10 +108,17 @@ export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, c
           <Paraules triades={dia.paraules} propies={tot.paraules}
             canvia={(paraules) => canvia(() => ({ paraules }))}
             afig={(p) => { const nous = [...tot.paraules, p]; diari.guardaLlista('paraules', nous); posaTot((t) => t && { ...t, paraules: nous }); }} />
-          <label for="perque" style={{ fontWeight: 600, marginTop: '8px' }}>{preguntaPerQue(dia.barres)}</label>
+          <label for="perque" style={{ fontWeight: 600, marginTop: '8px' }}>I això per què?</label>
           <textarea ref={(e) => creix(e)} id="perque" class="camp" placeholder="Escriu-ho tal com et vinga" value={dia.perQue} onInput={(e) => { const perQue = e.currentTarget.value; canvia(() => ({ perQue })); }} />
-          <label for="text" style={{ fontWeight: 600, marginTop: '8px' }}>Vols contar res més?</label>
+          <label for="text" style={{ fontWeight: 600, marginTop: '8px' }}>Conta’m algo</label>
           <textarea ref={(e) => creix(e)} id="text" class="camp" placeholder="Si et ve de gust" value={dia.text} onInput={(e) => { const text = e.currentTarget.value; canvia(() => ({ text })); }} />
+        </section>
+        <Foto key={data} diari={diari} data={data} id={dia.fotoId} canviat={(d) => posaTot((t) => (t && t.data === d.data ? { ...t, dia: { ...t.dia, fotoId: d.fotoId, modificat: d.modificat } } : t))} />
+        <section class="marge">
+          <h2><label for="frase">El dia en una frase</label></h2>
+          <textarea ref={(e) => creix(e)} id="frase" class="frase" rows={1} placeholder="Posa-li títol al dia" value={dia.frase} enterkeyhint="done"
+            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }}
+            onInput={(e) => { const frase = e.currentTarget.value.replace(/\n/g, ' '); canvia(() => ({ frase })); }} />
         </section>
         <section class="marge">
           <button type="button" class="boto" disabled={!anotat(dia)} onClick={desa}>Guardar el dia</button>
