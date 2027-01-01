@@ -83,7 +83,7 @@ function Nova({ fet, tornar }: { fet: (c: string) => void; tornar?: () => void }
   );
 }
 
-/** El fitxer es prepara abans, perquè iOS només obri el menú de compartir just després d'un toc. */
+/** El fitxer es prepara abans i es baixa en tocar el botó. No es compartix amb cap app. */
 function Fer({ base, diari, contrasenya, guardada }: { base: Base; diari: Diari; contrasenya: string; guardada: () => void }) {
   const [f, posaF] = useState<{ fitxer: File; resum: Resum }>();
   const [estat, posaEstat] = useState<'llest' | 'pregunta' | 'feta' | 'no'>('llest');
@@ -99,12 +99,8 @@ function Fer({ base, diari, contrasenya, guardada }: { base: Base; diari: Diari;
     } catch { posaError('No s’ha pogut preparar la còpia. El diari està igual. Torna-ho a provar.'); }
   };
   useEffect(() => { void prepara(); }, []);
-  const comparteix = async () => {
+  const baixa = () => {
     if (!f) return;
-    if (navigator.canShare?.({ files: [f.fitxer] })) {
-      try { await navigator.share({ files: [f.fitxer] }); posaEstat('pregunta'); return; }
-      catch (e) { if ((e as DOMException).name === 'AbortError') { posaEstat('no'); return; } }
-    }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(f.fitxer); a.download = f.fitxer.name;
     a.click();
@@ -116,14 +112,14 @@ function Fer({ base, diari, contrasenya, guardada }: { base: Base; diari: Diari;
       <h2>Fer una còpia</h2>
       {error ? <><p role="alert" class="avis fort">{error}</p><button type="button" class="boto" onClick={() => void prepara()}>Tornar-ho a provar</button></>
         : estat === 'pregunta' ? <>
-          <p role="status" style={{ fontWeight: 600 }}>L’has pogut guardar?</p>
-          <button type="button" class="boto" onClick={() => { guardada(); posaEstat('feta'); }}>Sí, ja està guardada</button>
+          <p role="status" style={{ fontWeight: 600 }}>Mira en l’app Arxius, en Descàrregues. Hi ha el fitxer de la còpia?</p>
+          <button type="button" class="boto" onClick={() => { guardada(); posaEstat('feta'); }}>Sí, hi és</button>
           <button type="button" class="boto clar" onClick={() => posaEstat('no')}>No</button>
         </> : <>
-          <p>{f ? `${quants(f.resum)}. Tria «Guardar en Arxius» i una carpeta d’iCloud Drive: així la còpia no es perd amb el mòbil.` : 'Preparant la còpia…'}</p>
-          <button type="button" class="boto" disabled={!f} onClick={comparteix}>Guardar la còpia</button>
+          <p>{f ? `${quants(f.resum)}. Es baixarà a l’app Arxius, en Descàrregues. Si només està en este mòbil, la còpia es perdrà amb ell: posa-la en iCloud Drive.` : 'Preparant la còpia…'}</p>
+          <button type="button" class="boto" disabled={!f} onClick={baixa}>Baixar la còpia</button>
           {estat === 'feta' && <p role="status" style={{ fontWeight: 600 }}>Còpia feta. T’avisaré d’ací a una setmana.</p>}
-          {estat === 'no' && <p role="status">No s’ha guardat cap còpia. Pots tornar-ho a provar.</p>}
+          {estat === 'no' && <p role="status">Encara no compta com a feta. Pots tornar-ho a provar.</p>}
         </>}
     </section>
   );

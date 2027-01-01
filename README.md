@@ -16,7 +16,7 @@ Cada mòbil té el seu diari. Si esborres la icona, esborres també el diari.
 El diari està només en el mòbil. Si el perds o esborres l'app, la còpia és l'única manera de recuperar-lo.
 
 1. En **Ajustos → Fer o restaurar una còpia**, tria una contrasenya de 12 caràcters o més i apunta-la fora del mòbil. Sense ella, la còpia no es pot obrir.
-2. Toca **Guardar la còpia** i tria on va: per exemple, «Guardar en Arxius» i una carpeta d'iCloud Drive.
+2. Toca **Baixar la còpia**. El fitxer va a l'app Arxius, en Descàrregues. Si eixa carpeta no està en iCloud Drive, copia'l allí perquè no es perda amb el mòbil.
 3. Repetix-ho cada setmana. L'app t'ho recorda.
 
 Per a recuperar-lo, instal·la l'app, toca **Ja tinc una còpia**, tria el fitxer `.cva` i posa la contrasenya.

@@ -97,7 +97,6 @@ test('la sorpresa ix una volta al dia i la pregunta rara en guardar', async ({ p
 
 test('còpia: fer-la, restaurar-la en una instal·lació buida i rebutjar les que no van bé', async ({ page, context, browser, contextOptions }) => {
   await comIcona(context);
-  await context.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: undefined }));
   await primerUs(page, web.url);
   await page.getByLabel('Posa-li títol al dia').fill('El dia de la còpia');
   await page.getByRole('slider', { name: 'Ànim' }).press('End');
@@ -110,14 +109,14 @@ test('còpia: fer-la, restaurar-la en una instal·lació buida i rebutjar les qu
   await page.getByRole('button', { name: 'Continuar' }).click();
   await expect(page.getByText('1 dia anotat')).toBeVisible();
   const baixada = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Guardar la còpia' }).click();
+  await page.getByRole('button', { name: 'Baixar la còpia' }).click();
   const d = await baixada;
   expect(d.suggestedFilename()).toMatch(/^com-va-aixo-\d{4}-\d{2}-\d{2}\.cva$/);
   const bytes = readFileSync(await d.path());
   expect(bytes.toString('latin1')).not.toContain('objectius');
   // Només compta com a feta si es confirma.
   await expect(page.getByText('Encara no has fet cap còpia.')).toBeVisible();
-  await page.getByRole('button', { name: 'Sí, ja està guardada' }).click();
+  await page.getByRole('button', { name: 'Sí, hi és' }).click();
   await expect(page.getByText('L’última còpia és de hui.')).toBeVisible();
 
   const altre = await browser.newContext(contextOptions);
