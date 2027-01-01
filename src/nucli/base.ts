@@ -6,17 +6,21 @@ export interface Base {
   /** Crea el diari. Falla si ja n'hi ha un: mai trepitja el que hi havia. */
   crea(r: [string, Registre][]): Promise<void>;
   esborraTot(): Promise<void>;
+  tots(): Promise<[string, Registre][]>;
+  /** Canvia tot el contingut en una sola operació. Si falla, queda el d'abans. */
+  substituix(r: [string, Registre][]): Promise<void>;
 }
 
 const NOM = 'com-va-aixo';
 const VERSIO_BD = 1;
 const MAG = 'registres';
 
-const espera = <T>(r: IDBRequest<T>) => new Promise<T>((be, mal) => { r.onsuccess = () => be(r.result); r.onerror = () => mal(r.error); });
 const acaba = (t: IDBTransaction) => new Promise<void>((be, mal) => {
   t.oncomplete = () => be();
   t.onabort = t.onerror = () => mal(t.error ?? new Error('No s’ha pogut guardar'));
 });
+
+const res = () => undefined;
 
 export class BaseIDB implements Base {
   private bd?: Promise<IDBDatabase>;
@@ -40,18 +44,36 @@ export class BaseIDB implements Base {
       r.onblocked = () => mal(new Error('L’app està oberta en un altre lloc'));
     }).catch((e) => { this.bd = undefined; throw e; }));
   }
-  private async tx<T>(mode: IDBTransactionMode, f: (m: IDBObjectStore) => T): Promise<{ t: IDBTransaction; v: T }> {
-    const fes = async () => { const t = (await this.obri()).transaction(MAG, mode); return { t, v: f(t.objectStore(MAG)) }; };
-    try { return await fes(); } catch (e) {
-      if ((e as DOMException).name !== 'InvalidStateError') throw e;
+  /** Fa una operació. Si iOS ha perdut la connexió, l'obri de nou i ho torna a provar una volta. */
+  private async fes<T>(mode: IDBTransactionMode, f: (m: IDBObjectStore) => () => T): Promise<T> {
+    const prova = async () => {
+      const t = (await this.obri()).transaction(MAG, mode);
+      const fi = acaba(t);
+      let resultat: () => T;
+      // Si una ordre falla abans de començar, cal anul·lar-ho tot: si no, es guardaria només la meitat.
+      try { resultat = f(t.objectStore(MAG)); } catch (e) { fi.catch(() => {}); t.abort(); throw e; }
+      await fi;
+      return resultat();
+    };
+    try { return await prova(); } catch (e) {
+      if (['ConstraintError', 'QuotaExceededError', 'DataCloneError'].includes((e as DOMException)?.name)) throw e;
+      const vella = this.bd;
       this.bd = undefined;
-      return fes();
+      void vella?.then((b) => b.close()).catch(() => {});
+      return prova();
     }
   }
-  async registre(id: string) { return espera<Registre | undefined>((await this.tx('readonly', (m) => m.get(id))).v); }
-  async posaRegistres(r: [string, Registre][]) { await acaba((await this.tx('readwrite', (m) => { for (const [id, x] of r) m.put(x, id); })).t); }
-  async crea(r: [string, Registre][]) { await acaba((await this.tx('readwrite', (m) => { for (const [id, x] of r) m.add(x, id); })).t); }
-  async esborraTot() { await acaba((await this.tx('readwrite', (m) => { m.clear(); })).t); }
+  registre(id: string) { return this.fes<Registre | undefined>('readonly', (m) => { const q = m.get(id); return () => q.result; }); }
+  async posaRegistres(r: [string, Registre][]) { await this.fes('readwrite', (m) => { for (const [id, x] of r) m.put(x, id); return res; }); }
+  async crea(r: [string, Registre][]) { await this.fes('readwrite', (m) => { for (const [id, x] of r) m.add(x, id); return res; }); }
+  async esborraTot() { await this.fes('readwrite', (m) => { m.clear(); return res; }); }
+  tots() {
+    return this.fes<[string, Registre][]>('readonly', (m) => {
+      const ids = m.getAllKeys(), x = m.getAll();
+      return () => ids.result.map((id, i) => [id as string, x.result[i] as Registre]);
+    });
+  }
+  async substituix(r: [string, Registre][]) { await this.fes('readwrite', (m) => { m.clear(); for (const [id, x] of r) m.put(x, id); return res; }); }
 }
 
 export class BaseMemoria implements Base {
@@ -60,4 +82,6 @@ export class BaseMemoria implements Base {
   async posaRegistres(r: [string, Registre][]) { for (const [id, x] of r) this.r.set(id, structuredClone(x)); }
   async crea(r: [string, Registre][]) { if (r.some(([id]) => this.r.has(id))) throw new Error('Ja hi ha un diari'); await this.posaRegistres(r); }
   async esborraTot() { this.r.clear(); }
+  async tots() { return [...this.r].map(([id, x]) => [id, structuredClone(x)] as [string, Registre]); }
+  async substituix(r: [string, Registre][]) { this.r.clear(); await this.posaRegistres(r); }
 }

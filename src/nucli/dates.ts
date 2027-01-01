@@ -7,6 +7,8 @@ const deUTC = (d: Date): Data => `${d.getUTCFullYear()}-${dos(d.getUTCMonth() + 
 
 export const avui = (ara = new Date()): Data => `${ara.getFullYear()}-${dos(ara.getMonth() + 1)}-${dos(ara.getDate())}`;
 export const suma = (d: Data, dies: number): Data => { const x = aUTC(d); x.setUTCDate(x.getUTCDate() + dies); return deUTC(x); };
+/** Dies de `a` a `b`. */
+export const distancia = (a: Data, b: Data) => Math.round((aUTC(b).getTime() - aUTC(a).getTime()) / 864e5);
 /** 0 = dilluns … 6 = diumenge */
 export const diaSetmana = (d: Data) => (aUTC(d).getUTCDay() + 6) % 7;
 export const dilluns = (d: Data): Data => suma(d, -diaSetmana(d));
@@ -17,4 +19,5 @@ export const numMes = (d: Data) => Number(d.slice(5, 7));
 const DIES = ['Dilluns', 'Dimarts', 'Dimecres', 'Dijous', 'Divendres', 'Dissabte', 'Diumenge'];
 export const MESOS = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'agost', 'setembre', 'octubre', 'novembre', 'desembre'];
 export const deMes = (m: number) => (/^[ao]/.test(MESOS[m - 1]) ? `d’${MESOS[m - 1]}` : `de ${MESOS[m - 1]}`);
+export const curta = (d: Data) => `${Number(d.slice(8))} ${deMes(numMes(d))} de ${d.slice(0, 4)}`;
 export const dataLlarga = (d: Data) => `${DIES[diaSetmana(d)]}, ${Number(d.slice(8))} ${deMes(numMes(d))}`;

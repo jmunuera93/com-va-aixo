@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Base } from '../nucli/base';
+import type { ConfigCopia } from '../nucli/copia';
 import { avui, numMes } from '../nucli/dates';
 import type { Diari } from '../nucli/diari';
 import { objectiu } from '../nucli/dibuixos';
 import { arxiva, nouId, substituix, type Objectiu } from '../nucli/model';
+import { quanCopia } from './Copia';
 
-type Props = { base: Base; diari: Diari; tornar: () => void; esborrat: () => void };
+type Props = { base: Base; diari: Diari; tornar: () => void; copia: () => void; esborrat: () => void };
 
 export function Ajustos(p: Props) {
   const mes = numMes(avui());
   const [part, posaPart] = useState<'inici' | 'esborrar'>('inici');
+  const [c, posaC] = useState<ConfigCopia>({});
+  useEffect(() => { void p.diari.copia().then(posaC); }, [p.diari]);
   useEffect(() => { window.scrollTo(0, 0); }, [part]);
 
   if (part === 'esborrar') return <Esborrar base={p.base} diari={p.diari} esborrat={p.esborrat} tornar={() => posaPart('inici')} />;
@@ -20,7 +24,8 @@ export function Ajustos(p: Props) {
       <ParaulesPropies diari={p.diari} />
       <section>
         <h2>Còpia de seguretat</h2>
-        <p>Encara no està feta. Fins que ho estiga, no hi escrigues res que no pugues perdre.</p>
+        <p>{quanCopia(c)}</p>
+        <button type="button" class="boto vora" onClick={p.copia}>Fer o restaurar una còpia</button>
       </section>
       <section>
         <h2>El diari</h2>
@@ -94,7 +99,7 @@ function Esborrar({ base, diari, esborrat, tornar }: { base: Base; diari: Diari;
   return (
     <main class="full">
       <h1>Esborrar-ho tot</h1>
-      <p>S’esborrarà el diari sencer d’este mòbil: tots els dies, els plans i els objectius. No es pot desfer.</p>
+      <p>S’esborrarà el diari sencer d’este mòbil: tots els dies, els plans i els objectius. No es pot desfer. Si vols conservar-lo, fes abans una còpia.</p>
       <label for="esborrar" style={{ fontWeight: 600 }}>Escriu ESBORRAR per a continuar</label>
       <input id="esborrar" class="camp" autocomplete="off" autocapitalize="characters" value={text} onInput={(e) => { posa(e.currentTarget.value); posaSegur(false); }} />
       {error && <p role="alert" class="avis fort">{error}</p>}

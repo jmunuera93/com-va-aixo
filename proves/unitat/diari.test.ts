@@ -62,3 +62,15 @@ describe('guardat', () => {
     expect(await hiHaDiari(base)).toBe(false);
   });
 });
+
+it('si iOS perd la connexió amb la base, la torna a obrir i guarda', async () => {
+  const { base, diari } = await nou();
+  const obri = IDBDatabase.prototype.transaction;
+  let fallades = 1;
+  IDBDatabase.prototype.transaction = function (...a) { if (fallades-- > 0) throw new DOMException('Connection to Indexed Database server lost', 'UnknownError'); return obri.apply(this, a); };
+  diari.guardaDia(dia);
+  const be = await diari.buida();
+  IDBDatabase.prototype.transaction = obri;
+  expect(be).toBe(true);
+  expect(await new Diari(base).dia('2027-01-06')).toMatchObject({ frase: dia.frase });
+});

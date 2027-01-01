@@ -1,9 +1,10 @@
 import type { Base } from './base';
+import type { ConfigCopia } from './copia';
 import { setmana, type Data } from './dates';
 import { ESQUEMA, diaBuit, migra, type Dia, type Objectiu, type Puntual } from './model';
 
 type Registres = { objectius: Objectiu[]; puntuals: Puntual[]; paraules: string[] };
-export type EstatGuardat = 'be' | 'error';
+export type EstatGuardat = 'be' | 'guardant' | 'error';
 
 /** Un registre fet amb una versió de l'app més nova que esta. */
 export class VersioNova extends Error { constructor() { super('Estes dades són d’una versió més nova de l’app. Actualitza-la per a obrir-les.'); } }
@@ -14,7 +15,9 @@ export class Diari {
   readonly pendents = new Map<string, unknown>();
   private rellotge?: ReturnType<typeof setTimeout>;
   private cua: Promise<void> = Promise.resolve();
+  private estat: EstatGuardat = 'be';
   enCanviar: (e: EstatGuardat) => void = () => {};
+  private avisa(e: EstatGuardat) { if (e !== this.estat) { this.estat = e; this.enCanviar(e); } }
 
   constructor(private base: Base) {}
 
@@ -27,6 +30,7 @@ export class Diari {
   }
   private guarda(id: string, valor: unknown) {
     this.pendents.set(id, valor);
+    if (this.estat === 'be') this.avisa('guardant');
     clearTimeout(this.rellotge);
     this.rellotge = setTimeout(() => void this.buida(), 250);
   }
@@ -40,10 +44,10 @@ export class Diari {
       try {
         await this.base.posaRegistres(lot.map(([id, valor]) => [id, { v: ESQUEMA, valor }]));
         for (const [id, v] of lot) if (this.pendents.get(id) === v) this.pendents.delete(id);
-        this.enCanviar('be');
+        if (!this.pendents.size) this.avisa('be');
         return true;
       } catch {
-        this.enCanviar('error');
+        this.avisa('error');
         return false;
       }
     });
@@ -51,6 +55,11 @@ export class Diari {
     return fet;
   }
 
+  /** Després de restaurar, este diari ja no ha de guardar res més. */
+  oblida() { clearTimeout(this.rellotge); this.pendents.clear(); this.enCanviar = () => {}; }
+
+  async copia(): Promise<ConfigCopia> { return (await this.llig<ConfigCopia>('copia')) ?? {}; }
+  guardaCopia(c: ConfigCopia) { this.guarda('copia', c); }
   dia = (d: Data) => this.llig<Dia>(`dia:${d}`);
   async diaOBuit(d: Data) { return (await this.dia(d)) ?? diaBuit(d); }
   dies = (ds: Data[]) => Promise.all(ds.map(this.dia));

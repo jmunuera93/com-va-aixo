@@ -2,8 +2,6 @@
 
 Un diari personal en valencià per a l'iPhone. Tot el que s'escriu queda **només en el mòbil**. No hi ha servidor, comptes, analítiques ni res que es carregue d'altres webs.
 
-> **Fase 1.** Encara no hi ha còpia de seguretat: no hi escrigues res que no pugues perdre.
-
 ## Instal·lar-la en l'iPhone
 
 1. Obri l'adreça de l'app en **Safari**.
@@ -15,7 +13,15 @@ Cada mòbil té el seu diari. Si esborres la icona, esborres també el diari.
 
 ## La còpia de seguretat
 
-Arribarà en la fase 2: un fitxer xifrat amb una contrasenya pròpia, que guardaràs on vulgues.
+El diari està només en el mòbil. Si el perds o esborres l'app, la còpia és l'única manera de recuperar-lo.
+
+1. En **Ajustos → Fer o restaurar una còpia**, tria una contrasenya de 12 caràcters o més i apunta-la fora del mòbil. Sense ella, la còpia no es pot obrir.
+2. Toca **Guardar la còpia** i tria on va: per exemple, «Guardar en Arxius» i una carpeta d'iCloud Drive.
+3. Repetix-ho cada setmana. L'app t'ho recorda.
+
+Per a recuperar-lo, instal·la l'app, toca **Ja tinc una còpia**, tria el fitxer `.cva` i posa la contrasenya.
+
+El fitxer va xifrat amb AES-GCM i una clau treta de la contrasenya amb PBKDF2 (600.000 voltes). El format està explicat en `src/nucli/copia.ts`.
 
 ## Què protegix i què no
 
@@ -28,7 +34,7 @@ Arribarà en la fase 2: un fitxer xifrat amb una contrasenya pròpia, que guarda
 ```
 npm ci
 npm run dev                # en l'ordinador
-npm run prova              # guardat, dates i comptes
+npm run prova              # guardat, còpia, dates i comptes
 npm run prova:navegador    # l'app sencera, sense connexió i actualitzacions
 npm run build
 ```

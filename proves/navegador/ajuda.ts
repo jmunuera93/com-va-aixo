@@ -31,9 +31,15 @@ export class Web {
 }
 /** Fa creure a la pàgina que s'ha obert des de la icona. */
 export const comIcona = (c: BrowserContext) => c.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+export async function passaSorpresa(p: Page) {
+  await p.getByRole('button', { name: 'Toca per a vore la sorpresa' }).click();
+  await p.getByRole('button', { name: 'Següent' }).click();
+  await p.getByRole('button', { name: 'Omplir el dia' }).click();
+}
 export async function primerUs(p: Page, url: string) {
   await p.goto(url);
   await p.getByRole('button', { name: 'Començar' }).click();
+  await passaSorpresa(p);
   await expect(p.getByRole('heading', { name: 'Què has fet hui?' })).toBeVisible();
 }
 export const visibilitat = (p: Page, v: 'hidden' | 'visible') => p.evaluate((x) => {

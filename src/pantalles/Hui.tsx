@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'preact/hooks';
 import { avui, dataLlarga, dilluns, mesDe, numMes, setmana, suma, type Data } from '../nucli/dates';
-import { VersioNova, type Diari } from '../nucli/diari';
+import { VersioNova, type Diari, type EstatGuardat } from '../nucli/diari';
+import { sorpresaDe } from '../nucli/sorpresa';
 import { gran, objectiu, variant, xic } from '../nucli/dibuixos';
 import {
-  PARAULES, arxiva, compta, nouId, objectiusDe, periodeDe, plansDe, preguntaPerQue, puntualFet, puntualsDe, tram,
+  PARAULES, anotat, arxiva, compta, nouId, objectiusDe, periodeDe, plansDe, preguntaPerQue, puntualFet, puntualsDe, tram,
   type Barra as Quina, type Dia, type Objectiu, type Puntual,
 } from '../nucli/model';
 import { Barra } from './Barra';
+import { diesDes, quanCopia } from './Copia';
 
 type Tot = { data: Data; dia: Dia; altres: (Dia | undefined)[]; objectius: Objectiu[]; puntuals: Puntual[]; paraules: string[] };
 
@@ -17,7 +19,14 @@ const creix = (e: HTMLTextAreaElement | null) => {
   if (e.scrollHeight > e.clientHeight) e.style.height = `${e.scrollHeight + 2}px`;
 };
 
-export function Hui({ diari, data, vesA, ajustos }: { diari: Diari; data: Data; vesA: (d: Data) => void; ajustos: () => void }) {
+type Props = { diari: Diari; data: Data; guardat: EstatGuardat; vesA: (d: Data) => void; ajustos: () => void; sorpresa: () => void; pregunta: () => void; copia: () => void };
+const hora = (iso: string) => { const d = new Date(iso); return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
+
+export function Hui({ diari, data, guardat, vesA, ajustos, sorpresa, pregunta, copia }: Props) {
+  const [falta, posaFalta] = useState('');
+  const [desat, posaDesat] = useState(false);
+  useEffect(() => { void diari.copia().then((c) => { const n = diesDes(c); posaFalta(n === undefined || n > 7 ? quanCopia(c) : ''); }).catch(() => {}); }, [diari]);
+  useEffect(() => { posaDesat(false); }, [data]);
   const [tot, posaTot] = useState<Tot>();
   const [error, posaError] = useState('');
   useEffect(() => {
@@ -39,10 +48,15 @@ export function Hui({ diari, data, vesA, ajustos }: { diari: Diari; data: Data; 
   const mateixaSetmana = dilluns(data) === dilluns(avui());
   const canvia = (f: (d: Dia) => Partial<Dia>) => posaTot((t) => {
     if (!t) return t;
-    const nou = { ...t.dia, ...f(t.dia) };
+    const nou = { ...t.dia, ...f(t.dia), modificat: new Date().toISOString() };
     diari.guardaDia(nou);
     return { ...t, dia: nou };
   });
+  /** Tot ja es guarda sol; açò ho confirma i, si encara no està contestada, porta a la pregunta rara. */
+  const desa = async () => {
+    if (!(await diari.buida())) return;
+    if (dia.respostaPregunta.trim()) posaDesat(true); else pregunta();
+  };
   const canviaPuntuals = (nous: Puntual[]) => { diari.guardaLlista('puntuals', nous); posaTot((t) => t && { ...t, puntuals: nous }); };
   const barra = (quina: Quina, color: number) => (
     <Barra quina={quina} valor={dia.barres[quina]} mes={mes} color={color}
@@ -101,6 +115,37 @@ export function Hui({ diari, data, vesA, ajustos }: { diari: Diari; data: Data; 
           <textarea ref={(e) => creix(e)} id="perque" class="camp" placeholder="Escriu-ho tal com et vinga" value={dia.perQue} onInput={(e) => { const perQue = e.currentTarget.value; canvia(() => ({ perQue })); }} />
           <label for="text" style={{ fontWeight: 600, marginTop: '8px' }}>Vols contar res més?</label>
           <textarea ref={(e) => creix(e)} id="text" class="camp" placeholder="Si et ve de gust" value={dia.text} onInput={(e) => { const text = e.currentTarget.value; canvia(() => ({ text })); }} />
+        </section>
+        <section class="marge">
+          <button type="button" class="boto" disabled={!anotat(dia)} onClick={desa}>Guardar el dia</button>
+          <p class="guardat" role="status">
+            {guardat === 'error' ? <strong>Encara no s’ha guardat</strong>
+              : guardat === 'guardant' ? <strong>Guardant…</strong>
+              : anotat(dia) ? <><strong>{desat ? 'Dia guardat en este iPhone' : 'Guardat en este iPhone'}</strong><span class="suau">L’últim canvi, {avui(new Date(dia.modificat)) === avui() ? '' : 'un altre dia, '}a les {hora(dia.modificat)}. El que apuntes es guarda sol, encara que tanques l’app.</span></>
+              : <span class="suau">El que apuntes es guarda sol en este iPhone.</span>}
+          </p>
+          <div>
+            <div class="linia">
+              <button type="button" class="toca" onClick={sorpresa}>
+                <span class="cap2"><span class="suau">{esHui ? 'La sorpresa de hui' : 'La sorpresa del dia'}</span><strong>{sorpresaDe(data).paraula.text}</strong></span>
+                <span class="suau">Tornar-la a vore</span>
+              </button>
+            </div>
+            {dia.respostaPregunta.trim() && (
+              <div class="linia">
+                <button type="button" class="toca" onClick={pregunta}>
+                  <span class="cap2"><span class="suau">{sorpresaDe(data).pregunta}</span><strong>{dia.respostaPregunta}</strong></span>
+                  <span class="suau">Canviar</span>
+                </button>
+              </div>
+            )}
+          </div>
+          {falta && anotat(dia) && (
+            <div class="avis">
+              <span>{falta} Si perds el mòbil, és l’única manera de recuperar el diari.</span>
+              <button type="button" class="enllac" onClick={copia}>Fer una còpia</button>
+            </div>
+          )}
         </section>
       </main>
       <nav class="nav" aria-label="Seccions">

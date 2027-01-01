@@ -1,8 +1,8 @@
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { Web, comIcona, compila, primerUs, visibilitat } from './ajuda';
+import { Web, comIcona, compila, passaSorpresa, primerUs, visibilitat } from './ajuda';
 
 let web: Web;
 test.beforeAll(async () => { web = await new Web(compila('u')).obri(); });
@@ -32,7 +32,7 @@ test('anotar un dia, tancar, i continua tot igual', async ({ page, context }) =>
   await page.getByRole('button', { name: 'Afegir un pla' }).click();
   await page.getByLabel('Què vols fer?').fill('Sense pantalles');
   await page.getByLabel('Quan?').fill('Després de sopar');
-  await page.getByRole('button', { name: 'Guardar' }).click();
+  await page.getByRole('button', { name: 'Guardar', exact: true }).click();
   await page.getByRole('button', { name: /Sense pantalles/ }).click();
   await barra(page, 'Ànim').press('End');
   await expect(page.getByText('Què t’ha fet sentir bé?')).toBeVisible();
@@ -62,6 +62,103 @@ test('anotar un dia, tancar, i continua tot igual', async ({ page, context }) =>
   expect(errors).toEqual([]);
 });
 
+test('la sorpresa ix una volta al dia i la pregunta rara en guardar', async ({ page, context }) => {
+  await comIcona(context);
+  await page.clock.install({ time: new Date('2027-01-01T12:00:00+01:00') });
+  await page.goto(web.url);
+  await page.getByRole('button', { name: 'Començar' }).click();
+  await page.getByRole('button', { name: 'Toca per a vore la sorpresa' }).click();
+  await expect(page.getByRole('heading', { name: 'Komorebi' })).toBeVisible();
+  // Si es tanca a mitges, torna a eixir.
+  await page.reload();
+  await passaSorpresa(page);
+  await expect(page.getByRole('button', { name: 'Guardar el dia' })).toBeDisabled();
+  await expect(page.getByText('Si hui fora un plat')).toHaveCount(0);
+  await page.getByLabel('Posa-li títol al dia').fill('Any nou');
+  await page.getByRole('button', { name: 'Guardar el dia' }).click();
+  await expect(page.getByRole('heading', { name: 'Si hui fora un plat, quin seria?' })).toBeVisible();
+  await page.getByLabel('La teua resposta').fill('Un arròs al forn');
+  await page.getByRole('button', { name: 'Guardar la resposta' }).click();
+  await expect(page.getByRole('button', { name: /Un arròs al forn/ })).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel('Posa-li títol al dia')).toHaveValue('Any nou');
+  await expect(page.getByRole('button', { name: /Un arròs al forn/ })).toBeVisible();
+  // Ja contestada, no torna a preguntar.
+  await page.getByRole('button', { name: 'Guardar el dia' }).click();
+  await expect(page.getByText('Dia guardat en este iPhone')).toBeVisible();
+  await page.getByRole('button', { name: /La sorpresa de hui/ }).click();
+  await page.getByRole('button', { name: 'Següent' }).click();
+  await page.getByRole('button', { name: 'Tornar al dia' }).click();
+  await page.clock.setSystemTime(new Date('2027-01-02T09:00:00+01:00'));
+  await page.reload();
+  await page.getByRole('button', { name: 'Toca per a vore la sorpresa' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('Komorebi');
+});
+
+test('còpia: fer-la, restaurar-la en una instal·lació buida i rebutjar les que no van bé', async ({ page, context, browser, contextOptions }) => {
+  await comIcona(context);
+  await context.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: undefined }));
+  await primerUs(page, web.url);
+  await page.getByLabel('Posa-li títol al dia').fill('El dia de la còpia');
+  await page.getByRole('slider', { name: 'Ànim' }).press('End');
+  await expect(page.getByText('Encara no has fet cap còpia.')).toBeVisible();
+  await page.getByRole('button', { name: 'Fer una còpia' }).click();
+  await page.getByLabel('Contrasenya', { exact: true }).fill('curta');
+  await expect(page.getByText('Falten 7 caràcters')).toBeVisible();
+  await page.getByLabel('Contrasenya', { exact: true }).fill('meló taula núvol gat');
+  await page.getByLabel('Repetix-la').fill('meló taula núvol gat');
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.getByText('1 dia anotat')).toBeVisible();
+  const baixada = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Guardar la còpia' }).click();
+  const d = await baixada;
+  expect(d.suggestedFilename()).toMatch(/^com-va-aixo-\d{4}-\d{2}-\d{2}\.cva$/);
+  const bytes = readFileSync(await d.path());
+  expect(bytes.toString('latin1')).not.toContain('objectius');
+  // Només compta com a feta si es confirma.
+  await expect(page.getByText('Encara no has fet cap còpia.')).toBeVisible();
+  await page.getByRole('button', { name: 'Sí, ja està guardada' }).click();
+  await expect(page.getByText('L’última còpia és de hui.')).toBeVisible();
+
+  const altre = await browser.newContext(contextOptions);
+  await comIcona(altre);
+  const p = await altre.newPage();
+  await p.goto(web.url);
+  await p.getByRole('button', { name: 'Ja tinc una còpia' }).click();
+  const fitxer = (buffer: Buffer) => p.getByLabel('Fitxer de la còpia').setInputFiles({ name: 'a.cva', mimeType: 'application/octet-stream', buffer });
+  const comprova = p.getByRole('button', { name: 'Comprovar la còpia' });
+  await fitxer(bytes);
+  await p.getByLabel('Contrasenya de la còpia').fill('una altra cosa');
+  await comprova.click();
+  await expect(p.getByText('Comprova la contrasenya')).toBeVisible();
+  await p.getByLabel('Contrasenya de la còpia').fill('meló taula núvol gat');
+  await fitxer(Buffer.from('açò és una foto'));
+  await comprova.click();
+  await expect(p.getByText('no és una còpia')).toBeVisible();
+  await fitxer(bytes);
+  await comprova.click();
+  await expect(p.getByText('La còpia està bé')).toBeVisible();
+  await p.getByRole('button', { name: 'Restaurar el diari' }).click();
+  await expect(p.getByLabel('Posa-li títol al dia')).toHaveValue('El dia de la còpia');
+  await expect(p.getByRole('slider', { name: 'Ànim' })).toHaveAttribute('aria-valuenow', '100');
+  await p.reload();
+  await expect(p.getByLabel('Posa-li títol al dia')).toHaveValue('El dia de la còpia');
+  await altre.close();
+
+  // Restaurar damunt d'un diari que ja té coses avisa i el substituïx.
+  await page.getByRole('button', { name: 'Tancar' }).click();
+  await page.getByLabel('Posa-li títol al dia').fill('Canviat després');
+  await page.getByRole('button', { name: 'Ajustos' }).click();
+  await page.getByRole('button', { name: 'Fer o restaurar una còpia' }).click();
+  await page.getByRole('button', { name: 'Restaurar una còpia' }).click();
+  await page.getByLabel('Fitxer de la còpia').setInputFiles({ name: 'a.cva', mimeType: 'application/octet-stream', buffer: bytes });
+  await page.getByLabel('Contrasenya de la còpia').fill('meló taula núvol gat');
+  await page.getByRole('button', { name: 'Comprovar la còpia' }).click();
+  await expect(page.getByText('Substituirà el diari')).toBeVisible();
+  await page.getByRole('button', { name: 'Substituir el diari' }).click();
+  await expect(page.getByLabel('Posa-li títol al dia')).toHaveValue('El dia de la còpia');
+});
+
 test('es pot omplir ahir però no demà', async ({ page, context }) => {
   await comIcona(context);
   await primerUs(page, web.url);
@@ -84,6 +181,7 @@ test('si passa la mitjanit en segon pla, en tornar mostra el dia nou i conserva 
   await visibilitat(page, 'hidden');
   await page.clock.fastForward(20 * 60_000);
   await visibilitat(page, 'visible');
+  await passaSorpresa(page);
   await expect(page.getByRole('heading', { name: 'Dijous, 7 de gener' })).toBeVisible();
   await expect(page.getByLabel('Vols contar res més?')).toHaveValue('');
   await page.getByRole('button', { name: 'Dia d’abans' }).click();

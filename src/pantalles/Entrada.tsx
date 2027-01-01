@@ -23,7 +23,7 @@ export function Instalar() {
   );
 }
 
-export function PrimerUs({ base, onObert }: { base: Base; onObert: (d: Diari) => void }) {
+export function PrimerUs({ base, onObert, restaura }: { base: Base; onObert: (d: Diari) => void; restaura: () => void }) {
   const mes = numMes(avui());
   const [obj, posaObj] = useState(objectiusInicials);
   const [ocupat, posaOcupat] = useState(false);
@@ -42,7 +42,7 @@ export function PrimerUs({ base, onObert }: { base: Base; onObert: (d: Diari) =>
       <Sanefa mes={mes} />
       <h1>Com va això?</h1>
       <p>Un diari per a tu. Tot el que apuntes queda en este iPhone. Si esborres l’app, s’esborra també el diari.</p>
-      <div class="avis"><strong>Esta versió encara no fa còpies de seguretat.</strong> De moment, no hi escrigues res que no pugues perdre.</div>
+      <p>Per a no perdre’l, fes una còpia de seguretat de tant en tant. L’app t’ho recordarà.</p>
       <h2 style={{ marginTop: '16px' }}>Els teus objectius</h2>
       <p>Cada dia marcaràs quins has fet. Canvia el nom del que vulgues o deixa’l en blanc si no el vols.</p>
       <div>
@@ -57,6 +57,7 @@ export function PrimerUs({ base, onObert }: { base: Base; onObert: (d: Diari) =>
       <div class="baix">
         {error && <p role="alert" class="avis fort">{error}</p>}
         <button type="button" class="boto" disabled={ocupat} onClick={acaba}>Començar</button>
+        <button type="button" class="boto vora" onClick={restaura}>Ja tinc una còpia</button>
       </div>
     </main>
   );
