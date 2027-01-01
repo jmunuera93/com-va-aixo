@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { dataLlarga, numMes, type Data } from '../nucli/dates';
 import type { Diari } from '../nucli/diari';
 import { franja, xic } from '../nucli/dibuixos';
@@ -20,7 +20,7 @@ const Mur = ({ mes, children }: { mes: number; children: ComponentChildren }) =>
 type PropsTargeta = { mes: number; art: number; classe: string; num?: string; cap: string; max: number; boto: string; onBoto: () => void; children?: ComponentChildren };
 function Targeta({ mes, art, classe, num, cap, max, boto, onBoto, children }: PropsTargeta) {
   const titol = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { window.scrollTo(0, 0); titol.current?.focus({ preventScroll: true }); }, [cap]);
+  useLayoutEffect(() => { window.scrollTo(0, 0); titol.current?.focus({ preventScroll: true }); }, [cap]);
   return (
     <section class="targeta">
       <div class="franja" aria-hidden="true" style={{ background: franja(mes, art) }} />

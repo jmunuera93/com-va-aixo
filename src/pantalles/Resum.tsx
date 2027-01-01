@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { avui, dilluns, nomDia, numMes, rang, suma, type Data } from '../nucli/dates';
 import type { Diari } from '../nucli/diari';
 import { gran, objectiu, pintura, variant, xic } from '../nucli/dibuixos';
@@ -23,7 +23,8 @@ export function Resum({ diari, setmana: l, tancar }: { diari: Diari; setmana: Da
       if (!vistos.includes(l)) diari.guardaLlista('vistos', [...vistos, l]);
     }).catch(() => posaError(true));
   }, [diari, l]);
-  useEffect(() => { window.scrollTo(0, 0); titol.current?.focus({ preventScroll: true }); }, [i, r]);
+  // Abans de pintar: si el focus arribara tard, el llevaria d'un camp on ja s'està escrivint.
+  useLayoutEffect(() => { window.scrollTo(0, 0); titol.current?.focus({ preventScroll: true }); }, [i, r]);
 
   if (error) return <main class="full"><h1>No s’ha pogut fer el resum</h1><p>El diari està igual.</p><button type="button" class="boto" onClick={tancar}>Tancar</button></main>;
   if (!r) return <main class="full" aria-busy="true" />;
